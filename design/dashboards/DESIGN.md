@@ -1,5 +1,7 @@
 # Dashboards
 
+> Current foundation: [Light/Dark/System contract](../DESIGN.md), Public Sans UI, semantic foreground/fill pairs, 44px controls and bounded transform/opacity motion. This approved contract supersedes historical Mono, zinc-only, Inter or decorative-motion instructions below; existing data sources and domain actions remain intact.
+
 Mode: Operate. Covers Home (`/:orgSlug/dashboard`), the Dashboards overview (`/dashboards`) and the ten role dashboards under `/dashboards/*`: executive, performance, errors, geo, realtime, tracing, infrastructure, security, releases, business. Other overview pages (`/observability`, `/alerts/overview`, project analytics tabs) still use the older primitives in `src/pages/dashboards/widgets.tsx` and `@/shared/observe`. Move them onto the board kit when they are next rebuilt.
 
 Seed 712c8ad6. Form: signal ledger fused with the split-flap concourse board.

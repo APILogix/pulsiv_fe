@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { FolderGit2, Search, ArrowUpRight } from "lucide-react";
 import { PageHeader, SectionCard, StatusBadge, formatNumber } from "@/shared/observe";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AnimatedEmptyState } from "@/shared/motion";
+import { AnimatedEmptyState } from "@/shared/motion/AnimatedEmptyState";
 import { Button } from "@/components/ui/button";
 import { useServicesAnalytics } from "@/modules/analytics";
 

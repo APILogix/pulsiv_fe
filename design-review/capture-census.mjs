@@ -5,6 +5,7 @@ import path from 'node:path';
 const harness = fs.readFileSync('scripts/audit-cwv.mjs', 'utf8').replace(/main\(\);\s*$/, '');
 const { ChromeRunner, CdpSession, AUTH_SEED_SCRIPT } = await import('data:text/javascript;base64,' + Buffer.from(harness).toString('base64'));
 const censusSeed = AUTH_SEED_SCRIPT.replace("pathname.startsWith('/auth')", "(pathname.startsWith('/auth') && !['/auth/security','/auth/sessions','/auth/step-up'].includes(pathname))") + '\nif (["/auth/login/mfa","/auth/login/backup-code"].includes(location.pathname)) history.replaceState({usr:{challengeId:"visual-fixture",deviceType:"totp",availableMethods:[]},key:"visual",idx:0},"");';
+const baseURL = process.env.DESIGN_BASE_URL || 'http://127.0.0.1:5178';
 const output = path.resolve(process.env.DESIGN_CAPTURE_DIR || 'design-review/phase-06');
 fs.mkdirSync(output, { recursive: true });
 const runner = new ChromeRunner();
@@ -59,10 +60,10 @@ try {
   cdp.on('Fetch.requestPaused', async ({ requestId, request }) => {
     try {
       // Vite's dependency and HMR requests must retain their real responses.
-      if (new URL(request.url).origin === 'http://127.0.0.1:5178') return await cdp.send('Fetch.continueRequest', { requestId });
+      if (new URL(request.url).origin === baseURL) return await cdp.send('Fetch.continueRequest', { requestId });
       requests.add(request.method + ' ' + new URL(request.url).pathname);
       const missing = request.method !== 'OPTIONS' && new URL(request.url).pathname.split('/').includes('fixture');
-      await cdp.send('Fetch.fulfillRequest', { requestId, responseCode: missing ? 404 : 200, responseHeaders: [{ name: 'Content-Type', value: 'application/json' }, { name: 'Access-Control-Allow-Origin', value: 'http://127.0.0.1:5178' }, { name: 'Access-Control-Allow-Credentials', value: 'true' }, { name: 'Access-Control-Allow-Methods', value: 'GET, POST, PUT, PATCH, DELETE, OPTIONS' }, { name: 'Access-Control-Allow-Headers', value: 'authorization, content-type, x-org-id, x-organization-id, x-project-id, idempotency-key, x-request-id' }], body: Buffer.from(request.method === 'OPTIONS' ? '' : JSON.stringify(missing ? {error:{code:'NOT_FOUND',message:'No matching record in this isolated visual fixture'},message:'No matching record in this isolated visual fixture'} : fixture(request))).toString('base64') });
+      await cdp.send('Fetch.fulfillRequest', { requestId, responseCode: missing ? 404 : 200, responseHeaders: [{ name: 'Content-Type', value: 'application/json' }, { name: 'Access-Control-Allow-Origin', value: baseURL }, { name: 'Access-Control-Allow-Credentials', value: 'true' }, { name: 'Access-Control-Allow-Methods', value: 'GET, POST, PUT, PATCH, DELETE, OPTIONS' }, { name: 'Access-Control-Allow-Headers', value: 'authorization, content-type, x-org-id, x-organization-id, x-project-id, idempotency-key, x-request-id' }], body: Buffer.from(request.method === 'OPTIONS' ? '' : JSON.stringify(missing ? {error:{code:'NOT_FOUND',message:'No matching record in this isolated visual fixture'},message:'No matching record in this isolated visual fixture'} : fixture(request))).toString('base64') });
     } catch (error) { exceptions.push('fixture: ' + error.message); }
   });
   const routeMap=JSON.parse(fs.readFileSync('design-review/route-map.json','utf8'));
@@ -74,7 +75,7 @@ try {
     for (const theme of ['light', 'dark']) {
       const seed = await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: censusSeed + '\nlocalStorage.setItem("lynktrace-theme", ' + JSON.stringify(theme) + ');' });
       await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
-      await cdp.send('Page.navigate', { url: 'http://127.0.0.1:5178' + page.route });
+      await cdp.send('Page.navigate', { url: baseURL + page.route });
       for (const width of (process.env.DESIGN_WIDTHS || "1440,360,768,1024").split(",").map(Number)) {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
         await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });

@@ -1,0 +1,147 @@
+[
+  {
+    "name": "Reduced motion has no running CSS or WAAPI animations",
+    "passed": true,
+    "actual": []
+  },
+  {
+    "name": "Reduced motion drawer opens without animation",
+    "passed": true
+  },
+  {
+    "name": "Reduced motion also disables Framer navigation layout motion",
+    "passed": true
+  },
+  {
+    "name": "Reduced motion keeps the drawer visible",
+    "passed": true
+  },
+  {
+    "name": "Normal drawer motion stays in the approved duration band",
+    "passed": true,
+    "actual": [
+      {
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 200,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "both",
+          "iterationStart": 0,
+          "iterations": 1
+        },
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "composite": "auto",
+            "opacity": "0",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "composite": "auto",
+            "opacity": "1",
+            "computedOffset": 1
+          }
+        ]
+      },
+      {
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 200,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "both",
+          "iterationStart": 0,
+          "iterations": 1
+        },
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "composite": "auto",
+            "transform": "translate3d(-12px, 0px, 0px)",
+            "opacity": "0",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "composite": "auto",
+            "transform": "none",
+            "opacity": "1",
+            "computedOffset": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Drawer keyframes animate only transform and opacity",
+    "passed": true,
+    "actual": [
+      {
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 200,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "both",
+          "iterationStart": 0,
+          "iterations": 1
+        },
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "composite": "auto",
+            "opacity": "0",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "composite": "auto",
+            "opacity": "1",
+            "computedOffset": 1
+          }
+        ]
+      },
+      {
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 200,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "both",
+          "iterationStart": 0,
+          "iterations": 1
+        },
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "composite": "auto",
+            "transform": "translate3d(-12px, 0px, 0px)",
+            "opacity": "0",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "composite": "auto",
+            "transform": "none",
+            "opacity": "1",
+            "computedOffset": 1
+          }
+        ]
+      }
+    ]
+  }
+]

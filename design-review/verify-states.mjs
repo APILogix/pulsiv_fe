@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+const output=process.env.DESIGN_CHECK_DIR || 'design-review/phase-05';
+fs.mkdirSync(output,{recursive:true});
 const source = fs.readFileSync('scripts/audit-cwv.mjs', 'utf8').replace(/main\(\);\s*$/, '');
 const { ChromeRunner, CdpSession } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
 const runner = new ChromeRunner();
@@ -28,12 +30,12 @@ try {
   await waitFor("!!document.querySelector('h1') && !document.querySelector('.boot-splash')");
   check('Technical diagnostics start collapsed', await evaluate("!!document.querySelector('details') && !document.querySelector('details').open"));
   const capture = await session.send('Page.captureScreenshot', { format: 'png' });
-  fs.writeFileSync('design-review/phase-05/error-360.png', Buffer.from(capture.data, 'base64'));
+  fs.writeFileSync(output+'/error-360.png', Buffer.from(capture.data, 'base64'));
 } catch (error) {
   checks.push({ name: 'Run error', passed: false, error: error.message, state: session ? await evaluate('document.body.innerText.slice(0,1000)') : null });
   process.exitCode = 1;
 } finally {
-  fs.writeFileSync('design-review/phase-05/browser-states.json', JSON.stringify({ checks }, null, 2));
+  fs.writeFileSync(output+'/browser-states.json', JSON.stringify({ checks }, null, 2));
   console.log(JSON.stringify(checks, null, 2));
   session?.close();
   runner.kill();

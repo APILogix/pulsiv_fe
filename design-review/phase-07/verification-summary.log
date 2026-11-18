@@ -1,0 +1,32 @@
+{
+  "unitTests": {
+    "passed": 36,
+    "suites": 6,
+    "evidence": "tests.log"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 148,
+    "finalFiles": "final-files-lint.log"
+  },
+  "typecheckAndBuild": {
+    "command": "npm run build -- --outDir design-review/phase-07/build",
+    "passed": true
+  },
+  "browserAssertions": 36,
+  "failedChecks": [],
+  "runtimeContracts": {
+    "checked": 33,
+    "differences": []
+  },
+  "production": {
+    "samples": 72,
+    "pages": 18,
+    "overflows": [],
+    "controls": [],
+    "exceptions": [],
+    "wrongTheme": 0,
+    "gated": 0,
+    "unexpectedBoundaries": []
+  }
+}

@@ -1,3 +1,7 @@
+# Review index
+
+Start with [the implementation review](FINAL_REVIEW.md) and [the shipped design contract](../design/DESIGN.md). The sections below retain the original baseline provenance.
+
 # Design review evidence
 
 Start with [DESIGN_PLAN.md](../DESIGN_PLAN.md). The user approved the plan. Foundation verification is recorded in [phase-02/README.md](phase-02/README.md); the remaining implementation phases are in progress.
@@ -42,4 +46,4 @@ npm run dev -- --host 127.0.0.1 --port 5178 --strictPort
 node design-review/capture-baseline.mjs
 ```
 
-The bundle summarizer consumes the saved lint report. Its baseline exit-code entries describe the commands collected for this review; rerun the actual checks to establish a new baseline. The local audit build is ignored by Git; JSON metrics, logs and screenshots are retained. No after captures exist until the approved redesign is implemented.
+The bundle summarizer consumes the saved lint report. Its baseline exit-code entries describe the commands collected for this review; rerun the actual checks to establish a new baseline. The local audit build is ignored by Git; JSON metrics, logs and screenshots are retained. The approved implementation now has a [full responsive census](phase-06/README.md), 576 desktop/mobile captures, and a [final implementation review](FINAL_REVIEW.md). Historical baseline counts and commands above remain baseline evidence.

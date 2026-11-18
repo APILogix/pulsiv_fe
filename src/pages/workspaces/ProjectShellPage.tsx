@@ -8,7 +8,8 @@ import { TextLink, WORKSPACE_RAIL } from "@/modules/projects/components/project-
 import { useOrgStore } from "@/modules/organizations/store/org.store";
 import { useOrganizations } from "@/modules/organizations/hooks/useOrganizations";
 import { useBootstrapProjects } from "@/modules/bootstrap";
-import { RouteBoundary, useScrollRestoration } from "@/shared/motion";
+import { RouteBoundary } from "@/shared/motion/LoadingBoundary";
+import { useScrollRestoration } from "@/shared/motion/scroll";
 import { RouteSkeleton } from "@/shared/skeletons";
 import type { SurfaceTone } from "@/shared/ui/pulse";
 

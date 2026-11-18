@@ -1,5 +1,7 @@
 # Alerting
 
+> Current foundation: [Light/Dark/System contract](../DESIGN.md), Public Sans UI, semantic foreground/fill pairs, 44px controls and bounded transform/opacity motion. This approved contract supersedes historical Mono, zinc-only, Inter or decorative-motion instructions below; existing data sources and domain actions remain intact.
+
 Mode: Operate. Every page under the Alerts sidebar item (`/:org/alerts/*`): overview, incidents and incident detail, alert events and event detail, alert rules (catalog, custom, effective) with rule and policy detail, escalations and escalation detail, templates, silences, routing, metrics, and dead letters. The overview and metrics pages also follow [dashboards/DESIGN.md](../dashboards/DESIGN.md).
 
 ## Direction

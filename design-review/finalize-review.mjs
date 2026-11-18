@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+const dir='design-review/phase-07/';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const results=read(dir+'production/browser-audit.json').results;
+const production={samples:results.length,pages:new Set(results.map(x=>x.page)).size,overflows:results.filter(x=>x.scrollWidth>x.width||x.bodyWidth>x.width||x.mainWidth>x.mainClientWidth+1).map(x=>x.page),controls:results.filter(x=>x.controlTargets.length).map(x=>x.page),exceptions:results.filter(x=>x.exceptions.length).map(x=>x.page),wrongTheme:results.filter(x=>x.theme!==x.expectedTheme).length,gated:results.filter(x=>x.gated).length,unexpectedBoundaries:results.filter(x=>x.page!=='ErrorPreviewPage'&&/exception captured/i.test(x.h1||'')).map(x=>x.page)};
+fs.writeFileSync(dir+'production-summary.json',JSON.stringify(production,null,2)+'\n');
+const lint=read(dir+'lint.json');
+const checks=['browser-checks','browser-motion','browser-states','navigation-checks','table-checks'].map(name=>({name,checks:read(dir+name+'.json').checks}));
+const contracts=read(dir+'runtime-contracts.json').results;
+const summary={unitTests:{passed:36,suites:6,evidence:'tests.log'},lint:{errors:lint.reduce((s,x)=>s+x.errorCount,0),warnings:lint.reduce((s,x)=>s+x.warningCount,0),finalFiles:'final-files-lint.log'},typecheckAndBuild:{command:'npm run build -- --outDir design-review/phase-07/build',passed:/✓ built in/.test(fs.readFileSync(dir+'build.log','utf8'))},browserAssertions:checks.reduce((s,x)=>s+x.checks.length,0),failedChecks:checks.flatMap(x=>x.checks.filter(c=>!c.passed)),runtimeContracts:{checked:contracts.length,differences:contracts.filter(x=>!x.identicalRuntime)},production};
+if(!/Tests\s+36 passed/.test(fs.readFileSync(dir+'tests.log','utf8'))||summary.lint.errors||summary.failedChecks.length||summary.runtimeContracts.differences.length||!summary.typecheckAndBuild.passed||production.overflows.length||production.controls.length||production.exceptions.length||production.wrongTheme||production.gated||production.unexpectedBoundaries.length)throw Error('Final evidence contains a failed gate');
+fs.writeFileSync(dir+'verification-summary.json',JSON.stringify(summary,null,2)+'\n');
+const map=[['Sign in','login','LoginPage'],['Register','register','RegisterPage'],['Password recovery','recovery','ForgotPasswordPage'],['Home','dashboard','DashboardPage'],['Observe','observe','ExecutiveDashboard'],['Projects','projects','ProjectsPage'],['Incidents','incidents','IncidentsPage'],['Organization settings','settings','OrgSettingsPage']];
+const lines=['# Before / after gallery','','Both sets use isolated fixtures. Baseline is the current worktree before this redesign, including earlier unfinished edits. Final images use the production build. The full four-width, two-theme census is in phase-06.','','| Surface | Light mobile before | Light mobile after | Dark desktop before | Dark desktop after |','|---|---|---|---|---|'];
+for(const [name,b,a]of map){const paths=[`before/${b}-light-360.png`,`phase-07/production/${a}-light-360.png`,`before/${b}-dark-1440.png`,`phase-07/production/${a}-dark-1440.png`];for(const p of paths)if(!fs.existsSync('design-review/'+p))throw Error('Missing capture: '+p);lines.push('| '+name+' | '+paths.map(p=>'[View]('+p+')').join(' | ')+' |');}
+fs.writeFileSync('design-review/GALLERY.md',lines.join('\n')+'\n');
+let report=fs.readFileSync('design-review/FINAL_REVIEW.md','utf8');
+report=report.replace(/contains \d+ samples across \d+ surfaces/,'contains '+production.samples+' samples across '+production.pages+' surfaces');
+fs.writeFileSync('design-review/FINAL_REVIEW.md',report);
+console.log(JSON.stringify(summary,null,2));

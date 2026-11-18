@@ -4,7 +4,7 @@ import os from 'node:os';
 const source = fs.readFileSync('scripts/audit-cwv.mjs', 'utf8').replace(/main\(\);\s*$/, '');
 const { ChromeRunner, CdpSession } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
 const runner = new ChromeRunner();
-const output = path.resolve('design-review/phase-02');
+const output = path.resolve(process.env.DESIGN_CHECK_DIR || 'design-review/phase-02');
 fs.mkdirSync(output, { recursive: true });
 const checks = [];
 const exceptions = [];

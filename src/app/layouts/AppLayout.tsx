@@ -6,7 +6,7 @@ import { AppHeader } from './AppHeader';
 import { AppDualSidebar } from './AppDualSidebar';
 import { PostLoginSetup } from '@/modules/auth/components/PostLoginSetup';
 import { LoginMetricsTransition } from '@/modules/auth/components/LoginMetricsTransition';
-import { ScrollToTop, useScrollRestoration } from '@/shared/motion';
+import { ScrollToTop, useScrollRestoration } from "@/shared/motion/scroll";
 
 const PulseCommandPalette = lazy(() =>
   import('@/modules/search/components/PulseCommandPalette').then((m) => ({ default: m.PulseCommandPalette }))

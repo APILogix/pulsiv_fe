@@ -4,8 +4,8 @@
  * Every workspace page (the projects list, project creation, and each tab of a
  * selected project) is assembled from these pieces, so every tab reads in the
  * same order: header on the canvas, one readout band, then the work surface.
- * Nothing here introduces a token; it composes the Mono world declared in
- * src/app/index.css.
+ * Nothing here introduces a palette; it composes the light/dark roles in
+ * src/styles/design-tokens.css.
  */
 import { useDelayedPending } from '@/shared/ui/loading/DelayedLoading';
 import { useId, type ReactNode } from "react";

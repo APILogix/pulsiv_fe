@@ -1,12 +1,10 @@
 /**
  * Motion architecture (Phase 14).
  *
- * One import surface for every animated primitive in the app. Nothing here
- * animates a layout property except `AnimatedCollapse` (documented in place),
- * and every loop is disabled under `prefers-reduced-motion`.
- *
- * Import from `@/shared/motion` — never reach into individual files, so the
- * public surface stays reviewable.
+ * Public export catalog. Application consumers import the owning module
+ * directly to avoid evaluating unrelated motion modules. Rendered motion is
+ * bounded by elements/policy: transform/opacity, 120–250ms, no loops, and
+ * static presentation when reduced motion is requested.
  */
 
 /* tokens + provider */

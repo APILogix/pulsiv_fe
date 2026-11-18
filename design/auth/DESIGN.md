@@ -1,5 +1,7 @@
 # Auth surface
 
+> Current foundation: [Light/Dark/System contract](../DESIGN.md), Public Sans UI, semantic foreground/fill pairs, 44px controls and bounded transform/opacity motion. This approved contract supersedes historical Mono, zinc-only, Inter or decorative-motion instructions below; existing data sources and domain actions remain intact.
+
 Mode: Operate. The visitor wants to get in (or back in) and nothing else. The
 sign-in page (`LoginPage.tsx`) is the reference; every other auth page follows it.
 

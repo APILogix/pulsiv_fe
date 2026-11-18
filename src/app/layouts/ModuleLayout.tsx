@@ -1,7 +1,8 @@
 import { useRef } from "react";
 import { Outlet } from "react-router";
 
-import { RouteBoundary, useScrollRestoration } from "@/shared/motion";
+import { RouteBoundary } from "@/shared/motion/LoadingBoundary";
+import { useScrollRestoration } from "@/shared/motion/scroll";
 
 /**
  * Full-width, full-height module shell. This is the single scroll container for

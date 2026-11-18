@@ -1,0 +1,4 @@
+{"page":"ForgotPasswordPage","theme":"light","width":1440,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ForgotPasswordPage","theme":"light","width":360,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ForgotPasswordPage","theme":"dark","width":1440,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ForgotPasswordPage","theme":"dark","width":360,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":2,"errors":0}

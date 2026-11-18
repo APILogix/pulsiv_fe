@@ -68,7 +68,8 @@ import {
   SheetHeader as DrawerHeader,
   SheetTitle as DrawerTitle,
 } from "@/components/ui/sheet";
-import { API_KEY_WORKFLOW, useWorkflow } from "@/shared/motion";
+import { API_KEY_WORKFLOW } from "@/shared/motion/workflow-presets";
+import { useWorkflow } from "@/shared/motion/useWorkflow";
 import { useOptionalCurrentProject } from "./ProjectShellPage";
 
 // ── module-level constants (rules.md §1.2) ───────────────────

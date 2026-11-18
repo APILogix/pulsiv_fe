@@ -6,7 +6,8 @@ import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 
 import { findAvatarMenuItem, accountNavGroups } from './AppHeader/AvatarDropdown';
-import { RouteBoundary, useScrollRestoration } from '@/shared/motion';
+import { RouteBoundary } from "@/shared/motion/LoadingBoundary";
+import { useScrollRestoration } from "@/shared/motion/scroll";
 
 import { useAuth } from '@/modules/auth/hooks/useAuth';
 import { accountApi } from '@/modules/auth/api/account.api';

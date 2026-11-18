@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+const output=process.env.DESIGN_CHECK_DIR || 'design-review/phase-04';
+fs.mkdirSync(output,{recursive:true});
 const harness=fs.readFileSync('scripts/audit-cwv.mjs','utf8').replace(/main\(\);\s*$/, '');
 const {ChromeRunner,CdpSession,AUTH_SEED_SCRIPT}=await import('data:text/javascript;base64,'+Buffer.from(harness).toString('base64'));
 const runner=new ChromeRunner();let cdp;const checks=[],errors=[];const pause=ms=>new Promise(r=>setTimeout(r,ms));
@@ -38,4 +40,4 @@ try{
  const animations=JSON.parse(frames);check('Normal drawer motion stays in the approved duration band',animations.length>0&&animations.every(a=>a.timing.duration>=120&&a.timing.duration<=250),animations);
  const allowed=new Set(['opacity','transform','offset','computedOffset','easing','composite']);check('Drawer keyframes animate only transform and opacity',animations.every(a=>a.frames.every(f=>Object.keys(f).every(k=>allowed.has(k)))),animations);
 }catch(error){checks.push({name:'Run error',passed:false,error:error.message,state:cdp?await evaluate("document.body.innerText.slice(0,1800)"):null});process.exitCode=1}
-finally{fs.mkdirSync('design-review/phase-04',{recursive:true});fs.writeFileSync('design-review/phase-04/browser-motion.json',JSON.stringify({checks,errors},null,2));console.log(JSON.stringify(checks,null,2));cdp?.close();runner.kill();setTimeout(()=>process.exit(process.exitCode??0),1500)}
+finally{fs.writeFileSync(output+'/browser-motion.json',JSON.stringify({checks,errors},null,2));console.log(JSON.stringify(checks,null,2));cdp?.close();runner.kill();setTimeout(()=>process.exit(process.exitCode??0),1500)}

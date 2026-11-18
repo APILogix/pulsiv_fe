@@ -23,6 +23,7 @@ export function LynkTraceLogo({
   animate: _animate,
   variant = 'badge',
 }: LynkTraceLogoProps) {
+  const logoId = React.useId();
   const isBadge = variant === 'badge';
   const isMono = variant === 'monochrome';
 
@@ -42,20 +43,20 @@ export function LynkTraceLogo({
     >
       <defs>
         {/* Mono theme metallic zinc gradient for the Lynk brackets */}
-        <linearGradient id={`lt-mono-bracket-${size}`} x1="8" y1="7" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+        <linearGradient id={`${logoId}-bracket`} x1="8" y1="7" x2="25" y2="25" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="var(--logo-white)" />
           <stop offset="50%" stopColor="var(--logo-ink)" />
           <stop offset="100%" stopColor="var(--logo-muted)" />
         </linearGradient>
         {/* Mono theme telemetry trace pulse gradient */}
-        <linearGradient id={`lt-mono-pulse-${size}`} x1="5" y1="16" x2="27" y2="16" gradientUnits="userSpaceOnUse">
+        <linearGradient id={`${logoId}-pulse`} x1="5" y1="16" x2="27" y2="16" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="var(--logo-edge)" />
           <stop offset="30%" stopColor="var(--logo-white)" />
           <stop offset="70%" stopColor="var(--logo-white)" />
           <stop offset="100%" stopColor="var(--logo-edge)" />
         </linearGradient>
         {/* Subtle dark-mode glow filter for the telemetry pulse */}
-        <filter id={`lt-glow-${size}`} x="-20%" y="-20%" width="140%" height="140%">
+        <filter id={`${logoId}-glow`} x="-20%" y="-20%" width="140%" height="140%">
           <feDropShadow dx="0" dy="0" stdDeviation="0.6" floodColor="var(--logo-white)" floodOpacity="0.4" />
         </filter>
       </defs>
@@ -87,7 +88,7 @@ export function LynkTraceLogo({
       {/* Lynk 'L' bracket ribbon */}
       <path
         d="M8.5 7.5V22C8.5 23.38 9.62 24.5 11 24.5H23.5"
-        stroke={isMono ? 'currentColor' : `url(#lt-mono-bracket-${size})`}
+        stroke={isMono ? 'currentColor' : `url(#${logoId}-bracket)`}
         strokeWidth="2.5"
         strokeLinecap="round"
       />
@@ -95,13 +96,13 @@ export function LynkTraceLogo({
       {/* Lynk 'T' cross & stem bracket ribbon */}
       <path
         d="M14 7.5H23.5C24.33 7.5 25 8.17 25 9V11.5"
-        stroke={isMono ? 'currentColor' : `url(#lt-mono-bracket-${size})`}
+        stroke={isMono ? 'currentColor' : `url(#${logoId}-bracket)`}
         strokeWidth="2.5"
         strokeLinecap="round"
       />
       <path
         d="M19.5 7.5V17C19.5 18.1 18.6 19 17.5 19H13.5"
-        stroke={isMono ? 'currentColor' : `url(#lt-mono-bracket-${size})`}
+        stroke={isMono ? 'currentColor' : `url(#${logoId}-bracket)`}
         strokeWidth="2.5"
         strokeLinecap="round"
       />
@@ -109,11 +110,11 @@ export function LynkTraceLogo({
       {/* Central Real-time Telemetry Trace Pulse */}
       <path
         d="M5.5 16H10.5L13.5 10.5L17.5 21.5L20.5 16H26.5"
-        stroke={isMono ? 'currentColor' : `url(#lt-mono-pulse-${size})`}
+        stroke={isMono ? 'currentColor' : `url(#${logoId}-pulse)`}
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
-        filter={isMono ? undefined : `url(#lt-glow-${size})`}
+        filter={isMono ? undefined : `url(#${logoId}-glow)`}
       />
 
       {/* Telemetry Nodes in mono theme */}

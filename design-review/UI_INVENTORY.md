@@ -645,3 +645,405 @@ Nested path literals are joined within each route file. Public/protected array s
 | `/loading` | `<LoadingScreen />` | `src/app/router/public-routes.tsx:63` |
 | `/error-preview` | `<ErrorPreviewPage />` | `src/app/router/public-routes.tsx:67` |
 | `/` | `<RootLayout />` | `src/app/router/routes.tsx:8` |
+
+## Implementation coverage
+
+Current tree: 393 TSX files; 237 edited/new TSX files; 143 direct route-target TSX files. The inventory and state-reference flags above retain baseline provenance.
+
+Every current TSX file is accounted for below. Direct candidates have the eight-sample responsive census. Imported children share a surveyed parent but their conditional states are not claimed as independently mounted. Shared token inheritance alone is not a browser review pass. See source-coverage.json for full parent reachability.
+
+| File | Source status | Browser evidence |
+|---|---|---|
+| `src/app/App.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/AppDualSidebar.tsx` | Edited / checked | No independent mount recorded |
+| `src/app/layouts/AppHeader/AvatarDropdown/AvatarButton.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/AppHeader/AvatarDropdown/DropdownMenu.tsx` | Edited / checked | No independent mount recorded |
+| `src/app/layouts/AppHeader/AvatarDropdown/MenuDivider.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/AppHeader/AvatarDropdown/MenuGroup.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/AppHeader/AvatarDropdown/MenuItem.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/AppHeader/GlobalSearch.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/AppHeader/HelpMenu.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/AppHeader/index.tsx` | Edited / checked | No independent mount recorded |
+| `src/app/layouts/AppHeader/NotificationCenter.tsx` | Edited / checked | No independent mount recorded |
+| `src/app/layouts/AppHeader/OrgSwitcher.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/AppHeader/ProjectSwitcher.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/AppHeader/UserAvatarMenu.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/AppLayout.tsx` | Edited / checked | No independent mount recorded |
+| `src/app/layouts/auth-panels.tsx` | Edited / checked | No independent mount recorded |
+| `src/app/layouts/AuthenticatedAppLayout.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/AuthLayout.tsx` | Edited / checked | No independent mount recorded |
+| `src/app/layouts/ModuleLayout.tsx` | Edited / checked | No independent mount recorded |
+| `src/app/layouts/PrimaryRail.tsx` | Edited / checked | No independent mount recorded |
+| `src/app/layouts/QuotaCardWidget.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/RootLayout.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/layouts/SettingsLayout.tsx` | Edited / checked | No independent mount recorded |
+| `src/app/navigation/navigation.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/providers/AppProviders.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/providers/QueryProvider.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/router/DocumentHeadManager.tsx` | Edited / checked | No independent mount recorded |
+| `src/app/router/protected-route-guards.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/router/protected-routes.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/router/public-routes.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/router/route-guards.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/app/router/routes.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/components/ui/avatar.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/components/ui/badge.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/button.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/card.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/components/ui/command.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/components/ui/connector-selector.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/dialog.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/dropdown-menu.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/input-group.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/components/ui/input.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/label.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/PageLoader.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/components/ui/popover.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/quiet-hours-picker.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/route-condition-builder.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/severity-badge.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/sheet.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/skeleton.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/sonner.tsx` | Edited / checked | No independent mount recorded |
+| `src/components/ui/switch.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/table.tsx` | Edited / checked | No independent mount recorded |
+| `src/components/ui/tabs.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/components/ui/textarea.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/components/ui/tooltip.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/main.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/modules/ai/components/AiDrawer.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/modules/ai/components/AiDrawerChat.tsx` | Edited / checked | No independent mount recorded |
+| `src/modules/ai/components/AiDrawerInvestigate.tsx` | Edited / checked | No independent mount recorded |
+| `src/modules/ai/components/InvestigationResult.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/ai/components/Markdown.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/ai/components/states.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/alerting/components/AlertCatalogDetailDialog.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/alerting/components/alerting-ui.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/alerting/components/EffectivePolicyViewer.tsx` | Edited / checked | No independent mount recorded |
+| `src/modules/alerting/components/EntitlementRestrictedBanner.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/alerting/components/ExpressionBuilder.tsx` | Edited / checked | No independent mount recorded |
+| `src/modules/alerting/components/IncidentStateBadge.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/alerting/components/IncidentTimeline.tsx` | Edited / checked | No independent mount recorded |
+| `src/modules/alerting/components/ProjectOverrideModal.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/auth/components/GlobalStepUpModal.tsx` | Edited / checked | No independent mount recorded |
+| `src/modules/auth/components/LoginBackupCodeForm.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/auth/components/LoginForm.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/auth/components/LoginMetricsTransition.tsx` | Edited / checked | No independent mount recorded |
+| `src/modules/auth/components/LoginMfaForm.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/auth/components/MfaMethods.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/auth/components/PasswordRequirements.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/auth/components/PostLoginSetup.tsx` | Edited / checked | No independent mount recorded |
+| `src/modules/auth/components/profile/AccountOverviewPanel.tsx` | Edited / checked | AccountOverviewPanel (8 samples each) |
+| `src/modules/auth/components/profile/ActiveSessionsPanel.tsx` | Edited / checked | ActiveSessionsPanel (8 samples each) |
+| `src/modules/auth/components/profile/AddDeviceDialog.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/auth/components/profile/AuditLogsPanel.tsx` | Edited / checked | AuditLogsPanel (8 samples each) |
+| `src/modules/auth/components/profile/BackupCodesPanel.tsx` | Edited / checked | BackupCodesPanel (8 samples each) |
+| `src/modules/auth/components/profile/ChangePasswordPanel.tsx` | Edited / checked | ChangePasswordPanel (8 samples each) |
+| `src/modules/auth/components/profile/LinkedAccountsPanel.tsx` | Edited / checked | LinkedAccountsPanel (8 samples each) |
+| `src/modules/auth/components/profile/MfaRecoveryPanel.tsx` | Edited / checked | MfaRecoveryPanel (8 samples each) |
+| `src/modules/auth/components/profile/MfaSecurityPanel.tsx` | Edited / checked | MfaSecurityPanel (8 samples each) |
+| `src/modules/auth/components/profile/PasskeysPanel.tsx` | Edited / checked | PasskeysPanel (8 samples each) |
+| `src/modules/auth/components/profile/PersonalDetailsPanel.tsx` | Edited / checked | PersonalDetailsPanel (8 samples each) |
+| `src/modules/auth/components/profile/PrivacyAndDeletionPanel.tsx` | Edited / checked | PrivacyAndDeletionPanel (8 samples each) |
+| `src/modules/auth/components/profile/TrustedDevicesPanel.tsx` | Edited / checked | No independent mount recorded |
+| `src/modules/auth/components/RegisterForm.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/auth/components/SocialProviders.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/auth/pages/AccountDeletionConfirmPage.tsx` | Edited / checked | AccountDeletionConfirmPage (8 samples each) |
+| `src/modules/auth/pages/AccountUnlockConfirmPage.tsx` | Edited / checked | AccountUnlockConfirmPage (8 samples each) |
+| `src/modules/auth/pages/AccountUnlockRequestPage.tsx` | Source audited / shared recipes | AccountUnlockRequestPage (8 samples each) |
+| `src/modules/auth/pages/AuthCallbackPage.tsx` | Edited / checked | AuthCallbackPage (8 samples each) |
+| `src/modules/auth/pages/BackupCodesPage.tsx` | Source audited / shared recipes | BackupCodesPage (8 samples each) |
+| `src/modules/auth/pages/EffectiveAuthPolicyPage.tsx` | Edited / checked | EffectiveAuthPolicyPage (8 samples each) |
+| `src/modules/auth/pages/EmailVerificationStatusPage.tsx` | Edited / checked | No independent mount recorded |
+| `src/modules/auth/pages/ForgotPasswordPage.tsx` | Source audited / shared recipes | ForgotPasswordPage (8 samples each) |
+| `src/modules/auth/pages/LoginMfaPage.tsx` | Edited / checked | LoginMfaPage (8 samples each) |
+| `src/modules/auth/pages/LoginPage.tsx` | Edited / checked | LoginPage (8 samples each) |
+| `src/modules/auth/pages/RegisterPage.tsx` | Source audited / shared recipes | RegisterPage (8 samples each) |
+| `src/modules/auth/pages/ResetPasswordPage.tsx` | Edited / checked | ResetPasswordPage (8 samples each) |
+| `src/modules/auth/pages/SecurityCenterPage.tsx` | Edited / checked | SecurityCenterPage (8 samples each) |
+| `src/modules/auth/pages/SessionsPage.tsx` | Edited / checked | SessionsPage (8 samples each) |
+| `src/modules/auth/pages/SsoLoginPage.tsx` | Edited / checked | SsoLoginPage (8 samples each) |
+| `src/modules/auth/pages/StepUpPage.tsx` | Edited / checked | StepUpPage (8 samples each) |
+| `src/modules/auth/pages/VerifyEmailPage.tsx` | Edited / checked | VerifyEmailPage (8 samples each) |
+| `src/modules/billing/pages/CheckoutCancelPage.tsx` | Source audited / shared recipes | CheckoutCancelPage (8 samples each) |
+| `src/modules/billing/pages/CheckoutSuccessPage.tsx` | Source audited / shared recipes | CheckoutSuccessPage (8 samples each) |
+| `src/modules/dashboard/DashboardPage.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/components/AskAICard.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/modules/error-groups/components/ErrorGroupFilters.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/components/ErrorGroupHeader.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/components/ErrorGroupStatusBadge.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/components/ErrorOverviewCards.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/components/HistoryTimeline.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/components/LatestEventCard.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/components/MergeDialog.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/components/OccurrenceChart.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/components/RegressionBanner.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/components/RelatedEventsTable.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/components/ResolveDialog.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/error-groups/pages/ErrorGroupDetailPage.tsx` | Source audited / shared recipes | ErrorGroupDetailPage (8 samples each) |
+| `src/modules/error-groups/pages/ErrorGroupsListPage.tsx` | Source audited / shared recipes | ErrorGroupsListPage (8 samples each) |
+| `src/modules/organizations/components/ConnectorPicker.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/organizations/components/OrgCreationDialog.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/modules/organizations/pages/AcceptInviteLandingPage.tsx` | Edited / checked | AcceptInviteLandingPage (8 samples each) |
+| `src/modules/organizations/pages/CreateOrganizationPage.tsx` | Edited / checked | CreateOrganizationPage (8 samples each) |
+| `src/modules/projects/ActivityStream.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/modules/projects/components/ActiveProjectNav.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/modules/projects/components/ApiKeyRevealModal.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/projects/components/CreateProjectDialog.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/projects/components/project-page.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/projects/components/project-ui.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/projects/components/ProjectHeaderBar.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/projects/components/ProjectSidebar.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/modules/projects/components/ProjectSwitcher.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/modules/projects/components/UsageTrendChart.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/modules/search/components/PulseCommandPalette.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/modules/settings/pages/SettingsGeneralPage.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/act/AlertEventDetailPage.tsx` | Edited / checked | AlertEventDetailPage (8 samples each) |
+| `src/pages/act/AlertEventsPage.tsx` | Edited / checked | AlertEventsPage (8 samples each) |
+| `src/pages/act/AlertMetricsPage.tsx` | Edited / checked | AlertMetricsPage (8 samples each) |
+| `src/pages/act/AlertOverviewPage.tsx` | Edited / checked | AlertOverviewPage (8 samples each) |
+| `src/pages/act/AlertRulesPage.tsx` | Edited / checked | AlertRulesPage (8 samples each) |
+| `src/pages/act/ChannelDetailPage.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/act/ChannelsPage.tsx` | Edited / checked | AlertTemplatesPage (8 samples each) |
+| `src/pages/act/DeadLettersPage.tsx` | Edited / checked | AlertDeadLettersPage (8 samples each) |
+| `src/pages/act/EscalationDetailPage.tsx` | Edited / checked | EscalationDetailPage (8 samples each) |
+| `src/pages/act/EscalationsPage.tsx` | Source audited / shared recipes | EscalationsPage (8 samples each) |
+| `src/pages/act/IncidentDetailPage.tsx` | Edited / checked | IncidentDetailPage (8 samples each) |
+| `src/pages/act/IncidentsPage.tsx` | Edited / checked | IncidentsPage (8 samples each) |
+| `src/pages/act/RoutingRulesPage.tsx` | Edited / checked | RoutingRulesPage (8 samples each) |
+| `src/pages/act/SilencesPage.tsx` | Edited / checked | SilencesPage (8 samples each) |
+| `src/pages/admin/BillingPlansPage.tsx` | Edited / checked | BillingPlansPage (8 samples each) |
+| `src/pages/ai/AiAssistantPage.tsx` | Edited / checked | AiAssistantPage (8 samples each) |
+| `src/pages/ai/AiInvestigationsPage.tsx` | Edited / checked | AiInvestigationsPage (8 samples each) |
+| `src/pages/ai/AiKnowledgePage.tsx` | Edited / checked | AiKnowledgePage (8 samples each) |
+| `src/pages/ai/AiOverviewPage.tsx` | Edited / checked | AiOverviewPage (8 samples each) |
+| `src/pages/ai/AiReportsPage.tsx` | Edited / checked | AiReportsPage (8 samples each) |
+| `src/pages/ai/AiSettingsPage.tsx` | Edited / checked | AiSettingsPage (8 samples each) |
+| `src/pages/ai/AiUsagePage.tsx` | Edited / checked | AiUsagePage (8 samples each) |
+| `src/pages/billing/BillingUsagePage.tsx` | Edited / checked | BillingUsagePage (8 samples each) |
+| `src/pages/billing/InvoiceDetailPage.tsx` | Edited / checked | InvoiceDetailPage (8 samples each) |
+| `src/pages/billing/InvoicesPage.tsx` | Edited / checked | InvoicesPage (8 samples each) |
+| `src/pages/billing/PaymentMethodsPage.tsx` | Edited / checked | PaymentMethodsPage (8 samples each) |
+| `src/pages/billing/PlanPage.tsx` | Edited / checked | PlanPage (8 samples each) |
+| `src/pages/connections/ApiEndpointsPage.tsx` | Edited / checked | ApiEndpointsPage (8 samples each) |
+| `src/pages/connections/ConnectionHealthPage.tsx` | Edited / checked | ConnectionHealthPage (8 samples each) |
+| `src/pages/connections/ConnectionsOverview.tsx` | Edited / checked | ConnectionsOverview (8 samples each) |
+| `src/pages/connections/KeysTokensPage.tsx` | Edited / checked | KeysTokensPage (8 samples each) |
+| `src/pages/connections/PipelinePage.tsx` | Edited / checked | PipelinePage (8 samples each) |
+| `src/pages/connections/RateLimitsPage.tsx` | Edited / checked | RateLimitsPage (8 samples each) |
+| `src/pages/dashboards/board/kit.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/dashboards/BusinessMetrics.tsx` | Edited / checked | BusinessMetrics (8 samples each) |
+| `src/pages/dashboards/CreateReportPage.tsx` | Edited / checked | CreateReportPage (8 samples each) |
+| `src/pages/dashboards/DashboardsOverview.tsx` | Edited / checked | DashboardsOverview (8 samples each) |
+| `src/pages/dashboards/ErrorTriage.tsx` | Edited / checked | ErrorTriage (8 samples each) |
+| `src/pages/dashboards/ExecutiveCommandCenter.tsx` | Edited / checked | ExecutiveCommandCenter (8 samples each) |
+| `src/pages/dashboards/GeoAnalytics.tsx` | Edited / checked | GeoAnalytics (8 samples each) |
+| `src/pages/dashboards/InfrastructureCost.tsx` | Edited / checked | InfrastructureCost (8 samples each) |
+| `src/pages/dashboards/PerformanceDeepDive.tsx` | Edited / checked | PerformanceDeepDive (8 samples each) |
+| `src/pages/dashboards/RealtimeTraffic.tsx` | Edited / checked | RealtimeTraffic (8 samples each) |
+| `src/pages/dashboards/ReleaseQuality.tsx` | Edited / checked | ReleaseQuality (8 samples each) |
+| `src/pages/dashboards/ScheduledReportsPage.tsx` | Edited / checked | ScheduledReportsPage (8 samples each) |
+| `src/pages/dashboards/SecurityThreat.tsx` | Edited / checked | SecurityThreat (8 samples each) |
+| `src/pages/dashboards/TracingDependencyMap.tsx` | Edited / checked | TracingDependencyMap (8 samples each) |
+| `src/pages/dashboards/widgets.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/dashboards/WorldChoropleth.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/insights/AiOverviewPage.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/insights/AnomaliesPage.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/insights/CostUsagePage.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/pages/insights/PoliciesPage.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/pages/insights/ReleaseImpactPage.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/insights/RootCausePage.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/observe/components/detail-kit.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/components/perf.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/components/RelatedTab.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/observe/components/TimeSeriesChart.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/CronDetailPage.tsx` | Source audited / shared recipes | CronDetailPage (8 samples each) |
+| `src/pages/observe/CronsPage.tsx` | Edited / checked | CronsPage (8 samples each) |
+| `src/pages/observe/detail/detail-config.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/pages/observe/detail/detail-panels.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/detail/ResourceDetailPage.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/error-detail/BreadcrumbsTimeline.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/error-detail/ErrorDetailView.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/error-detail/SectionNavigation.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/error-detail/sections.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/error-detail/StackTraceViewer.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/error-detail/StickyErrorHeader.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/error-detail/SummaryCards.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/error-detail/ui.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/ErrorDetailPage.tsx` | Source audited / shared recipes | ErrorDetailPage (8 samples each) |
+| `src/pages/observe/ErrorGroupsPage.tsx` | Source audited / shared recipes | ErrorGroupsPage (8 samples each) |
+| `src/pages/observe/EventDetailPage.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/pages/observe/EventLoopPage.tsx` | Edited / checked | EventLoopPage (8 samples each) |
+| `src/pages/observe/EventsExplorer.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/pages/observe/ExecutiveDashboard.tsx` | Edited / checked | ExecutiveDashboard (8 samples each) |
+| `src/pages/observe/GcMonitoringPage.tsx` | Edited / checked | GcMonitoringPage (8 samples each) |
+| `src/pages/observe/LatencyPage.tsx` | Edited / checked | LatencyPage (8 samples each) |
+| `src/pages/observe/LogDetailPage.tsx` | Source audited / shared recipes | LogDetailPage (8 samples each) |
+| `src/pages/observe/LogsPage.tsx` | Source audited / shared recipes | LogsPage (8 samples each) |
+| `src/pages/observe/MetricDetailPage.tsx` | Source audited / shared recipes | MetricDetailPage (8 samples each) |
+| `src/pages/observe/MetricsPage.tsx` | Edited / checked | MetricsPage (8 samples each) |
+| `src/pages/observe/ProfileDetailPage.tsx` | Source audited / shared recipes | ProfileDetailPage (8 samples each) |
+| `src/pages/observe/ProfilingPage.tsx` | Source audited / shared recipes | ProfilingPage (8 samples each) |
+| `src/pages/observe/request-detail/RequestDetailView.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/request-detail/SectionNavigation.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/request-detail/sections.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/request-detail/StickyRequestHeader.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/request-detail/SummaryCards.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/request-detail/ui.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/RequestDetailPage.tsx` | Source audited / shared recipes | RequestDetailPage (8 samples each) |
+| `src/pages/observe/RequestsPage.tsx` | Source audited / shared recipes | RequestsPage (8 samples each) |
+| `src/pages/observe/RuntimeMetricsPage.tsx` | Edited / checked | RuntimeMetricsPage (8 samples each) |
+| `src/pages/observe/ServiceHealthPage.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/observe/SpanDetailPage.tsx` | Source audited / shared recipes | SpanDetailPage (8 samples each) |
+| `src/pages/observe/trace-detail/AIInvestigationSection.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/observe/trace-detail/CorrelatedSignalsSection.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/trace-detail/SectionNavigation.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/trace-detail/SpanDetailDrawer.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/trace-detail/SpanTreeWaterfall.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/trace-detail/StickyTraceHeader.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/trace-detail/SummaryCards.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/trace-detail/TraceDetailView.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/trace-detail/ui.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/observe/TraceDetailPage.tsx` | Source audited / shared recipes | TraceDetailPage (8 samples each) |
+| `src/pages/observe/TracesPage.tsx` | Source audited / shared recipes | TracesPage (8 samples each) |
+| `src/pages/services/ServiceCatalogPage.tsx` | Edited / checked | ServiceCatalogPage (8 samples each) |
+| `src/pages/services/ServiceDependenciesPage.tsx` | Edited / checked | ServiceDependenciesPage (8 samples each) |
+| `src/pages/services/ServiceSlosPage.tsx` | Edited / checked | ServiceSlosPage (8 samples each) |
+| `src/pages/settings/components/IntegrationAudit.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/settings/components/IntegrationDeliveries.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/settings/components/IntegrationRoutes.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/settings/DataRetentionPage.tsx` | Edited / checked | DataRetentionPage (8 samples each) |
+| `src/pages/settings/IntegrationDetailPage.tsx` | Edited / checked | IntegrationDetailPage (8 samples each) |
+| `src/pages/settings/IntegrationsAuditPage.tsx` | Edited / checked | IntegrationsAuditPage (8 samples each) |
+| `src/pages/settings/IntegrationsPage.tsx` | Edited / checked | IntegrationsPage (8 samples each) |
+| `src/pages/settings/SlackErrorPage.tsx` | Edited / checked | SlackErrorPage (8 samples each) |
+| `src/pages/settings/SlackSuccessPage.tsx` | Edited / checked | SlackSuccessPage (8 samples each) |
+| `src/pages/settings/WebhookDetailPage.tsx` | Source audited / shared recipes | WebhookDetailPage (8 samples each) |
+| `src/pages/settings/WebhooksPage.tsx` | Source audited / shared recipes | WebhooksPage (8 samples each) |
+| `src/pages/team/AuditLogsPage.tsx` | Source audited / shared recipes | AuditLogsPage (8 samples each) |
+| `src/pages/team/CompliancePage.tsx` | Source audited / shared recipes | CompliancePage (8 samples each) |
+| `src/pages/team/DomainsPage.tsx` | Edited / checked | DomainsPage (8 samples each) |
+| `src/pages/team/InvitationsPage.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/team/MemberDetailPage.tsx` | Source audited / shared recipes | MemberDetailPage (8 samples each) |
+| `src/pages/team/MembersPage.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/team/OrgOverviewPage.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/team/OrgProfilePage.tsx` | Edited / checked | OrgProfilePage (8 samples each) |
+| `src/pages/team/OrgSettingsPage.tsx` | Source audited / shared recipes | OrgSettingsPage (8 samples each) |
+| `src/pages/team/RolesPermissionsPage.tsx` | Edited / checked | RolesPermissionsPage (8 samples each) |
+| `src/pages/team/ScimPage.tsx` | Edited / checked | ScimPage (8 samples each) |
+| `src/pages/team/SdkConfigPage.tsx` | Edited / checked | SdkConfigPage (8 samples each) |
+| `src/pages/team/SecurityEventsPage.tsx` | Source audited / shared recipes | SecurityEventsPage (8 samples each) |
+| `src/pages/team/SsoPage.tsx` | Edited / checked | SsoPage (8 samples each) |
+| `src/pages/team/TeamPage.tsx` | Edited / checked | TeamPage (8 samples each) |
+| `src/pages/workspaces/AlertDeliveryLogsPage.tsx` | Source audited / shared recipes | AlertDeliveryLogsPage (8 samples each) |
+| `src/pages/workspaces/AlertRouteWizardPage.tsx` | Edited / checked | AlertRouteWizardPage (8 samples each) |
+| `src/pages/workspaces/CreateProjectWizardPage.tsx` | Source audited / shared recipes | CreateProjectWizardPage (8 samples each) |
+| `src/pages/workspaces/DeadLetterQueuePage.tsx` | Edited / checked | DeadLetterQueuePage (8 samples each) |
+| `src/pages/workspaces/MemberAlertPreferencesPage.tsx` | Edited / checked | MemberAlertPreferencesPage (8 samples each) |
+| `src/pages/workspaces/ProjectActivityPage.tsx` | Edited / checked | ProjectActivityPage (8 samples each) |
+| `src/pages/workspaces/ProjectAlertChannelsPage.tsx` | Edited / checked | ProjectAlertChannelsPage (8 samples each) |
+| `src/pages/workspaces/ProjectAlertRoutesPage.tsx` | Source audited / shared recipes | ProjectAlertRoutesPage (8 samples each) |
+| `src/pages/workspaces/ProjectAlertsPage.tsx` | Source audited / shared recipes | ProjectAlertsPage (8 samples each) |
+| `src/pages/workspaces/ProjectAnalyticsCharts.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/ProjectAnalyticsPage.tsx` | Edited / checked | ProjectAnalyticsPage (8 samples each) |
+| `src/pages/workspaces/ProjectApiKeysPage.tsx` | Edited / checked | ProjectApiKeysPage (8 samples each) |
+| `src/pages/workspaces/ProjectConnectorsPage.tsx` | Edited / checked | ProjectConnectorsPage (8 samples each) |
+| `src/pages/workspaces/ProjectEnvironmentsPage.tsx` | Edited / checked | ProjectEnvironmentsPage (8 samples each) |
+| `src/pages/workspaces/ProjectMembersPage.tsx` | Edited / checked | ProjectMembersPage (8 samples each) |
+| `src/pages/workspaces/ProjectOverviewPage.tsx` | Edited / checked | ProjectOverviewPage (8 samples each) |
+| `src/pages/workspaces/ProjectSettingsPage.tsx` | Edited / checked | ProjectSettingsPage (8 samples each) |
+| `src/pages/workspaces/ProjectShellPage.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/ProjectsPage.tsx` | Source audited / shared recipes | ProjectsPage (8 samples each) |
+| `src/pages/workspaces/ProjectThresholdsPage.tsx` | Edited / checked | ProjectThresholdsPage (8 samples each) |
+| `src/pages/workspaces/ProjectUsagePage.tsx` | Edited / checked | ProjectUsagePage (8 samples each) |
+| `src/pages/workspaces/ProjectUuidRedirect.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/pages/workspaces/RemoteConfig/components/AuditLogPanel.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/ConfigNav.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/workspaces/RemoteConfig/components/DependencyGraphModal.tsx` | Edited / checked | No independent mount recorded |
+| `src/pages/workspaces/RemoteConfig/components/DraftStateBanner.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/HelpSystem.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/InheritanceVisualizer.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/NumberField.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/PublishDrawer.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/RemoteConfigEmptyState.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/RemoteConfigErrorState.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/RemoteConfigHeader.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/RemoteConfigNav.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/RemoteConfigOverview.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/RemoteConfigSkeleton.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/RolloutStrategyPanel.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/components/SdkTelemetryPanel.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/RemoteConfigPanel.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/tabs/FeaturesTab.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/tabs/InstrumentationTab.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/tabs/KillswitchesTab.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/tabs/LimitsTab.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/tabs/PrivacyTab.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/tabs/SamplingTab.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfig/tabs/TransportTab.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/pages/workspaces/RemoteConfigPage.tsx` | Edited / checked | RemoteConfigPage (8 samples each) |
+| `src/shared/components/animations/DomainVerificationAnimation.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/components/EmptyState.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/components/EmptyStateView.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/components/error-boundary/AppErrorBoundary.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/components/error-boundary/ErrorPreviewPage.tsx` | Source audited / shared recipes | ErrorPreviewPage (8 samples each) |
+| `src/shared/components/error-boundary/RouteErrorBoundary.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/shared/components/LoadingScreen.tsx` | Source audited / shared recipes | LoadingScreen (8 samples each) |
+| `src/shared/components/LynkTraceLogo.test.tsx` | Edited / checked | No independent mount recorded |
+| `src/shared/components/LynkTraceLogo.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/components/NotFoundPage.tsx` | Edited / checked | No independent mount recorded |
+| `src/shared/components/ParticleField.tsx` | Edited / checked | No independent mount recorded |
+| `src/shared/components/PulsivLogo.tsx` | Source audited / shared recipes | No independent mount recorded |
+| `src/shared/motion/ai.tsx` | Edited / checked | No independent mount recorded |
+| `src/shared/motion/AnimatedEmptyState.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/motion/CreationTransition.tsx` | Edited / checked | No independent mount recorded |
+| `src/shared/motion/data-motion.tsx` | Edited / checked | No independent mount recorded |
+| `src/shared/motion/elements.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/motion/interactions.tsx` | Edited / checked | No independent mount recorded |
+| `src/shared/motion/LoadingBoundary.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/motion/MotionPreferenceContext.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/motion/MotionProvider.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/motion/overlays.tsx` | Edited / checked | No independent mount recorded |
+| `src/shared/motion/PageTransition.tsx` | Edited / checked | No independent mount recorded |
+| `src/shared/motion/scroll.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/motion/WorkflowProgress.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/ask-ai/AskAiButton.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/ask-ai/AskAiModal.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/ask-ai.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/controls/controls.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/controls/TableToolbar.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/controls/TimeRangePicker.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/controls.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/form.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/infinite.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/InfiniteCards.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/InfiniteTable.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/JsonViewer.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/primitives.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/selection/SelectionContext.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/sheet.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/signal.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/Skeletons.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/Tabs.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/observe/VirtualList.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/skeletons/AuthCardSkeleton.tsx` | Edited / checked | No independent mount recorded |
+| `src/shared/skeletons/pages.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/skeletons/primitives.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/skeletons/RouteSkeleton.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/skeletons/workspace.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/connector-icon.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/loading/AppBootstrapLoader.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/loading/DelayedLoading.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/loading/MetricLoader.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/loading/ParticleLoadingCanvas.tsx` | Edited / checked | No independent mount recorded |
+| `src/shared/ui/loading/RouteLoadingRegion.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/loading/TableLoadingRows.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/pulse/auth.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/pulse/chart-tooltip.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/pulse/chips.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/pulse/controls.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/pulse/metrics.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/pulse/surfaces.tsx` | Edited / checked | Reachable from surveyed parent; conditional branches unproven |
+| `src/shared/ui/sentinel/index.tsx` | Source audited / shared recipes | Reachable from surveyed parent; conditional branches unproven |
+| `src/theme/ThemeProvider.tsx` | Edited / checked | No independent mount recorded |
+| `src/theme/ThemeSwitcher.tsx` | Edited / checked | No independent mount recorded |

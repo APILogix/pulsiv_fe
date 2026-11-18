@@ -1,8 +1,9 @@
-# Sentinel design
+# LynkTrace design
 
-Index of surface-level design records for the Sentinel console. Tokens live in
-`src/app/index.css`; this folder records the decisions made on top of them, one
-folder per surface.
+The approved 18 November 2026 redesign governs every console surface. Tokens
+live in `src/styles/design-tokens.css`; `src/app/index.css` exposes their
+Tailwind aliases. Theme boot and React use Light, Dark and System. The shipped
+contract and measured evidence are in [the final review](../design-review/FINAL_REVIEW.md).
 
 | Surface | Record | Status |
 |---|---|---|
@@ -14,11 +15,14 @@ folder per surface.
 | Alerting (overview, incidents, events, rules, escalations, templates, silences, routing, metrics, dead letters) | [alerting/DESIGN.md](alerting/DESIGN.md) | Shipped |
 ## Shared foundations
 
-- Theme: dark only, cool zinc neutrals (`--bg` to `--bg3`, `--border`, `--border2`, `--text` to `--text3`). No light theme; `prefers-contrast: more` replaces it.
-- Colour channels: `--brand` is the product (white in Mono), `--green`/`--red`/`--amber` are truth (state), `--ai` is model output only. Colour never decorates chrome.
-- Type: Inter for UI, JetBrains Mono only for code, data, identifiers, and measurements. Tracking stays between -0.02em and -0.035em on headings.
-- Radius: `--radius` (6px) for controls, `--radius-lg` (10px) for larger surfaces.
-- Motion: one authored moment per surface, exponential ease-out, disabled under `prefers-reduced-motion`.
+- Theme: slate canvas/surfaces with distinct readable inks in both Light and Dark. System follows OS preference; a manual preference persists. The synchronous boot script resolves the theme before React. `prefers-contrast: more` strengthens either palette.
+- Colour: `--brand` is product action, status roles describe state, and `--ai` identifies model output. Pair brand/AI/destructive fills with their dedicated foreground roles. Never use a bright dark-theme status text role as a solid button fill with white text.
+- Type: self-hosted Public Sans for UI, JetBrains Mono for code and numeric readings. Type scale 11/12/13/14/16/26/30px; mobile titles 22px. Spacing 4/8/12/16/24/32/48/64px.
+- Radius: 8px controls, 12px surfaces, 16px modals. Layers: sticky 10, navigation 30, overlay 100, popover 110, toast 120.
+- Motion: transform/opacity only, 120–250ms, ease-out enter/ease-in exit, no looping decoration or spring overshoot. Reduced motion disables it. Workflow/data timing remains intact.
+- States: content-shaped skeleton groups reserve geometry and wait 120ms before becoming visible; requests and ready content are immediate. Empty states give a next action. Errors show recovery first and diagnostics in a disclosure.
+- Responsive: 44px hit areas; a focus-trapped mobile navigation drawer; complete mobile list cards or bounded tables with a sticky identity column. Keep all table fields available. Do not rely on document overflow being hidden to conceal clipped content.
+- Scope: preserve live API wiring, routes, query/cache timing and mutations. Existing sample dashboards remain explicitly labeled. Older per-surface records describe their information hierarchy; this contract supersedes their historical palette/font/motion instructions.
 
 ## Adding a surface record
 

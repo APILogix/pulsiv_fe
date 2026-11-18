@@ -3,5 +3,5 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
-  test: { environment: 'node', setupFiles: ['src/test/setup.ts'], include: ['src/**/*.test.ts'], exclude: ['node_modules/**', 'dist/**', '.agents/**'] },
+  test: { environment: 'node', setupFiles: ['src/test/setup.ts'], include: ['src/**/*.test.{ts,tsx}'], exclude: ['node_modules/**', 'dist/**', '.agents/**'] },
 });

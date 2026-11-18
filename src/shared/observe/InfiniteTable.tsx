@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { useState, useRef, useEffect, useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AnimatedEmptyState, type EmptyIllustration } from "@/shared/motion";
+import { AnimatedEmptyState, type EmptyIllustration } from "@/shared/motion/AnimatedEmptyState";
 import { VirtualList } from "./VirtualList";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 

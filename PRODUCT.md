@@ -30,17 +30,17 @@ Observability with a model watching alongside the human (inferred): anomaly dete
 ## Capabilities and Constraints
 
 - Stack: React 19, Vite, Tailwind v4, react-router 7, TanStack Query, zustand, hand-rolled SVG charts (no chart library).
-- Dashboard pages currently run without a backend: they must render complete, deterministic sample data and make no API calls (user decision, first request). Real API wiring returns later behind the same data seams.
-- Dark theme only; `prefers-contrast: more` is the accessibility variant. Tokens live in `src/app/index.css`.
+- Preserve each page's existing data source: role-dashboard sample data stays visibly labeled; API-backed pages retain their real API/query contracts. The redesign does not authorize replacing live data with fixtures.
+- Light, Dark and System themes with manual persistence and pre-React resolution. High-contrast preference strengthens either palette. Tokens live in `src/styles/design-tokens.css`; see `design/DESIGN.md`.
 - Model output (`--ai`) is a distinct channel and must never be confused with measured telemetry.
 
 ## Brand Commitments
 
-- Name: LynkTrace. Existing app-wide foundation (zinc dark tokens, Inter UI, JetBrains Mono for data) is shared with every other surface and stays.
+- Name: LynkTrace. The approved app-wide foundation uses slate surfaces, cobalt product actions, Public Sans UI and JetBrains Mono readings across both themes.
 
 ## Evidence on Hand
 
-- No real customer data in the frontend. All dashboard figures are synthetic sample data and must read as such (a visible "Sample data" marker), never as claims about real customers or benchmarks.
+- Existing deterministic role-dashboard figures are synthetic and retain their visible "Sample data" marker. API-backed views are not represented as synthetic. Visual-review fixtures run only in isolated browser sessions and make no live backend writes.
 
 ## Product Principles
 

@@ -6,7 +6,7 @@ import clsx from 'clsx';
 import { LynkTraceLogo } from '@/shared/components/LynkTraceLogo';
 import { mainNavigation, type MainNavItem } from '@/app/navigation/navigation';
 import { prefetchRoute } from '@/app/router/route-prefetch';
-import { SPRING } from '@/shared/motion';
+import { SPRING } from "@/shared/motion/tokens";
 import { useAiDrawerStore } from '@/modules/ai/store/ai-drawer.store';
 import { useOrgStore } from '@/modules/organizations/store/org.store';
 import { orgPath } from '@/app/router/org-routes';

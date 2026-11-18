@@ -1,5 +1,7 @@
 # Workspaces
 
+> Current foundation: [Light/Dark/System contract](../DESIGN.md), Public Sans UI, semantic foreground/fill pairs, 44px controls and bounded transform/opacity motion. This approved contract supersedes historical Mono, zinc-only, Inter or decorative-motion instructions below; existing data sources and domain actions remain intact.
+
 Mode: Operate. The projects list (`/:org/projects`), project creation (`/:org/projects/new`), and every tab of a selected project (`/:org/p/:publicId/*`): overview, analytics, usage, activity, environments, API keys, remote config, incidents, alert rules, channels, routing and route detail, connectors, delivery log, dead letters, my notifications, members, and settings.
 
 ## Direction

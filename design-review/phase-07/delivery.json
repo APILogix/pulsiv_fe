@@ -1,0 +1,179 @@
+{
+  "method": "Same emitted JS/CSS walk and gzipSync defaults for both fresh production builds. Document references are scripts/styles/modulepreload links, not all transitive imports or actual HTTP transfer.",
+  "before": {
+    "all": {
+      "files": 277,
+      "bytes": 3682455,
+      "gzipBytes": 1249755
+    },
+    "documentReferenced": {
+      "files": 8,
+      "bytes": 770678,
+      "gzipBytes": 203742
+    },
+    "documentJS": {
+      "files": 7,
+      "bytes": 551837,
+      "gzipBytes": 169415
+    },
+    "css": {
+      "files": 1,
+      "bytes": 218841,
+      "gzipBytes": 34327
+    },
+    "largest": [
+      {
+        "file": "assets/index-CWKDHYs6.css",
+        "bytes": 218841,
+        "gzipBytes": 34327
+      },
+      {
+        "file": "assets/react-core-DcVtC1FV.js",
+        "bytes": 216280,
+        "gzipBytes": 69301
+      },
+      {
+        "file": "assets/motion-vendor-CDK1nRuk.js",
+        "bytes": 127494,
+        "gzipBytes": 41886
+      },
+      {
+        "file": "assets/map-vendor-aQck_uCj.js",
+        "bytes": 102487,
+        "gzipBytes": 35647
+      },
+      {
+        "file": "assets/AuthenticatedAppLayout-Cjg5K9GB.js",
+        "bytes": 91632,
+        "gzipBytes": 26601
+      },
+      {
+        "file": "assets/router-vendor-D0K1n05U.js",
+        "bytes": 90515,
+        "gzipBytes": 30621
+      },
+      {
+        "file": "assets/RemoteConfigPanel-Jn9s4rD_.js",
+        "bytes": 88880,
+        "gzipBytes": 28373
+      },
+      {
+        "file": "assets/index-7OabQi5O.js",
+        "bytes": 83724,
+        "gzipBytes": 24663
+      },
+      {
+        "file": "assets/radix-vendor-CB0KqCu0.js",
+        "bytes": 76653,
+        "gzipBytes": 23462
+      },
+      {
+        "file": "assets/skeletons-tvjnMzY8.js",
+        "bytes": 75928,
+        "gzipBytes": 18595
+      }
+    ]
+  },
+  "after": {
+    "all": {
+      "files": 279,
+      "bytes": 3668370,
+      "gzipBytes": 1250105
+    },
+    "documentReferenced": {
+      "files": 8,
+      "bytes": 759958,
+      "gzipBytes": 204511
+    },
+    "documentJS": {
+      "files": 7,
+      "bytes": 556477,
+      "gzipBytes": 170760
+    },
+    "css": {
+      "files": 1,
+      "bytes": 203481,
+      "gzipBytes": 33751
+    },
+    "largest": [
+      {
+        "file": "assets/react-core-DcVtC1FV.js",
+        "bytes": 216280,
+        "gzipBytes": 69301
+      },
+      {
+        "file": "assets/index-C-4Nx5Qi.css",
+        "bytes": 203481,
+        "gzipBytes": 33751
+      },
+      {
+        "file": "assets/motion-vendor-CDK1nRuk.js",
+        "bytes": 127494,
+        "gzipBytes": 41886
+      },
+      {
+        "file": "assets/map-vendor-aQck_uCj.js",
+        "bytes": 102487,
+        "gzipBytes": 35647
+      },
+      {
+        "file": "assets/AuthenticatedAppLayout-Ct5R_1nD.js",
+        "bytes": 92585,
+        "gzipBytes": 26969
+      },
+      {
+        "file": "assets/router-vendor-D0K1n05U.js",
+        "bytes": 90515,
+        "gzipBytes": 30621
+      },
+      {
+        "file": "assets/RemoteConfigPanel-CZScahvJ.js",
+        "bytes": 89243,
+        "gzipBytes": 28422
+      },
+      {
+        "file": "assets/index-RsJz1Dfg.js",
+        "bytes": 86266,
+        "gzipBytes": 25291
+      },
+      {
+        "file": "assets/skeletons-RgNgTjQS.js",
+        "bytes": 77090,
+        "gzipBytes": 18977
+      },
+      {
+        "file": "assets/radix-vendor-xCAK0xZp.js",
+        "bytes": 76653,
+        "gzipBytes": 23462
+      }
+    ]
+  },
+  "delta": {
+    "all": {
+      "bytes": -14085,
+      "gzipBytes": 350,
+      "gzipPercent": 0.03
+    },
+    "documentReferenced": {
+      "bytes": -10720,
+      "gzipBytes": 769,
+      "gzipPercent": 0.38
+    },
+    "documentJS": {
+      "bytes": 4640,
+      "gzipBytes": 1345,
+      "gzipPercent": 0.79
+    },
+    "css": {
+      "bytes": -15360,
+      "gzipBytes": -576,
+      "gzipPercent": -1.68
+    }
+  },
+  "fonts": {
+    "publicSansBytes": 26832,
+    "jetBrainsMonoBytes": 31432,
+    "totalWoff2Bytes": 58264,
+    "excludedFromJSAndCSS": true
+  }
+}

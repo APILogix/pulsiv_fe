@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { AnimatedEmptyState, type EmptyIllustration } from "@/shared/motion";
+import { AnimatedEmptyState, type EmptyIllustration } from "@/shared/motion/AnimatedEmptyState";
 import { CardSkeleton } from "./Skeletons";
 
 interface InfiniteCardsProps<T> {

@@ -190,7 +190,7 @@ export function AccountOverviewPanel() {
               />
             ) : (
               <div
-                className="min-w-0 flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-[var(--border2)] text-[22px] font-semibold text-white sm:size-18 sm:text-[24px]"
+                className="min-w-0 flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-[var(--border2)] text-[22px] font-semibold text-[var(--brand-fg)] sm:size-18 sm:text-[24px]"
                 style={avatarStyle}
               >
                 {initialsForName(user.display_name)}
@@ -224,7 +224,7 @@ export function AccountOverviewPanel() {
           </div>
 
           <div className="min-w-0 flex flex-wrap items-center gap-2.5">
-            <Button asChild variant="outline" className="border-[var(--border2)] bg-[var(--bg2)] text-[var(--text)] hover:bg-[var(--bg3)] hover:text-white">
+            <Button asChild variant="outline" className="border-[var(--border2)] bg-[var(--bg2)] text-[var(--text)] hover:bg-[var(--bg3)] hover:text-[var(--text)]">
               <Link to="/account/profile">
                 <User className="mr-1.5 size-3.5" />
                 Edit profile

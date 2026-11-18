@@ -34,7 +34,7 @@ export const FOCUS_COLUMN = "w-full max-w-[720px]";
  * shell's vertical padding. `FillPage` only knows about the app header, so it
  * overflows inside the project shell.
  */
-export const PROJECT_FILL_HEIGHT = "calc(100dvh - (var(--header-height) * 2) - 3rem)";
+export const PROJECT_FILL_HEIGHT = "calc(100dvh - var(--app-header-height) - var(--header-height) - 3rem)";
 
 /** Root of every workspace page: the rail plus the 24px zone rhythm. */
 export function WorkspacePage({ children, className }: { children: ReactNode; className?: string }) {
@@ -302,10 +302,10 @@ export interface SheetColumn {
 }
 
 /** Responsive column helpers. Pass the same class to the column and its cells. */
-export const HIDE_BELOW_SM = "hidden sm:table-cell";
-export const HIDE_BELOW_MD = "hidden md:table-cell";
-export const HIDE_BELOW_LG = "hidden lg:table-cell";
-export const HIDE_BELOW_XL = "hidden xl:table-cell";
+export const HIDE_BELOW_SM = "table-cell";
+export const HIDE_BELOW_MD = "table-cell";
+export const HIDE_BELOW_LG = "table-cell";
+export const HIDE_BELOW_XL = "table-cell";
 
 /**
  * Semantic table that owns no border of its own (the sheet does) and never
@@ -326,7 +326,7 @@ export function SheetTable({
 }) {
   return (
     <div data-table-scroll="" tabIndex={0} role="region" aria-label={caption ?? "Collection table, scroll for more columns"} className={cn("sidebar-scroll min-w-0 max-w-full overflow-x-auto", className)}>
-      <table className="w-full border-collapse text-left text-[13px]" style={minWidth ? { minWidth } : undefined}>
+      <table className="w-full border-collapse text-left text-[13px]" style={{ minWidth: minWidth ?? 720 }}>
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
           <tr className="border-b border-[var(--border)]">

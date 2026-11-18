@@ -11,7 +11,7 @@ export function EmptyStateView({ icon: Icon = Inbox, title, description, action,
     <span className="mb-4 inline-flex size-11 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg2)] text-[var(--text2)]"><Icon className="size-5" aria-hidden="true" /></span>
     <h3 className="text-[14px] font-semibold text-[var(--text)]">{title}</h3>
     <p className="mt-2 max-w-[48ch] text-[14px] leading-relaxed text-[var(--text2)]">{description ?? 'There is nothing to display here yet.'}</p>
-    <div className="mt-5 flex flex-wrap items-center justify-center gap-2">{action || secondaryAction ? <>{action}{secondaryAction}</> : <Button variant="outline" onClick={() => window.location.reload()}><RefreshCw className="size-4" aria-hidden="true" />Refresh view</Button>}</div>
+    <div className="mt-5 flex flex-wrap items-center justify-center gap-2">{action || secondaryAction ? <>{action}{secondaryAction}</> : <Button type="button" variant="outline" onClick={() => window.location.reload()}><RefreshCw className="size-4" aria-hidden="true" />Refresh view</Button>}</div>
     {hint && <div className="mt-3 max-w-[48ch] text-[12px] leading-relaxed text-[var(--text3)]">{hint}</div>}
   </div>;
 }

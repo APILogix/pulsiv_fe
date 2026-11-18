@@ -293,7 +293,7 @@ export function SectionCard({ title, description, action, children, className }:
 // expands cleanly on medium/small viewports or wrapped toolbars, and never squashes controls.
 export function FillPage({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("explorer-page flex min-w-0 min-h-[calc(100dvh-var(--header-height)-3rem)] flex-col gap-6", className)}>
+    <div className={cn("explorer-page flex min-w-0 min-h-[calc(100dvh-var(--app-header-height)-3rem)] flex-col gap-6", className)}>
       {children}
     </div>
   );

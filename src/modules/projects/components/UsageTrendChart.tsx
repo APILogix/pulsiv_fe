@@ -199,7 +199,7 @@ export function UsageTrendChart({
           <summary className="cursor-pointer rounded-[var(--radius-lg)] px-4 py-2.5 text-[12px] text-[var(--text2)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--border2)]">
             View chart data as a table
           </summary>
-          <div className="sidebar-scroll max-h-64 overflow-auto border-t border-[var(--border)]">
+          <div className="sidebar-scroll max-h-64 overflow-auto border-t border-[var(--border)]" data-table-scroll="" tabIndex={0} role="region" aria-label="Data table, scroll for more columns">
             <table className="w-full text-left text-[12px]">
               <caption className="sr-only">{ariaLabel} data</caption>
               <thead className="sticky top-0 bg-[var(--bg1)]">

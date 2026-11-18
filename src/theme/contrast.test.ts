@@ -33,6 +33,9 @@ describe.each(['light', 'dark'])('%s theme contrast contracts', mode => {
     for (const background of ['brand', 'brand-d']) expect(ratio(tokens['brand-fg'], tokens[background])).toBeGreaterThanOrEqual(4.5);
     for (const background of ['danger-fill', 'danger-hover']) expect(ratio(tokens['danger-fg'], tokens[background])).toBeGreaterThanOrEqual(4.5);
   });
+  it('keeps generated avatar initials readable on every identity fill', () => {
+    for (const tone of ['ai', 'brand', 'violet', 'red', 'amber', 'green']) expect(ratio(tokens['brand-fg'], tokens[tone]), tone + ' avatar').toBeGreaterThanOrEqual(4.5);
+  });
   it('gives input boundaries and focus indicators at least 3:1 contrast', () => {
     for (const surface of ['bg', 'bg1', 'bg2']) {
       expect(ratio(tokens.border2, tokens[surface])).toBeGreaterThanOrEqual(3);

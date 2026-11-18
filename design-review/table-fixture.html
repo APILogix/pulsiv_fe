@@ -1,0 +1,29 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Responsive table check</title></head>
+<body><div id="fixture"></div><script type="module">
+import React, { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { InfiniteTable } from '/src/shared/observe/InfiniteTable.tsx';
+import '/src/app/index.css';
+const items = [
+  { id:'one', name:'Checkout request', status:'200 OK', latency:'124 ms', environment:'Production' },
+  { id:'two', name:'Search request', status:'503 unavailable', latency:'812 ms', environment:'Staging' },
+  { id:'three', name:'Sign-in request', status:'200 OK', latency:'42 ms', environment:'Production' }
+];
+const columns = ['name','status','latency','environment'].map(key => ({ key, header:key, cell:row => row[key] }));
+function Fixture() {
+  const [selected,setSelected] = useState(new Set());
+  const [opened,setOpened] = useState('');
+  const [submits,setSubmits] = useState(0);
+  const view = React.createElement('main',{style:{padding:16,maxWidth:900,margin:'auto'}},
+    React.createElement(InfiniteTable,{items,columns,queryKey:['presentation-check'],getKey:row=>row.id,pageSize:2,selectable:true,selectedKeys:selected,
+      onSelectToggle:id=>setSelected(previous=>{const next=new Set(previous);if(next.has(id))next.delete(id);else next.add(id);return next}),
+      onSelectAllToggle:ids=>setSelected(previous=>previous.size===ids.length?new Set():new Set(ids)),
+      onRowClick:row=>setOpened(row.id)}),
+    React.createElement('output',{id:'selected'},[...selected].join(',')),
+    React.createElement('output',{id:'opened'},opened),
+    React.createElement('output',{id:'submits'},submits)
+  );
+  return React.createElement('form',{onSubmit:event=>{event.preventDefault();setSubmits(count=>count+1)}},view);
+}
+createRoot(document.getElementById('fixture')).render(React.createElement(Fixture));
+</script></body></html>

@@ -9,7 +9,7 @@ export function initialsForName(name?: string | null) {
 }
 
 export function colorForId(id?: string | null) {
-  const palette = ['#0f766e', '#2563eb', '#7c3aed', '#be123c', '#b45309', '#047857'];
+  const palette = ['var(--ai)', 'var(--brand)', 'var(--violet)', 'var(--red)', 'var(--amber)', 'var(--green)'];
   const source = id || 'user';
   let hash = 0;
   for (let i = 0; i < source.length; i += 1) {

@@ -1,0 +1,8 @@
+[
+  "src/modules/projects/components/UsageTrendChart.tsx",
+  "src/pages/dashboards/PerformanceDeepDive.tsx",
+  "src/pages/workspaces/ProjectAnalyticsCharts.tsx",
+  "src/shared/components/error-boundary/AppErrorBoundary.tsx",
+  "src/shared/observe/controls/controls.tsx",
+  "src/shared/observe/infinite.tsx"
+]

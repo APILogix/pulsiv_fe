@@ -1,0 +1,408 @@
+{"page":"AnimatedRoute","theme":"light","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AnimatedRoute","theme":"light","width":1024,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AnimatedRoute","theme":"light","width":768,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AnimatedRoute","theme":"light","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AnimatedRoute","theme":"dark","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AnimatedRoute","theme":"dark","width":1024,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AnimatedRoute","theme":"dark","width":768,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AnimatedRoute","theme":"dark","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"DashboardsOverview","theme":"light","width":1440,"resolved":"/acme/dashboards/overview","heading":"Dashboards","overflow":false,"smallTargets":12,"errors":0}
+{"page":"DashboardsOverview","theme":"light","width":1024,"resolved":"/acme/dashboards/overview","heading":"Dashboards","overflow":false,"smallTargets":12,"errors":0}
+{"page":"DashboardsOverview","theme":"light","width":768,"resolved":"/acme/dashboards/overview","heading":"Dashboards","overflow":false,"smallTargets":12,"errors":0}
+{"page":"DashboardsOverview","theme":"light","width":360,"resolved":"/acme/dashboards/overview","heading":"Dashboards","overflow":false,"smallTargets":12,"errors":0}
+{"page":"DashboardsOverview","theme":"dark","width":1440,"resolved":"/acme/dashboards/overview","heading":"Dashboards","overflow":false,"smallTargets":12,"errors":0}
+{"page":"DashboardsOverview","theme":"dark","width":1024,"resolved":"/acme/dashboards/overview","heading":"Dashboards","overflow":false,"smallTargets":12,"errors":0}
+{"page":"DashboardsOverview","theme":"dark","width":768,"resolved":"/acme/dashboards/overview","heading":"Dashboards","overflow":false,"smallTargets":12,"errors":0}
+{"page":"DashboardsOverview","theme":"dark","width":360,"resolved":"/acme/dashboards/overview","heading":"Dashboards","overflow":false,"smallTargets":12,"errors":0}
+{"page":"ExecutiveCommandCenter","theme":"light","width":1440,"resolved":"/acme/dashboards/executive","heading":"Executive overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ExecutiveCommandCenter","theme":"light","width":1024,"resolved":"/acme/dashboards/executive","heading":"Executive overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ExecutiveCommandCenter","theme":"light","width":768,"resolved":"/acme/dashboards/executive","heading":"Executive overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ExecutiveCommandCenter","theme":"light","width":360,"resolved":"/acme/dashboards/executive","heading":"Executive overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ExecutiveCommandCenter","theme":"dark","width":1440,"resolved":"/acme/dashboards/executive","heading":"Executive overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ExecutiveCommandCenter","theme":"dark","width":1024,"resolved":"/acme/dashboards/executive","heading":"Executive overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ExecutiveCommandCenter","theme":"dark","width":768,"resolved":"/acme/dashboards/executive","heading":"Executive overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ExecutiveCommandCenter","theme":"dark","width":360,"resolved":"/acme/dashboards/executive","heading":"Executive overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PerformanceDeepDive","theme":"light","width":1440,"resolved":"/acme/dashboards/performance","heading":"Performance overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PerformanceDeepDive","theme":"light","width":1024,"resolved":"/acme/dashboards/performance","heading":"Performance overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PerformanceDeepDive","theme":"light","width":768,"resolved":"/acme/dashboards/performance","heading":"Performance overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PerformanceDeepDive","theme":"light","width":360,"resolved":"/acme/dashboards/performance","heading":"Performance overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PerformanceDeepDive","theme":"dark","width":1440,"resolved":"/acme/dashboards/performance","heading":"Performance overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PerformanceDeepDive","theme":"dark","width":1024,"resolved":"/acme/dashboards/performance","heading":"Performance overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PerformanceDeepDive","theme":"dark","width":768,"resolved":"/acme/dashboards/performance","heading":"Performance overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PerformanceDeepDive","theme":"dark","width":360,"resolved":"/acme/dashboards/performance","heading":"Performance overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ErrorTriage","theme":"light","width":1440,"resolved":"/acme/dashboards/errors","heading":"Error overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ErrorTriage","theme":"light","width":1024,"resolved":"/acme/dashboards/errors","heading":"Error overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ErrorTriage","theme":"light","width":768,"resolved":"/acme/dashboards/errors","heading":"Error overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ErrorTriage","theme":"light","width":360,"resolved":"/acme/dashboards/errors","heading":"Error overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ErrorTriage","theme":"dark","width":1440,"resolved":"/acme/dashboards/errors","heading":"Error overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ErrorTriage","theme":"dark","width":1024,"resolved":"/acme/dashboards/errors","heading":"Error overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ErrorTriage","theme":"dark","width":768,"resolved":"/acme/dashboards/errors","heading":"Error overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ErrorTriage","theme":"dark","width":360,"resolved":"/acme/dashboards/errors","heading":"Error overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"GeoAnalytics","theme":"light","width":1440,"resolved":"/acme/dashboards/geo","heading":"Geo analytics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"GeoAnalytics","theme":"light","width":1024,"resolved":"/acme/dashboards/geo","heading":"Geo analytics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"GeoAnalytics","theme":"light","width":768,"resolved":"/acme/dashboards/geo","heading":"Geo analytics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"GeoAnalytics","theme":"light","width":360,"resolved":"/acme/dashboards/geo","heading":"Geo analytics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"GeoAnalytics","theme":"dark","width":1440,"resolved":"/acme/dashboards/geo","heading":"Geo analytics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"GeoAnalytics","theme":"dark","width":1024,"resolved":"/acme/dashboards/geo","heading":"Geo analytics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"GeoAnalytics","theme":"dark","width":768,"resolved":"/acme/dashboards/geo","heading":"Geo analytics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"GeoAnalytics","theme":"dark","width":360,"resolved":"/acme/dashboards/geo","heading":"Geo analytics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RealtimeTraffic","theme":"light","width":1440,"resolved":"/acme/dashboards/realtime","heading":"Traffic overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RealtimeTraffic","theme":"light","width":1024,"resolved":"/acme/dashboards/realtime","heading":"Traffic overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RealtimeTraffic","theme":"light","width":768,"resolved":"/acme/dashboards/realtime","heading":"Traffic overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RealtimeTraffic","theme":"light","width":360,"resolved":"/acme/dashboards/realtime","heading":"Traffic overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RealtimeTraffic","theme":"dark","width":1440,"resolved":"/acme/dashboards/realtime","heading":"Traffic overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RealtimeTraffic","theme":"dark","width":1024,"resolved":"/acme/dashboards/realtime","heading":"Traffic overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RealtimeTraffic","theme":"dark","width":768,"resolved":"/acme/dashboards/realtime","heading":"Traffic overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RealtimeTraffic","theme":"dark","width":360,"resolved":"/acme/dashboards/realtime","heading":"Traffic overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"TracingDependencyMap","theme":"light","width":1440,"resolved":"/acme/dashboards/tracing","heading":"Service map","overflow":false,"smallTargets":1,"errors":0}
+{"page":"TracingDependencyMap","theme":"light","width":1024,"resolved":"/acme/dashboards/tracing","heading":"Service map","overflow":false,"smallTargets":1,"errors":0}
+{"page":"TracingDependencyMap","theme":"light","width":768,"resolved":"/acme/dashboards/tracing","heading":"Service map","overflow":false,"smallTargets":1,"errors":0}
+{"page":"TracingDependencyMap","theme":"light","width":360,"resolved":"/acme/dashboards/tracing","heading":"Service map","overflow":false,"smallTargets":1,"errors":0}
+{"page":"TracingDependencyMap","theme":"dark","width":1440,"resolved":"/acme/dashboards/tracing","heading":"Service map","overflow":false,"smallTargets":1,"errors":0}
+{"page":"TracingDependencyMap","theme":"dark","width":1024,"resolved":"/acme/dashboards/tracing","heading":"Service map","overflow":false,"smallTargets":1,"errors":0}
+{"page":"TracingDependencyMap","theme":"dark","width":768,"resolved":"/acme/dashboards/tracing","heading":"Service map","overflow":false,"smallTargets":1,"errors":0}
+{"page":"TracingDependencyMap","theme":"dark","width":360,"resolved":"/acme/dashboards/tracing","heading":"Service map","overflow":false,"smallTargets":1,"errors":0}
+{"page":"InfrastructureCost","theme":"light","width":1440,"resolved":"/acme/dashboards/infrastructure","heading":"Infrastructure overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"InfrastructureCost","theme":"light","width":1024,"resolved":"/acme/dashboards/infrastructure","heading":"Infrastructure overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"InfrastructureCost","theme":"light","width":768,"resolved":"/acme/dashboards/infrastructure","heading":"Infrastructure overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"InfrastructureCost","theme":"light","width":360,"resolved":"/acme/dashboards/infrastructure","heading":"Infrastructure overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"InfrastructureCost","theme":"dark","width":1440,"resolved":"/acme/dashboards/infrastructure","heading":"Infrastructure overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"InfrastructureCost","theme":"dark","width":1024,"resolved":"/acme/dashboards/infrastructure","heading":"Infrastructure overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"InfrastructureCost","theme":"dark","width":768,"resolved":"/acme/dashboards/infrastructure","heading":"Infrastructure overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"InfrastructureCost","theme":"dark","width":360,"resolved":"/acme/dashboards/infrastructure","heading":"Infrastructure overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SecurityThreat","theme":"light","width":1440,"resolved":"/acme/dashboards/security","heading":"Security & threats","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SecurityThreat","theme":"light","width":1024,"resolved":"/acme/dashboards/security","heading":"Security & threats","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SecurityThreat","theme":"light","width":768,"resolved":"/acme/dashboards/security","heading":"Security & threats","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SecurityThreat","theme":"light","width":360,"resolved":"/acme/dashboards/security","heading":"Security & threats","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SecurityThreat","theme":"dark","width":1440,"resolved":"/acme/dashboards/security","heading":"Security & threats","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SecurityThreat","theme":"dark","width":1024,"resolved":"/acme/dashboards/security","heading":"Security & threats","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SecurityThreat","theme":"dark","width":768,"resolved":"/acme/dashboards/security","heading":"Security & threats","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SecurityThreat","theme":"dark","width":360,"resolved":"/acme/dashboards/security","heading":"Security & threats","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ReleaseQuality","theme":"light","width":1440,"resolved":"/acme/dashboards/releases","heading":"Release quality","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ReleaseQuality","theme":"light","width":1024,"resolved":"/acme/dashboards/releases","heading":"Release quality","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ReleaseQuality","theme":"light","width":768,"resolved":"/acme/dashboards/releases","heading":"Release quality","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ReleaseQuality","theme":"light","width":360,"resolved":"/acme/dashboards/releases","heading":"Release quality","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ReleaseQuality","theme":"dark","width":1440,"resolved":"/acme/dashboards/releases","heading":"Release quality","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ReleaseQuality","theme":"dark","width":1024,"resolved":"/acme/dashboards/releases","heading":"Release quality","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ReleaseQuality","theme":"dark","width":768,"resolved":"/acme/dashboards/releases","heading":"Release quality","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ReleaseQuality","theme":"dark","width":360,"resolved":"/acme/dashboards/releases","heading":"Release quality","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BusinessMetrics","theme":"light","width":1440,"resolved":"/acme/dashboards/business","heading":"Business metrics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BusinessMetrics","theme":"light","width":1024,"resolved":"/acme/dashboards/business","heading":"Business metrics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BusinessMetrics","theme":"light","width":768,"resolved":"/acme/dashboards/business","heading":"Business metrics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BusinessMetrics","theme":"light","width":360,"resolved":"/acme/dashboards/business","heading":"Business metrics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BusinessMetrics","theme":"dark","width":1440,"resolved":"/acme/dashboards/business","heading":"Business metrics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BusinessMetrics","theme":"dark","width":1024,"resolved":"/acme/dashboards/business","heading":"Business metrics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BusinessMetrics","theme":"dark","width":768,"resolved":"/acme/dashboards/business","heading":"Business metrics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BusinessMetrics","theme":"dark","width":360,"resolved":"/acme/dashboards/business","heading":"Business metrics","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ScheduledReportsPage","theme":"light","width":1440,"resolved":"/acme/dashboards/reports","heading":"Scheduled Reports","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ScheduledReportsPage","theme":"light","width":1024,"resolved":"/acme/dashboards/reports","heading":"Scheduled Reports","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ScheduledReportsPage","theme":"light","width":768,"resolved":"/acme/dashboards/reports","heading":"Scheduled Reports","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ScheduledReportsPage","theme":"light","width":360,"resolved":"/acme/dashboards/reports","heading":"Scheduled Reports","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ScheduledReportsPage","theme":"dark","width":1440,"resolved":"/acme/dashboards/reports","heading":"Scheduled Reports","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ScheduledReportsPage","theme":"dark","width":1024,"resolved":"/acme/dashboards/reports","heading":"Scheduled Reports","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ScheduledReportsPage","theme":"dark","width":768,"resolved":"/acme/dashboards/reports","heading":"Scheduled Reports","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ScheduledReportsPage","theme":"dark","width":360,"resolved":"/acme/dashboards/reports","heading":"Scheduled Reports","overflow":false,"smallTargets":1,"errors":0}
+{"page":"CreateReportPage","theme":"light","width":1440,"resolved":"/acme/dashboards/reports/new","heading":"Create Scheduled Report","overflow":false,"smallTargets":1,"errors":0}
+{"page":"CreateReportPage","theme":"light","width":1024,"resolved":"/acme/dashboards/reports/new","heading":"Create Scheduled Report","overflow":false,"smallTargets":1,"errors":0}
+{"page":"CreateReportPage","theme":"light","width":768,"resolved":"/acme/dashboards/reports/new","heading":"Create Scheduled Report","overflow":false,"smallTargets":1,"errors":0}
+{"page":"CreateReportPage","theme":"light","width":360,"resolved":"/acme/dashboards/reports/new","heading":"Create Scheduled Report","overflow":false,"smallTargets":1,"errors":0}
+{"page":"CreateReportPage","theme":"dark","width":1440,"resolved":"/acme/dashboards/reports/new","heading":"Create Scheduled Report","overflow":false,"smallTargets":1,"errors":0}
+{"page":"CreateReportPage","theme":"dark","width":1024,"resolved":"/acme/dashboards/reports/new","heading":"Create Scheduled Report","overflow":false,"smallTargets":1,"errors":0}
+{"page":"CreateReportPage","theme":"dark","width":768,"resolved":"/acme/dashboards/reports/new","heading":"Create Scheduled Report","overflow":false,"smallTargets":1,"errors":0}
+{"page":"CreateReportPage","theme":"dark","width":360,"resolved":"/acme/dashboards/reports/new","heading":"Create Scheduled Report","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RequestDetailPage","theme":"light","width":1440,"resolved":"/acme/observability/requests/fixture","heading":"Request not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"RequestDetailPage","theme":"light","width":1024,"resolved":"/acme/observability/requests/fixture","heading":"Request not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"RequestDetailPage","theme":"light","width":768,"resolved":"/acme/observability/requests/fixture","heading":"Request not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"RequestDetailPage","theme":"light","width":360,"resolved":"/acme/observability/requests/fixture","heading":"Request not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"RequestDetailPage","theme":"dark","width":1440,"resolved":"/acme/observability/requests/fixture","heading":"Request not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"RequestDetailPage","theme":"dark","width":1024,"resolved":"/acme/observability/requests/fixture","heading":"Request not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"RequestDetailPage","theme":"dark","width":768,"resolved":"/acme/observability/requests/fixture","heading":"Request not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"RequestDetailPage","theme":"dark","width":360,"resolved":"/acme/observability/requests/fixture","heading":"Request not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorDetailPage","theme":"light","width":1440,"resolved":"/acme/observability/errors/fixture/occurrences/fixture","heading":"Error event not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorDetailPage","theme":"light","width":1024,"resolved":"/acme/observability/errors/fixture/occurrences/fixture","heading":"Error event not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorDetailPage","theme":"light","width":768,"resolved":"/acme/observability/errors/fixture/occurrences/fixture","heading":"Error event not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorDetailPage","theme":"light","width":360,"resolved":"/acme/observability/errors/fixture/occurrences/fixture","heading":"Error event not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorDetailPage","theme":"dark","width":1440,"resolved":"/acme/observability/errors/fixture/occurrences/fixture","heading":"Error event not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorDetailPage","theme":"dark","width":1024,"resolved":"/acme/observability/errors/fixture/occurrences/fixture","heading":"Error event not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorDetailPage","theme":"dark","width":768,"resolved":"/acme/observability/errors/fixture/occurrences/fixture","heading":"Error event not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorDetailPage","theme":"dark","width":360,"resolved":"/acme/observability/errors/fixture/occurrences/fixture","heading":"Error event not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorGroupDetailPage","theme":"light","width":1440,"resolved":"/acme/observability/error-groups/fixture","heading":"Error group not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorGroupDetailPage","theme":"light","width":1024,"resolved":"/acme/observability/error-groups/fixture","heading":"Error group not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorGroupDetailPage","theme":"light","width":768,"resolved":"/acme/observability/error-groups/fixture","heading":"Error group not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorGroupDetailPage","theme":"light","width":360,"resolved":"/acme/observability/error-groups/fixture","heading":"Error group not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorGroupDetailPage","theme":"dark","width":1440,"resolved":"/acme/observability/error-groups/fixture","heading":"Error group not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorGroupDetailPage","theme":"dark","width":1024,"resolved":"/acme/observability/error-groups/fixture","heading":"Error group not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorGroupDetailPage","theme":"dark","width":768,"resolved":"/acme/observability/error-groups/fixture","heading":"Error group not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ErrorGroupDetailPage","theme":"dark","width":360,"resolved":"/acme/observability/error-groups/fixture","heading":"Error group not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LatencyPage","theme":"light","width":1440,"resolved":"/acme/observability/latency","heading":"Latency","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LatencyPage","theme":"light","width":1024,"resolved":"/acme/observability/latency","heading":"Runtime exception captured","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LatencyPage","theme":"light","width":768,"resolved":"/acme/observability/latency","heading":"Runtime exception captured","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LatencyPage","theme":"light","width":360,"resolved":"/acme/observability/latency","heading":"Runtime exception captured","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LatencyPage","theme":"dark","width":1440,"resolved":"/acme/observability/latency","heading":"Runtime exception captured","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LatencyPage","theme":"dark","width":1024,"resolved":"/acme/observability/latency","heading":"Runtime exception captured","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LatencyPage","theme":"dark","width":768,"resolved":"/acme/observability/latency","heading":"Runtime exception captured","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LatencyPage","theme":"dark","width":360,"resolved":"/acme/observability/latency","heading":"Runtime exception captured","overflow":false,"smallTargets":2,"errors":0}
+{"page":"TraceDetailPage","theme":"light","width":1440,"resolved":"/acme/observability/traces/fixture","heading":"Trace not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"TraceDetailPage","theme":"light","width":1024,"resolved":"/acme/observability/traces/fixture","heading":"Trace not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"TraceDetailPage","theme":"light","width":768,"resolved":"/acme/observability/traces/fixture","heading":"Trace not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"TraceDetailPage","theme":"light","width":360,"resolved":"/acme/observability/traces/fixture","heading":"Trace not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"TraceDetailPage","theme":"dark","width":1440,"resolved":"/acme/observability/traces/fixture","heading":"Trace not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"TraceDetailPage","theme":"dark","width":1024,"resolved":"/acme/observability/traces/fixture","heading":"Trace not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"TraceDetailPage","theme":"dark","width":768,"resolved":"/acme/observability/traces/fixture","heading":"Trace not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"TraceDetailPage","theme":"dark","width":360,"resolved":"/acme/observability/traces/fixture","heading":"Trace not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SpanDetailPage","theme":"light","width":1440,"resolved":"/acme/observability/traces/fixture/spans/fixture","heading":"Span not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SpanDetailPage","theme":"light","width":1024,"resolved":"/acme/observability/traces/fixture/spans/fixture","heading":"Span not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SpanDetailPage","theme":"light","width":768,"resolved":"/acme/observability/traces/fixture/spans/fixture","heading":"Span not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SpanDetailPage","theme":"light","width":360,"resolved":"/acme/observability/traces/fixture/spans/fixture","heading":"Span not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SpanDetailPage","theme":"dark","width":1440,"resolved":"/acme/observability/traces/fixture/spans/fixture","heading":"Span not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SpanDetailPage","theme":"dark","width":1024,"resolved":"/acme/observability/traces/fixture/spans/fixture","heading":"Span not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SpanDetailPage","theme":"dark","width":768,"resolved":"/acme/observability/traces/fixture/spans/fixture","heading":"Span not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SpanDetailPage","theme":"dark","width":360,"resolved":"/acme/observability/traces/fixture/spans/fixture","heading":"Span not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LogDetailPage","theme":"light","width":1440,"resolved":"/acme/observability/logs/fixture","heading":"Log line not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LogDetailPage","theme":"light","width":1024,"resolved":"/acme/observability/logs/fixture","heading":"Log line not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LogDetailPage","theme":"light","width":768,"resolved":"/acme/observability/logs/fixture","heading":"Log line not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LogDetailPage","theme":"light","width":360,"resolved":"/acme/observability/logs/fixture","heading":"Log line not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LogDetailPage","theme":"dark","width":1440,"resolved":"/acme/observability/logs/fixture","heading":"Log line not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LogDetailPage","theme":"dark","width":1024,"resolved":"/acme/observability/logs/fixture","heading":"Log line not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LogDetailPage","theme":"dark","width":768,"resolved":"/acme/observability/logs/fixture","heading":"Log line not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LogDetailPage","theme":"dark","width":360,"resolved":"/acme/observability/logs/fixture","heading":"Log line not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MetricDetailPage","theme":"light","width":1440,"resolved":"/acme/observability/metrics/fixture","heading":"Metric sample not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MetricDetailPage","theme":"light","width":1024,"resolved":"/acme/observability/metrics/fixture","heading":"Metric sample not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MetricDetailPage","theme":"light","width":768,"resolved":"/acme/observability/metrics/fixture","heading":"Metric sample not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MetricDetailPage","theme":"light","width":360,"resolved":"/acme/observability/metrics/fixture","heading":"Metric sample not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MetricDetailPage","theme":"dark","width":1440,"resolved":"/acme/observability/metrics/fixture","heading":"Metric sample not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MetricDetailPage","theme":"dark","width":1024,"resolved":"/acme/observability/metrics/fixture","heading":"Metric sample not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MetricDetailPage","theme":"dark","width":768,"resolved":"/acme/observability/metrics/fixture","heading":"Metric sample not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MetricDetailPage","theme":"dark","width":360,"resolved":"/acme/observability/metrics/fixture","heading":"Metric sample not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ProfileDetailPage","theme":"light","width":1440,"resolved":"/acme/observability/profiling/fixture","heading":"Profile not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ProfileDetailPage","theme":"light","width":1024,"resolved":"/acme/observability/profiling/fixture","heading":"Profile not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ProfileDetailPage","theme":"light","width":768,"resolved":"/acme/observability/profiling/fixture","heading":"Profile not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ProfileDetailPage","theme":"light","width":360,"resolved":"/acme/observability/profiling/fixture","heading":"Profile not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ProfileDetailPage","theme":"dark","width":1440,"resolved":"/acme/observability/profiling/fixture","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ProfileDetailPage","theme":"dark","width":1024,"resolved":"/acme/observability/profiling/fixture","heading":"Profile not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ProfileDetailPage","theme":"dark","width":768,"resolved":"/acme/observability/profiling/fixture","heading":"Profile not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ProfileDetailPage","theme":"dark","width":360,"resolved":"/acme/observability/profiling/fixture","heading":"Profile not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"CronDetailPage","theme":"light","width":1440,"resolved":"/acme/observability/crons/fixture","heading":"Check-in not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"CronDetailPage","theme":"light","width":1024,"resolved":"/acme/observability/crons/fixture","heading":"Check-in not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"CronDetailPage","theme":"light","width":768,"resolved":"/acme/observability/crons/fixture","heading":"Check-in not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"CronDetailPage","theme":"light","width":360,"resolved":"/acme/observability/crons/fixture","heading":"Check-in not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"CronDetailPage","theme":"dark","width":1440,"resolved":"/acme/observability/crons/fixture","heading":"Check-in not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"CronDetailPage","theme":"dark","width":1024,"resolved":"/acme/observability/crons/fixture","heading":"Check-in not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"CronDetailPage","theme":"dark","width":768,"resolved":"/acme/observability/crons/fixture","heading":"Check-in not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"CronDetailPage","theme":"dark","width":360,"resolved":"/acme/observability/crons/fixture","heading":"Check-in not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ProjectOverviewPage","theme":"light","width":1440,"resolved":"/acme/p/proj_1/overview","heading":"Production","overflow":false,"smallTargets":7,"errors":0}
+{"page":"ProjectOverviewPage","theme":"light","width":1024,"resolved":"/acme/p/proj_1/overview","heading":"Production","overflow":false,"smallTargets":7,"errors":0}
+{"page":"ProjectOverviewPage","theme":"light","width":768,"resolved":"/acme/p/proj_1/overview","heading":"Production","overflow":false,"smallTargets":6,"errors":0}
+{"page":"ProjectOverviewPage","theme":"light","width":360,"resolved":"/acme/p/proj_1/overview","heading":"Production","overflow":false,"smallTargets":6,"errors":0}
+{"page":"ProjectOverviewPage","theme":"dark","width":1440,"resolved":"/acme/p/proj_1/overview","heading":"Production","overflow":false,"smallTargets":7,"errors":0}
+{"page":"ProjectOverviewPage","theme":"dark","width":1024,"resolved":"/acme/p/proj_1/overview","heading":"Production","overflow":false,"smallTargets":7,"errors":0}
+{"page":"ProjectOverviewPage","theme":"dark","width":768,"resolved":"/acme/p/proj_1/overview","heading":"Production","overflow":false,"smallTargets":6,"errors":0}
+{"page":"ProjectOverviewPage","theme":"dark","width":360,"resolved":"/acme/p/proj_1/overview","heading":"Production","overflow":false,"smallTargets":6,"errors":0}
+{"page":"ProjectUsagePage","theme":"light","width":1440,"resolved":"/acme/p/proj_1/usage","heading":"Usage","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectUsagePage","theme":"light","width":1024,"resolved":"/acme/p/proj_1/usage","heading":"Usage","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectUsagePage","theme":"light","width":768,"resolved":"/acme/p/proj_1/usage","heading":"Usage","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectUsagePage","theme":"light","width":360,"resolved":"/acme/p/proj_1/usage","heading":"Usage","overflow":false,"smallTargets":3,"errors":0}
+{"page":"ProjectUsagePage","theme":"dark","width":1440,"resolved":"/acme/p/proj_1/usage","heading":"Usage","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectUsagePage","theme":"dark","width":1024,"resolved":"/acme/p/proj_1/usage","heading":"Usage","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectUsagePage","theme":"dark","width":768,"resolved":"/acme/p/proj_1/usage","heading":"Usage","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectUsagePage","theme":"dark","width":360,"resolved":"/acme/p/proj_1/usage","heading":"Usage","overflow":false,"smallTargets":3,"errors":0}
+{"page":"ProjectAlertsPage","theme":"light","width":1440,"resolved":"/acme/p/proj_1/alerts","heading":"Incidents","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectAlertsPage","theme":"light","width":1024,"resolved":"/acme/p/proj_1/alerts","heading":"Incidents","overflow":false,"smallTargets":5,"errors":0}
+{"page":"ProjectAlertsPage","theme":"light","width":768,"resolved":"/acme/p/proj_1/alerts","heading":"Incidents","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectAlertsPage","theme":"light","width":360,"resolved":"/acme/p/proj_1/alerts","heading":"Incidents","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectAlertsPage","theme":"dark","width":1440,"resolved":"/acme/p/proj_1/alerts","heading":"Incidents","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectAlertsPage","theme":"dark","width":1024,"resolved":"/acme/p/proj_1/alerts","heading":"Incidents","overflow":false,"smallTargets":5,"errors":0}
+{"page":"ProjectAlertsPage","theme":"dark","width":768,"resolved":"/acme/p/proj_1/alerts","heading":"Incidents","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectAlertsPage","theme":"dark","width":360,"resolved":"/acme/p/proj_1/alerts","heading":"Incidents","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectAlertRoutesPage","theme":"light","width":1440,"resolved":"/acme/p/proj_1/routes","heading":"Routing","overflow":false,"smallTargets":5,"errors":0}
+{"page":"ProjectAlertRoutesPage","theme":"light","width":1024,"resolved":"/acme/p/proj_1/routes","heading":"Routing","overflow":false,"smallTargets":5,"errors":0}
+{"page":"ProjectAlertRoutesPage","theme":"light","width":768,"resolved":"/acme/p/proj_1/routes","heading":"Routing","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectAlertRoutesPage","theme":"light","width":360,"resolved":"/acme/p/proj_1/routes","heading":"Routing","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectAlertRoutesPage","theme":"dark","width":1440,"resolved":"/acme/p/proj_1/routes","heading":"Routing","overflow":false,"smallTargets":5,"errors":0}
+{"page":"ProjectAlertRoutesPage","theme":"dark","width":1024,"resolved":"/acme/p/proj_1/routes","heading":"Routing","overflow":false,"smallTargets":5,"errors":0}
+{"page":"ProjectAlertRoutesPage","theme":"dark","width":768,"resolved":"/acme/p/proj_1/routes","heading":"Routing","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectAlertRoutesPage","theme":"dark","width":360,"resolved":"/acme/p/proj_1/routes","heading":"Routing","overflow":false,"smallTargets":4,"errors":0}
+{"page":"AlertRouteWizardPage","theme":"light","width":1440,"resolved":"/acme/p/proj_1/routes/fixture","heading":"Route","overflow":false,"smallTargets":5,"errors":0}
+{"page":"AlertRouteWizardPage","theme":"light","width":1024,"resolved":"/acme/p/proj_1/routes/fixture","heading":"Route","overflow":false,"smallTargets":5,"errors":0}
+{"page":"AlertRouteWizardPage","theme":"light","width":768,"resolved":"/acme/p/proj_1/routes/fixture","heading":"Route","overflow":false,"smallTargets":4,"errors":0}
+{"page":"AlertRouteWizardPage","theme":"light","width":360,"resolved":"/acme/p/proj_1/routes/fixture","heading":"Route","overflow":false,"smallTargets":4,"errors":0}
+{"page":"AlertRouteWizardPage","theme":"dark","width":1440,"resolved":"/acme/p/proj_1/routes/fixture","heading":"Route","overflow":false,"smallTargets":5,"errors":0}
+{"page":"AlertRouteWizardPage","theme":"dark","width":1024,"resolved":"/acme/p/proj_1/routes/fixture","heading":"Route","overflow":false,"smallTargets":5,"errors":0}
+{"page":"AlertRouteWizardPage","theme":"dark","width":768,"resolved":"/acme/p/proj_1/routes/fixture","heading":"Route","overflow":false,"smallTargets":4,"errors":0}
+{"page":"AlertRouteWizardPage","theme":"dark","width":360,"resolved":"/acme/p/proj_1/routes/fixture","heading":"Route","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectSettingsPage","theme":"light","width":1440,"resolved":"/acme/p/proj_1/settings/general","heading":"General","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectSettingsPage","theme":"light","width":1024,"resolved":"/acme/p/proj_1/settings/general","heading":"General","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectSettingsPage","theme":"light","width":768,"resolved":"/acme/p/proj_1/settings/general","heading":"General","overflow":false,"smallTargets":3,"errors":0}
+{"page":"ProjectSettingsPage","theme":"light","width":360,"resolved":"/acme/p/proj_1/settings/general","heading":"General","overflow":false,"smallTargets":3,"errors":0}
+{"page":"ProjectSettingsPage","theme":"dark","width":1440,"resolved":"/acme/p/proj_1/settings/general","heading":"General","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectSettingsPage","theme":"dark","width":1024,"resolved":"/acme/p/proj_1/settings/general","heading":"General","overflow":false,"smallTargets":4,"errors":0}
+{"page":"ProjectSettingsPage","theme":"dark","width":768,"resolved":"/acme/p/proj_1/settings/general","heading":"General","overflow":false,"smallTargets":3,"errors":0}
+{"page":"ProjectSettingsPage","theme":"dark","width":360,"resolved":"/acme/p/proj_1/settings/general","heading":"General","overflow":false,"smallTargets":3,"errors":0}
+{"page":"IncidentDetailPage","theme":"light","width":1440,"resolved":"/acme/alerts/fixture","heading":"Incident","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IncidentDetailPage","theme":"light","width":1024,"resolved":"/acme/alerts/fixture","heading":"Incident","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IncidentDetailPage","theme":"light","width":768,"resolved":"/acme/alerts/fixture","heading":"Incident","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IncidentDetailPage","theme":"light","width":360,"resolved":"/acme/alerts/fixture","heading":"Incident","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IncidentDetailPage","theme":"dark","width":1440,"resolved":"/acme/alerts/fixture","heading":"Incident","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IncidentDetailPage","theme":"dark","width":1024,"resolved":"/acme/alerts/fixture","heading":"Incident","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IncidentDetailPage","theme":"dark","width":768,"resolved":"/acme/alerts/fixture","heading":"Incident","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IncidentDetailPage","theme":"dark","width":360,"resolved":"/acme/alerts/fixture","heading":"Incident","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AlertEventDetailPage","theme":"light","width":1440,"resolved":"/acme/alerts/events/fixture","heading":"Could not load this event","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AlertEventDetailPage","theme":"light","width":1024,"resolved":"/acme/alerts/events/fixture","heading":"Could not load this event","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AlertEventDetailPage","theme":"light","width":768,"resolved":"/acme/alerts/events/fixture","heading":"Could not load this event","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AlertEventDetailPage","theme":"light","width":360,"resolved":"/acme/alerts/events/fixture","heading":"Could not load this event","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AlertEventDetailPage","theme":"dark","width":1440,"resolved":"/acme/alerts/events/fixture","heading":"Could not load this event","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AlertEventDetailPage","theme":"dark","width":1024,"resolved":"/acme/alerts/events/fixture","heading":"Could not load this event","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AlertEventDetailPage","theme":"dark","width":768,"resolved":"/acme/alerts/events/fixture","heading":"Could not load this event","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AlertEventDetailPage","theme":"dark","width":360,"resolved":"/acme/alerts/events/fixture","heading":"Could not load this event","overflow":false,"smallTargets":2,"errors":0}
+{"page":"EscalationDetailPage","theme":"light","width":1440,"resolved":"/acme/alerts/escalations/fixture","heading":"Policy not found","overflow":false,"smallTargets":3,"errors":0}
+{"page":"EscalationDetailPage","theme":"light","width":1024,"resolved":"/acme/alerts/escalations/fixture","heading":"Policy not found","overflow":false,"smallTargets":3,"errors":0}
+{"page":"EscalationDetailPage","theme":"light","width":768,"resolved":"/acme/alerts/escalations/fixture","heading":"Policy not found","overflow":false,"smallTargets":3,"errors":0}
+{"page":"EscalationDetailPage","theme":"light","width":360,"resolved":"/acme/alerts/escalations/fixture","heading":"Policy not found","overflow":false,"smallTargets":3,"errors":0}
+{"page":"EscalationDetailPage","theme":"dark","width":1440,"resolved":"/acme/alerts/escalations/fixture","heading":"Policy not found","overflow":false,"smallTargets":3,"errors":0}
+{"page":"EscalationDetailPage","theme":"dark","width":1024,"resolved":"/acme/alerts/escalations/fixture","heading":"Policy not found","overflow":false,"smallTargets":3,"errors":0}
+{"page":"EscalationDetailPage","theme":"dark","width":768,"resolved":"/acme/alerts/escalations/fixture","heading":"Policy not found","overflow":false,"smallTargets":3,"errors":0}
+{"page":"EscalationDetailPage","theme":"dark","width":360,"resolved":"/acme/alerts/escalations/fixture","heading":"Policy not found","overflow":false,"smallTargets":3,"errors":0}
+{"page":"MemberDetailPage","theme":"light","width":1440,"resolved":"/acme/admin/members/fixture","heading":"Member","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MemberDetailPage","theme":"light","width":1024,"resolved":"/acme/admin/members/fixture","heading":"Member","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MemberDetailPage","theme":"light","width":768,"resolved":"/acme/admin/members/fixture","heading":"Member","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MemberDetailPage","theme":"light","width":360,"resolved":"/acme/admin/members/fixture","heading":"Member","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MemberDetailPage","theme":"dark","width":1440,"resolved":"/acme/admin/members/fixture","heading":"Member","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MemberDetailPage","theme":"dark","width":1024,"resolved":"/acme/admin/members/fixture","heading":"Member","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MemberDetailPage","theme":"dark","width":768,"resolved":"/acme/admin/members/fixture","heading":"Member","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MemberDetailPage","theme":"dark","width":360,"resolved":"/acme/admin/members/fixture","heading":"Member","overflow":false,"smallTargets":2,"errors":0}
+{"page":"InvoiceDetailPage","theme":"light","width":1440,"resolved":"/acme/billing/invoices/fixture","heading":"Invoice not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"InvoiceDetailPage","theme":"light","width":1024,"resolved":"/acme/billing/invoices/fixture","heading":"Invoice not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"InvoiceDetailPage","theme":"light","width":768,"resolved":"/acme/billing/invoices/fixture","heading":"Invoice not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"InvoiceDetailPage","theme":"light","width":360,"resolved":"/acme/billing/invoices/fixture","heading":"Invoice not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"InvoiceDetailPage","theme":"dark","width":1440,"resolved":"/acme/billing/invoices/fixture","heading":"Invoice not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"InvoiceDetailPage","theme":"dark","width":1024,"resolved":"/acme/billing/invoices/fixture","heading":"Invoice not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"InvoiceDetailPage","theme":"dark","width":768,"resolved":"/acme/billing/invoices/fixture","heading":"Invoice not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"InvoiceDetailPage","theme":"dark","width":360,"resolved":"/acme/billing/invoices/fixture","heading":"Invoice not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"WebhookDetailPage","theme":"light","width":1440,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"WebhookDetailPage","theme":"light","width":1024,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"WebhookDetailPage","theme":"light","width":768,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"WebhookDetailPage","theme":"light","width":360,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"WebhookDetailPage","theme":"dark","width":1440,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"WebhookDetailPage","theme":"dark","width":1024,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"WebhookDetailPage","theme":"dark","width":768,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"WebhookDetailPage","theme":"dark","width":360,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IntegrationDetailPage","theme":"light","width":1440,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IntegrationDetailPage","theme":"light","width":1024,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IntegrationDetailPage","theme":"light","width":768,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IntegrationDetailPage","theme":"light","width":360,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IntegrationDetailPage","theme":"dark","width":1440,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IntegrationDetailPage","theme":"dark","width":1024,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IntegrationDetailPage","theme":"dark","width":768,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"IntegrationDetailPage","theme":"dark","width":360,"resolved":"/acme/connectors/integrations/fixture","heading":"Integration not found","overflow":false,"smallTargets":2,"errors":0}
+{"page":"EffectiveAuthPolicyPage","theme":"light","width":1440,"resolved":"/acme/settings/authentication-policy","heading":"Authentication policy","overflow":false,"smallTargets":1,"errors":0}
+{"page":"EffectiveAuthPolicyPage","theme":"light","width":1024,"resolved":"/acme/settings/authentication-policy","heading":"Authentication policy","overflow":false,"smallTargets":1,"errors":0}
+{"page":"EffectiveAuthPolicyPage","theme":"light","width":768,"resolved":"/acme/settings/authentication-policy","heading":"Authentication policy","overflow":false,"smallTargets":1,"errors":0}
+{"page":"EffectiveAuthPolicyPage","theme":"light","width":360,"resolved":"/acme/settings/authentication-policy","heading":"Authentication policy","overflow":false,"smallTargets":1,"errors":0}
+{"page":"EffectiveAuthPolicyPage","theme":"dark","width":1440,"resolved":"/acme/settings/authentication-policy","heading":"Authentication policy","overflow":false,"smallTargets":1,"errors":0}
+{"page":"EffectiveAuthPolicyPage","theme":"dark","width":1024,"resolved":"/acme/settings/authentication-policy","heading":"Authentication policy","overflow":false,"smallTargets":1,"errors":0}
+{"page":"EffectiveAuthPolicyPage","theme":"dark","width":768,"resolved":"/acme/settings/authentication-policy","heading":"Authentication policy","overflow":false,"smallTargets":1,"errors":0}
+{"page":"EffectiveAuthPolicyPage","theme":"dark","width":360,"resolved":"/acme/settings/authentication-policy","heading":"Authentication policy","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaRecoveryPanel","theme":"light","width":1440,"resolved":"/acme/settings/mfa-recovery","heading":"MFA recovery","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaRecoveryPanel","theme":"light","width":1024,"resolved":"/acme/settings/mfa-recovery","heading":"MFA recovery","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaRecoveryPanel","theme":"light","width":768,"resolved":"/acme/settings/mfa-recovery","heading":"MFA recovery","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaRecoveryPanel","theme":"light","width":360,"resolved":"/acme/settings/mfa-recovery","heading":"MFA recovery","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaRecoveryPanel","theme":"dark","width":1440,"resolved":"/acme/settings/mfa-recovery","heading":"MFA recovery","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaRecoveryPanel","theme":"dark","width":1024,"resolved":"/acme/settings/mfa-recovery","heading":"MFA recovery","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaRecoveryPanel","theme":"dark","width":768,"resolved":"/acme/settings/mfa-recovery","heading":"MFA recovery","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaRecoveryPanel","theme":"dark","width":360,"resolved":"/acme/settings/mfa-recovery","heading":"MFA recovery","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PrivacyAndDeletionPanel","theme":"light","width":1440,"resolved":"/acme/settings/privacy","heading":"Privacy & deletion","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PrivacyAndDeletionPanel","theme":"light","width":1024,"resolved":"/acme/settings/privacy","heading":"Privacy & deletion","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PrivacyAndDeletionPanel","theme":"light","width":768,"resolved":"/acme/settings/privacy","heading":"Privacy & deletion","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PrivacyAndDeletionPanel","theme":"light","width":360,"resolved":"/acme/settings/privacy","heading":"Privacy & deletion","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PrivacyAndDeletionPanel","theme":"dark","width":1440,"resolved":"/acme/settings/privacy","heading":"Privacy & deletion","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PrivacyAndDeletionPanel","theme":"dark","width":1024,"resolved":"/acme/settings/privacy","heading":"Privacy & deletion","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PrivacyAndDeletionPanel","theme":"dark","width":768,"resolved":"/acme/settings/privacy","heading":"Privacy & deletion","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PrivacyAndDeletionPanel","theme":"dark","width":360,"resolved":"/acme/settings/privacy","heading":"Privacy & deletion","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountOverviewPanel","theme":"light","width":1440,"resolved":"/acme/account/overview","heading":"Account Overview","overflow":false,"smallTargets":9,"errors":0}
+{"page":"AccountOverviewPanel","theme":"light","width":1024,"resolved":"/acme/account/overview","heading":"Account Overview","overflow":false,"smallTargets":9,"errors":0}
+{"page":"AccountOverviewPanel","theme":"light","width":768,"resolved":"/acme/account/overview","heading":"Account Overview","overflow":false,"smallTargets":9,"errors":0}
+{"page":"AccountOverviewPanel","theme":"light","width":360,"resolved":"/acme/account/overview","heading":"Account Overview","overflow":false,"smallTargets":8,"errors":0}
+{"page":"AccountOverviewPanel","theme":"dark","width":1440,"resolved":"/acme/account/overview","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountOverviewPanel","theme":"dark","width":1024,"resolved":"/acme/account/overview","heading":"Account Overview","overflow":false,"smallTargets":9,"errors":0}
+{"page":"AccountOverviewPanel","theme":"dark","width":768,"resolved":"/acme/account/overview","heading":"Account Overview","overflow":false,"smallTargets":9,"errors":0}
+{"page":"AccountOverviewPanel","theme":"dark","width":360,"resolved":"/acme/account/overview","heading":"Account Overview","overflow":false,"smallTargets":8,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"light","width":1440,"resolved":"/acme/account/profile","heading":"Profile & Personal Details","overflow":false,"smallTargets":3,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"light","width":1024,"resolved":"/acme/account/profile","heading":"Profile & Personal Details","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"light","width":768,"resolved":"/acme/account/profile","heading":"Profile & Personal Details","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"light","width":360,"resolved":"/acme/account/profile","heading":"Profile & Personal Details","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"dark","width":1440,"resolved":"/acme/account/profile","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"dark","width":1024,"resolved":"/acme/account/profile","heading":"Profile & Personal Details","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"dark","width":768,"resolved":"/acme/account/profile","heading":"Profile & Personal Details","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"dark","width":360,"resolved":"/acme/account/profile","heading":"Profile & Personal Details","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ChangePasswordPanel","theme":"light","width":1440,"resolved":"/acme/account/security/password","heading":"Password & Authentication","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ChangePasswordPanel","theme":"light","width":1024,"resolved":"/acme/account/security/password","heading":"Password & Authentication","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ChangePasswordPanel","theme":"light","width":768,"resolved":"/acme/account/security/password","heading":"Password & Authentication","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ChangePasswordPanel","theme":"light","width":360,"resolved":"/acme/account/security/password","heading":"Password & Authentication","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ChangePasswordPanel","theme":"dark","width":1440,"resolved":"/acme/account/security/password","heading":"Password & Authentication","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ChangePasswordPanel","theme":"dark","width":1024,"resolved":"/acme/account/security/password","heading":"Password & Authentication","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ChangePasswordPanel","theme":"dark","width":768,"resolved":"/acme/account/security/password","heading":"Password & Authentication","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ChangePasswordPanel","theme":"dark","width":360,"resolved":"/acme/account/security/password","heading":"Password & Authentication","overflow":false,"smallTargets":2,"errors":0}
+{"page":"MfaSecurityPanel","theme":"light","width":1440,"resolved":"/acme/account/security/mfa","heading":"Two-Factor Authentication","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaSecurityPanel","theme":"light","width":1024,"resolved":"/acme/account/security/mfa","heading":"Two-Factor Authentication","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaSecurityPanel","theme":"light","width":768,"resolved":"/acme/account/security/mfa","heading":"Two-Factor Authentication","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaSecurityPanel","theme":"light","width":360,"resolved":"/acme/account/security/mfa","heading":"Two-Factor Authentication","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaSecurityPanel","theme":"dark","width":1440,"resolved":"/acme/account/security/mfa","heading":"Two-Factor Authentication","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaSecurityPanel","theme":"dark","width":1024,"resolved":"/acme/account/security/mfa","heading":"Two-Factor Authentication","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaSecurityPanel","theme":"dark","width":768,"resolved":"/acme/account/security/mfa","heading":"Two-Factor Authentication","overflow":false,"smallTargets":1,"errors":0}
+{"page":"MfaSecurityPanel","theme":"dark","width":360,"resolved":"/acme/account/security/mfa","heading":"Two-Factor Authentication","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PasskeysPanel","theme":"light","width":1440,"resolved":"/acme/account/security/passkeys","heading":"Passkeys & Security Keys","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PasskeysPanel","theme":"light","width":1024,"resolved":"/acme/account/security/passkeys","heading":"Passkeys & Security Keys","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PasskeysPanel","theme":"light","width":768,"resolved":"/acme/account/security/passkeys","heading":"Passkeys & Security Keys","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PasskeysPanel","theme":"light","width":360,"resolved":"/acme/account/security/passkeys","heading":"Passkeys & Security Keys","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PasskeysPanel","theme":"dark","width":1440,"resolved":"/acme/account/security/passkeys","heading":"Passkeys & Security Keys","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PasskeysPanel","theme":"dark","width":1024,"resolved":"/acme/account/security/passkeys","heading":"Passkeys & Security Keys","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PasskeysPanel","theme":"dark","width":768,"resolved":"/acme/account/security/passkeys","heading":"Passkeys & Security Keys","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PasskeysPanel","theme":"dark","width":360,"resolved":"/acme/account/security/passkeys","heading":"Passkeys & Security Keys","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BackupCodesPanel","theme":"light","width":1440,"resolved":"/acme/account/security/recovery-codes","heading":"Recovery Codes","overflow":false,"smallTargets":2,"errors":0}
+{"page":"BackupCodesPanel","theme":"light","width":1024,"resolved":"/acme/account/security/recovery-codes","heading":"Recovery Codes","overflow":false,"smallTargets":2,"errors":0}
+{"page":"BackupCodesPanel","theme":"light","width":768,"resolved":"/acme/account/security/recovery-codes","heading":"Recovery Codes","overflow":false,"smallTargets":2,"errors":0}
+{"page":"BackupCodesPanel","theme":"light","width":360,"resolved":"/acme/account/security/recovery-codes","heading":"Recovery Codes","overflow":false,"smallTargets":2,"errors":0}
+{"page":"BackupCodesPanel","theme":"dark","width":1440,"resolved":"/acme/account/security/recovery-codes","heading":"Recovery Codes","overflow":false,"smallTargets":2,"errors":0}
+{"page":"BackupCodesPanel","theme":"dark","width":1024,"resolved":"/acme/account/security/recovery-codes","heading":"Recovery Codes","overflow":false,"smallTargets":2,"errors":0}
+{"page":"BackupCodesPanel","theme":"dark","width":768,"resolved":"/acme/account/security/recovery-codes","heading":"Recovery Codes","overflow":false,"smallTargets":2,"errors":0}
+{"page":"BackupCodesPanel","theme":"dark","width":360,"resolved":"/acme/account/security/recovery-codes","heading":"Recovery Codes","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ActiveSessionsPanel","theme":"light","width":1440,"resolved":"/acme/account/activity/active-sessions","heading":"Active Sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ActiveSessionsPanel","theme":"light","width":1024,"resolved":"/acme/account/activity/active-sessions","heading":"Active Sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ActiveSessionsPanel","theme":"light","width":768,"resolved":"/acme/account/activity/active-sessions","heading":"Active Sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ActiveSessionsPanel","theme":"light","width":360,"resolved":"/acme/account/activity/active-sessions","heading":"Active Sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ActiveSessionsPanel","theme":"dark","width":1440,"resolved":"/acme/account/activity/active-sessions","heading":"Active Sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ActiveSessionsPanel","theme":"dark","width":1024,"resolved":"/acme/account/activity/active-sessions","heading":"Active Sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ActiveSessionsPanel","theme":"dark","width":768,"resolved":"/acme/account/activity/active-sessions","heading":"Active Sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ActiveSessionsPanel","theme":"dark","width":360,"resolved":"/acme/account/activity/active-sessions","heading":"Active Sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AuditLogsPanel","theme":"light","width":1440,"resolved":"/acme/account/activity/login-history","heading":"Login History & Audit Logs","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AuditLogsPanel","theme":"light","width":1024,"resolved":"/acme/account/activity/login-history","heading":"Login History & Audit Logs","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AuditLogsPanel","theme":"light","width":768,"resolved":"/acme/account/activity/login-history","heading":"Login History & Audit Logs","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AuditLogsPanel","theme":"light","width":360,"resolved":"/acme/account/activity/login-history","heading":"Login History & Audit Logs","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AuditLogsPanel","theme":"dark","width":1440,"resolved":"/acme/account/activity/login-history","heading":"Login History & Audit Logs","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AuditLogsPanel","theme":"dark","width":1024,"resolved":"/acme/account/activity/login-history","heading":"Login History & Audit Logs","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AuditLogsPanel","theme":"dark","width":768,"resolved":"/acme/account/activity/login-history","heading":"Login History & Audit Logs","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AuditLogsPanel","theme":"dark","width":360,"resolved":"/acme/account/activity/login-history","heading":"Login History & Audit Logs","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LinkedAccountsPanel","theme":"light","width":1440,"resolved":"/acme/account/connected/linked-accounts","heading":"Linked Accounts","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LinkedAccountsPanel","theme":"light","width":1024,"resolved":"/acme/account/connected/linked-accounts","heading":"Linked Accounts","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LinkedAccountsPanel","theme":"light","width":768,"resolved":"/acme/account/connected/linked-accounts","heading":"Linked Accounts","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LinkedAccountsPanel","theme":"light","width":360,"resolved":"/acme/account/connected/linked-accounts","heading":"Linked Accounts","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LinkedAccountsPanel","theme":"dark","width":1440,"resolved":"/acme/account/connected/linked-accounts","heading":"Linked Accounts","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LinkedAccountsPanel","theme":"dark","width":1024,"resolved":"/acme/account/connected/linked-accounts","heading":"Linked Accounts","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LinkedAccountsPanel","theme":"dark","width":768,"resolved":"/acme/account/connected/linked-accounts","heading":"Linked Accounts","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LinkedAccountsPanel","theme":"dark","width":360,"resolved":"/acme/account/connected/linked-accounts","heading":"Linked Accounts","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"light","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"light","width":1024,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"light","width":768,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"light","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"dark","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"dark","width":1024,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"dark","width":768,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"dark","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoadingScreen","theme":"light","width":1440,"resolved":"/loading","overflow":false,"smallTargets":0,"errors":0}
+{"page":"LoadingScreen","theme":"light","width":1024,"resolved":"/loading","overflow":false,"smallTargets":0,"errors":0}
+{"page":"LoadingScreen","theme":"light","width":768,"resolved":"/loading","overflow":false,"smallTargets":0,"errors":0}
+{"page":"LoadingScreen","theme":"light","width":360,"resolved":"/loading","overflow":false,"smallTargets":0,"errors":0}
+{"page":"LoadingScreen","theme":"dark","width":1440,"resolved":"/loading","overflow":false,"smallTargets":0,"errors":0}
+{"page":"LoadingScreen","theme":"dark","width":1024,"resolved":"/loading","overflow":false,"smallTargets":0,"errors":0}
+{"page":"LoadingScreen","theme":"dark","width":768,"resolved":"/loading","overflow":false,"smallTargets":0,"errors":0}
+{"page":"LoadingScreen","theme":"dark","width":360,"resolved":"/loading","overflow":false,"smallTargets":0,"errors":0}

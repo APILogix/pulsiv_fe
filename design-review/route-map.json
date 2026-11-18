@@ -30,7 +30,7 @@
   {
     "file": "src/app/router/protected-routes.tsx",
     "path": "/:orgSlug/dashboard",
-    "component": "AnimatedRoute",
+    "component": "DashboardPage",
     "index": false,
     "layout": false
   },
@@ -1332,21 +1332,21 @@
   {
     "file": "src/app/router/protected-routes.tsx",
     "path": "/auth/security",
-    "component": "AnimatedRoute",
+    "component": "SecurityCenterPage",
     "index": false,
     "layout": false
   },
   {
     "file": "src/app/router/protected-routes.tsx",
     "path": "/auth/sessions",
-    "component": "AnimatedRoute",
+    "component": "SessionsPage",
     "index": false,
     "layout": false
   },
   {
     "file": "src/app/router/protected-routes.tsx",
     "path": "/auth/step-up",
-    "component": "AnimatedRoute",
+    "component": "StepUpPage",
     "index": false,
     "layout": false
   },

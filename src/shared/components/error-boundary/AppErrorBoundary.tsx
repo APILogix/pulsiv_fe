@@ -793,7 +793,7 @@ function AppErrorDetails({
           {/* Tab 2: System Environment Content */}
           {activeTab === 'env' && (
             <div className="p-4 sm:p-5 overflow-auto max-h-[360px]">
-              <div className="border border-[var(--border)] rounded-[var(--radius)] overflow-hidden bg-[var(--bg1)]">
+              <div className="border border-[var(--border)] rounded-[var(--radius)] overflow-hidden bg-[var(--bg1)]" data-table-scroll="" tabIndex={0} role="region" aria-label="Data table, scroll for more columns">
                 <table className="w-full text-left text-[12px]">
                   <tbody className="divide-y divide-[var(--border)] font-[family-name:var(--mono)]">
                     {Object.entries(envInfo).map(([key, value]) => (

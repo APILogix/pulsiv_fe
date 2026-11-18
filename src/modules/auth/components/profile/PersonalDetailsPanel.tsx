@@ -260,7 +260,7 @@ export function PersonalDetailsPanel() {
               />
             ) : (
               <div
-                className="min-w-0 flex size-full items-center justify-center rounded-full border-2 border-[var(--border2)] text-[26px] font-semibold text-white shadow-xs"
+                className="min-w-0 flex size-full items-center justify-center rounded-full border-2 border-[var(--border2)] text-[26px] font-semibold text-[var(--brand-fg)] shadow-xs"
                 style={avatarStyle}
               >
                 {initialsForName(form.display_name)}
@@ -270,9 +270,9 @@ export function PersonalDetailsPanel() {
               type="button"
               onClick={() => fileRef.current?.click()}
               aria-label="Upload photo"
-              className="absolute inset-0 flex items-center justify-center rounded-full bg-black/60 opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none"
+              className="absolute inset-0 flex items-center justify-center rounded-full bg-[var(--photo-scrim)] opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none"
             >
-              <Camera className="size-5 text-white" />
+              <Camera className="size-5 text-[var(--photo-fg)]" />
             </button>
           </div>
 

@@ -26,7 +26,7 @@ export default defineConfig({
   server: {
     host: true,
     watch: {
-      ignored: ["**/dist/**", "**/.git/**"],
+      ignored: ["**/dist/**", "**/.git/**", "**/design-review/**", "**/.agents/**", "**/.impeccable/**"],
     },
     headers: {
       "X-Frame-Options": "DENY",

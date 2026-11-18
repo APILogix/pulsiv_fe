@@ -1,0 +1,72 @@
+{"page":"DashboardPage","theme":"light","width":1440,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"DashboardPage","theme":"light","width":1024,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"DashboardPage","theme":"light","width":768,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"DashboardPage","theme":"light","width":360,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"DashboardPage","theme":"dark","width":1440,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"DashboardPage","theme":"dark","width":1024,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"DashboardPage","theme":"dark","width":768,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"DashboardPage","theme":"dark","width":360,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SecurityCenterPage","theme":"light","width":1440,"resolved":"/auth/security","heading":"Security center","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SecurityCenterPage","theme":"light","width":1024,"resolved":"/auth/security","heading":"Security center","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SecurityCenterPage","theme":"light","width":768,"resolved":"/auth/security","heading":"Security center","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SecurityCenterPage","theme":"light","width":360,"resolved":"/auth/security","heading":"Security center","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SecurityCenterPage","theme":"dark","width":1440,"resolved":"/auth/security","heading":"Security center","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SecurityCenterPage","theme":"dark","width":1024,"resolved":"/auth/security","heading":"Security center","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SecurityCenterPage","theme":"dark","width":768,"resolved":"/auth/security","heading":"Security center","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SecurityCenterPage","theme":"dark","width":360,"resolved":"/auth/security","heading":"Security center","overflow":false,"smallTargets":2,"errors":0}
+{"page":"SessionsPage","theme":"light","width":1440,"resolved":"/auth/sessions","heading":"Active sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SessionsPage","theme":"light","width":1024,"resolved":"/auth/sessions","heading":"Active sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SessionsPage","theme":"light","width":768,"resolved":"/auth/sessions","heading":"Active sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SessionsPage","theme":"light","width":360,"resolved":"/auth/sessions","heading":"Active sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SessionsPage","theme":"dark","width":1440,"resolved":"/auth/sessions","heading":"Active sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SessionsPage","theme":"dark","width":1024,"resolved":"/auth/sessions","heading":"Active sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SessionsPage","theme":"dark","width":768,"resolved":"/auth/sessions","heading":"Active sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"SessionsPage","theme":"dark","width":360,"resolved":"/auth/sessions","heading":"Active sessions","overflow":false,"smallTargets":1,"errors":0}
+{"page":"StepUpPage","theme":"light","width":1440,"resolved":"/auth/step-up","heading":"Confirm it's you","overflow":false,"smallTargets":2,"errors":0}
+{"page":"StepUpPage","theme":"light","width":1024,"resolved":"/auth/step-up","heading":"Confirm it's you","overflow":false,"smallTargets":2,"errors":0}
+{"page":"StepUpPage","theme":"light","width":768,"resolved":"/auth/step-up","heading":"Confirm it's you","overflow":false,"smallTargets":2,"errors":0}
+{"page":"StepUpPage","theme":"light","width":360,"resolved":"/auth/step-up","heading":"Confirm it's you","overflow":false,"smallTargets":2,"errors":0}
+{"page":"StepUpPage","theme":"dark","width":1440,"resolved":"/auth/step-up","heading":"Confirm it's you","overflow":false,"smallTargets":2,"errors":0}
+{"page":"StepUpPage","theme":"dark","width":1024,"resolved":"/auth/step-up","heading":"Confirm it's you","overflow":false,"smallTargets":2,"errors":0}
+{"page":"StepUpPage","theme":"dark","width":768,"resolved":"/auth/step-up","heading":"Confirm it's you","overflow":false,"smallTargets":2,"errors":0}
+{"page":"StepUpPage","theme":"dark","width":360,"resolved":"/auth/step-up","heading":"Confirm it's you","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"light","width":1440,"resolved":"/account/delete/confirm","heading":"Confirming deletion","overflow":false,"smallTargets":0,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"light","width":1024,"resolved":"/account/delete/confirm","heading":"Deletion scheduled","overflow":false,"smallTargets":0,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"light","width":768,"resolved":"/account/delete/confirm","heading":"Deletion scheduled","overflow":false,"smallTargets":0,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"light","width":360,"resolved":"/account/delete/confirm","heading":"Deletion scheduled","overflow":false,"smallTargets":0,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"dark","width":1440,"resolved":"/account/delete/confirm","heading":"Deletion scheduled","overflow":false,"smallTargets":0,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"dark","width":1024,"resolved":"/account/delete/confirm","heading":"Deletion scheduled","overflow":false,"smallTargets":0,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"dark","width":768,"resolved":"/account/delete/confirm","heading":"Deletion scheduled","overflow":false,"smallTargets":0,"errors":0}
+{"page":"AccountDeletionConfirmPage","theme":"dark","width":360,"resolved":"/account/delete/confirm","heading":"Deletion scheduled","overflow":false,"smallTargets":0,"errors":0}
+{"page":"ResetPasswordPage","theme":"light","width":1440,"resolved":"/auth/reset-password","heading":"Choose a new password","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ResetPasswordPage","theme":"light","width":1024,"resolved":"/auth/reset-password","heading":"Choose a new password","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ResetPasswordPage","theme":"light","width":768,"resolved":"/auth/reset-password","heading":"Choose a new password","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ResetPasswordPage","theme":"light","width":360,"resolved":"/auth/reset-password","heading":"Choose a new password","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ResetPasswordPage","theme":"dark","width":1440,"resolved":"/auth/reset-password","heading":"Choose a new password","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ResetPasswordPage","theme":"dark","width":1024,"resolved":"/auth/reset-password","heading":"Choose a new password","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ResetPasswordPage","theme":"dark","width":768,"resolved":"/auth/reset-password","heading":"Choose a new password","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ResetPasswordPage","theme":"dark","width":360,"resolved":"/auth/reset-password","heading":"Choose a new password","overflow":false,"smallTargets":2,"errors":0}
+{"page":"LoginMfaPage","theme":"light","width":1440,"resolved":"/auth/login/mfa","heading":"Two-step verification","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoginMfaPage","theme":"light","width":1024,"resolved":"/auth/login/mfa","heading":"Two-step verification","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoginMfaPage","theme":"light","width":768,"resolved":"/auth/login/mfa","heading":"Two-step verification","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoginMfaPage","theme":"light","width":360,"resolved":"/auth/login/mfa","heading":"Two-step verification","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoginMfaPage","theme":"dark","width":1440,"resolved":"/auth/login/mfa","heading":"Two-step verification","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoginMfaPage","theme":"dark","width":1024,"resolved":"/auth/login/mfa","heading":"Two-step verification","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoginMfaPage","theme":"dark","width":768,"resolved":"/auth/login/mfa","heading":"Two-step verification","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoginMfaPage","theme":"dark","width":360,"resolved":"/auth/login/mfa","heading":"Two-step verification","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountUnlockConfirmPage","theme":"light","width":1440,"resolved":"/auth/unlock/confirm","heading":"Unlocking your account","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountUnlockConfirmPage","theme":"light","width":1024,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountUnlockConfirmPage","theme":"light","width":768,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountUnlockConfirmPage","theme":"light","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountUnlockConfirmPage","theme":"dark","width":1440,"resolved":"/auth/unlock/confirm","heading":"Unlocking your account","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountUnlockConfirmPage","theme":"dark","width":1024,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountUnlockConfirmPage","theme":"dark","width":768,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"AccountUnlockConfirmPage","theme":"dark","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BackupCodesPage","theme":"light","width":1440,"resolved":"/auth/login/backup-code","heading":"Use a backup code","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BackupCodesPage","theme":"light","width":1024,"resolved":"/auth/login/backup-code","heading":"Use a backup code","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BackupCodesPage","theme":"light","width":768,"resolved":"/auth/login/backup-code","heading":"Use a backup code","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BackupCodesPage","theme":"light","width":360,"resolved":"/auth/login/backup-code","heading":"Use a backup code","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BackupCodesPage","theme":"dark","width":1440,"resolved":"/auth/login/backup-code","heading":"Use a backup code","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BackupCodesPage","theme":"dark","width":1024,"resolved":"/auth/login/backup-code","heading":"Use a backup code","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BackupCodesPage","theme":"dark","width":768,"resolved":"/auth/login/backup-code","heading":"Use a backup code","overflow":false,"smallTargets":1,"errors":0}
+{"page":"BackupCodesPage","theme":"dark","width":360,"resolved":"/auth/login/backup-code","heading":"Use a backup code","overflow":false,"smallTargets":1,"errors":0}

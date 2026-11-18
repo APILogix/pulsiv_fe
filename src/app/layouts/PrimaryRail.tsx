@@ -137,7 +137,7 @@ export function PrimaryRail({ activeRailItem, handleRailClick }: PrimaryRailProp
   return (
     <nav
       aria-label="Primary"
-      className="w-[var(--rail-width)] bg-[var(--sidebar)] border-r border-[var(--border)] flex flex-col items-center z-[100] shrink-0 relative font-sans"
+      className="w-[var(--rail-width)] bg-[var(--sidebar)] border-r border-[var(--border)] flex flex-col items-center z-[var(--z-navigation)] shrink-0 relative font-sans"
     >
       <Link
         to={dashboardPath}

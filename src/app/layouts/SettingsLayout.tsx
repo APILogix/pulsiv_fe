@@ -15,6 +15,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function SettingsLayout() {
   const location = useLocation();
+  const sections = location.pathname.split('/').filter(Boolean);
+  const showAppearance = sections.at(-2) === 'account' && ['overview', 'profile'].includes(sections.at(-1) ?? '');
   const breadcrumb = findAvatarMenuItem(location.pathname);
   const scrollRef = useRef<HTMLDivElement>(null);
   useScrollRestoration(scrollRef);
@@ -213,10 +215,11 @@ export default function SettingsLayout() {
 
           {/* Right Column: Main Content Canvas */}
           <main className="min-w-0 flex-1">
-            <section className="mb-6 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4" aria-label="Appearance"><h2 className="mb-3 text-sm font-medium">Appearance</h2><ThemeSwitcher variant="cards" /></section>
+
             <RouteBoundary scope="page">
               <Outlet />
             </RouteBoundary>
+            {showAppearance && (<section className="mt-6 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4" aria-label="Appearance"><h2 className="mb-3 text-sm font-medium">Appearance</h2><ThemeSwitcher variant="cards" /></section>)}
           </main>
         </div>
       </div>

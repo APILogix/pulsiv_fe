@@ -119,7 +119,7 @@ function Topology({ focus, setFocus }: { focus: string | null; setFocus: (id: st
   return (
     <svg viewBox="0 0 830 300" className="block h-auto w-full" role="group" aria-label="Service topology: callers, services and data stores">
       {["Callers", "Services", "Data stores"].map((h, i) => (
-        <text key={h} x={COL_X[i]} y={18} fill="var(--text3)" fontSize={12} fontFamily="Inter, sans-serif">
+        <text key={h} x={COL_X[i]} y={18} fill="var(--text3)" fontSize={12} fontFamily="var(--sans)">
           {h}
         </text>
       ))}
@@ -153,17 +153,20 @@ function Topology({ focus, setFocus }: { focus: string | null; setFocus: (id: st
             tabIndex={0}
             role="button"
             aria-label={`${n.id}, ${n.state === "ok" ? "healthy" : n.state === "warn" ? "degraded" : "failing"}. Highlight its connections.`}
+            onClick={() => setFocus(n.id)}
+            onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setFocus(n.id); } }}
             onMouseEnter={() => setFocus(n.id)}
             onMouseLeave={() => setFocus(null)}
             onFocus={() => setFocus(n.id)}
             onBlur={() => setFocus(null)}
             className="cursor-pointer outline-none [&:focus-visible>rect:first-child]:stroke-[var(--text)]"
-            opacity={dim ? 0.35 : 1}
+            data-related={!dim}
             style={{ transition: "opacity 150ms" }}
           >
+            <rect x={p.x} y={p.y - 5} width={NODE_W} height={44} fill="transparent" />
             <rect x={p.x} y={p.y} width={NODE_W} height={NODE_H} rx={6} fill="var(--bg2)" stroke={focus === n.id ? "var(--text2)" : "var(--border)"} strokeWidth={1} />
             <rect x={p.x + 12} y={p.y + NODE_H / 2 - 4} width={8} height={8} rx={2} fill={STATE_COLOR[n.state === "ok" ? "ok" : n.state]} />
-            <text x={p.x + 28} y={p.y + NODE_H / 2 + 4} fill="var(--text)" fontSize={12} fontFamily="'JetBrains Mono', monospace">
+            <text x={p.x + 28} y={p.y + NODE_H / 2 + 4} fill={dim ? "var(--text2)" : "var(--text)"} fontSize={12} fontFamily="'JetBrains Mono', monospace">
               {n.id}
             </text>
           </g>
@@ -257,8 +260,8 @@ export default function TracingDependencyMap() {
       />
 
       <Panel title="Topology" meta="Line weight is call volume. Hover or focus a node to trace its connections.">
-        <div className="overflow-x-auto">
-          <div className="min-w-[640px]">
+        <div className="max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Service topology, scroll to explore connections">
+          <div className="min-w-[830px]">
             <Topology focus={focus} setFocus={setFocus} />
           </div>
         </div>

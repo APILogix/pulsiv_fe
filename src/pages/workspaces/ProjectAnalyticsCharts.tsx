@@ -213,7 +213,7 @@ export function HeatmapGrid({
 
   return (
     <div className="min-w-0 flex flex-col gap-3">
-      <div ref={gridRef} className="sidebar-scroll relative overflow-x-auto">
+      <div ref={gridRef} className="sidebar-scroll relative overflow-x-auto" data-table-scroll="" tabIndex={0} role="region" aria-label="Data table, scroll for more columns">
         <table className="border-separate border-spacing-[3px]">
           <caption className="sr-only">{caption}</caption>
           <thead>

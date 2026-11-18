@@ -278,7 +278,7 @@ export function Table({
     <div
       className="sidebar-scroll overflow-y-auto overflow-x-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]"
       style={{ maxHeight }}
-    >
+     data-table-scroll="" tabIndex={0} role="region" aria-label="Data table, scroll for more columns">
       <table className="w-full table-fixed text-[13px]">
         <thead className="sticky top-0 z-10 bg-[var(--bg2)]">
           <tr className="border-b border-[var(--border)] text-left">

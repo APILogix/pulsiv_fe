@@ -132,7 +132,7 @@ function ServiceDetail({ s }: { s: Service }) {
 function LatencyHeatmap({ rows }: { rows: { label: string; cells: number[] }[] }) {
   const max = Math.max(...rows.flatMap((r) => r.cells), 1);
   return (
-    <div className="min-w-0 overflow-x-auto">
+    <div className="min-w-0 overflow-x-auto" data-table-scroll="" tabIndex={0} role="region" aria-label="Data table, scroll for more columns">
       <table className="w-full min-w-[560px] border-separate border-spacing-[3px]" aria-label="Requests by hour of day and latency bucket">
         <tbody>
           {[...rows].reverse().map((r, ri) => {

@@ -9,6 +9,7 @@
   --type-micro: 11px; --type-caption: 12px; --type-ui: 13px; --type-body: 14px;
   --type-section: 16px; --type-title: 26px; --type-metric: 30px;
   --leading-caption: 1.5; --leading-body: 1.5; --leading-title: 1.23;
+  --photo-scrim: rgba(0,0,0,.6); --photo-fg: #ffffff;
   --logo-white: #ffffff; --logo-ink: #e4e4e7; --logo-muted: #a1a1aa;
   --logo-edge: #71717a; --logo-bg: #09090b; --logo-border: #27272a;
   --radius: 8px; --radius-lg: 12px; --radius-modal: 16px;
@@ -16,7 +17,7 @@
   --duration-fast: 120ms; --duration-base: 160ms; --duration-enter: 200ms; --duration-exit: 160ms; --duration-slow: 240ms;
   --ease-enter: cubic-bezier(.22,1,.36,1); --ease-exit: cubic-bezier(.4,0,1,1);
   --ease-product: var(--ease-enter); --duration-product: var(--duration-base);
-  --header-height: 60px; --rail-width: 64px; --flyout-width: 232px;
+  --app-header-height: 60px; --control-size: 44px; --header-height: 60px; --rail-width: 64px; --flyout-width: 232px;
   --sidebar-width: 232px; --sidebar-rail: 64px; --project-nav-width: 232px; --project-nav-rail: 60px;
   --focus-rail: min(100% - 48px, 720px); --data-rail: 1440px;
   --row-height: 48px; --nav-item-height: 36px; --page-gutter: 24px;
@@ -92,5 +93,5 @@
   :root[data-theme="dark"] { --text2: #e6eefb; --text3: #d2e0f5; --border: #8598b4; }
 }
 @media (max-width: 767px) {
-  :root[data-theme] { --type-title: 22px; --header-height: 56px; --page-gutter: 16px; --focus-rail: min(100% - 32px,720px); }
+  :root[data-theme] { --type-title: 22px; --app-header-height: 104px; --header-height: 56px; --page-gutter: 16px; --focus-rail: min(100% - 32px,720px); }
 }

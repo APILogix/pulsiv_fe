@@ -197,7 +197,7 @@ export function Readouts({ items, className }: { items: Reading[]; className?: s
   return (
     <dl
       className={cn(
-        "grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3",
+        "board-readouts grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3",
         cols,
         className,
       )}
@@ -215,13 +215,13 @@ export function Readouts({ items, className }: { items: Reading[]; className?: s
             <Flip value={r.value} />
           </dd>
           {(r.delta || r.note) && (
-            <dd className="mt-2.5 flex min-w-0 items-baseline gap-1.5 text-[12px]">
+            <dd className="mt-2.5 flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-[12px]">
               {r.delta && (
-                <span className="font-mono" style={{ color: VERDICT_COLOR[r.verdict ?? "flat"] }}>
+                <span className="shrink-0 whitespace-nowrap font-mono" style={{ color: VERDICT_COLOR[r.verdict ?? "flat"] }}>
                   {r.delta}
                 </span>
               )}
-              {r.note && <span className="truncate text-[var(--text3)]">{r.note}</span>}
+              {r.note && <span className="break-words text-[var(--text3)]">{r.note}</span>}
             </dd>
           )}
         </div>

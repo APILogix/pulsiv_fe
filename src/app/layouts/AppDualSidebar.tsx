@@ -186,7 +186,7 @@ export function AppDualSidebar() {
 
   useEffect(() => {
     const handleToggleMobileSidebar = () => {
-      menuTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      menuTrigger.current = document.querySelector<HTMLElement>('button[aria-label="Open menu"]') ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
       setMobileOpen((prev) => !prev);
     };
 
@@ -260,7 +260,7 @@ export function AppDualSidebar() {
       <div
         ref={flyoutRef}
         className={clsx(
-          'flyout-container font-sans bg-[var(--sidebar)] border-r border-[var(--border)] flex flex-col z-[90] overflow-hidden whitespace-nowrap relative shrink-0 motion-reduce:transition-none',
+          'flyout-container font-sans bg-[var(--sidebar)] border-r border-[var(--border)] flex flex-col z-[var(--z-navigation)] overflow-hidden whitespace-nowrap relative shrink-0 motion-reduce:transition-none',
           hasMounted && 'transition-opacity duration-200 ease-out',
           (mobile || isEffectiveFlyoutOpen) ? 'w-[var(--flyout-width)] opacity-100' : 'w-0 opacity-0 border-r-0',
         )}
@@ -399,9 +399,10 @@ export function AppDualSidebar() {
   if (!mobile) return navigation;
   return (
     <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-      <SheetContent side="left" className="mobile-navigation !w-[296px] !max-w-[calc(100vw-24px)] flex-row gap-0 p-0" onCloseAutoFocus={(event) => {
+      <SheetContent side="left" className="mobile-navigation !w-[296px] !max-w-[calc(100vw-24px)] flex-row gap-0 p-0" onEscapeKeyDown={(event) => event.stopPropagation()} onCloseAutoFocus={(event) => {
         event.preventDefault();
         if (menuTrigger.current?.getClientRects().length) menuTrigger.current.focus();
+        else (document.querySelector<HTMLElement>('nav[aria-label="Primary"] [aria-current="page"], nav[aria-label="Primary"] [aria-expanded="true"]') ?? document.querySelector<HTMLElement>('nav[aria-label="Primary"] a'))?.focus();
       }}>
         <SheetTitle className="sr-only">Application navigation</SheetTitle>
         <SheetDescription className="sr-only">Choose a workspace or section, then a page.</SheetDescription>

@@ -1,5 +1,6 @@
+import { motion } from '@/shared/motion/elements';
 import { useEffect, useRef, useState, useId } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import {
   Activity,
   AlertTriangle,
@@ -169,26 +170,12 @@ export function CreationTransition({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[150] flex items-center justify-center overflow-y-auto bg-black/70 p-4 sm:p-6 backdrop-blur-md"
+          className="fixed inset-0 z-[150] flex items-center justify-center overflow-y-auto bg-[var(--overlay)] p-4 sm:p-6 backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: DURATION.fast, ease: EASE.exit } }}
           transition={{ duration: DURATION.base, ease: EASE.standard }}
         >
-          {/* Subtle ambient lighting aura behind the card */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-opacity duration-700"
-            style={{
-              opacity: outcome === "success" ? 0.35 : outcome === "error" ? 0.25 : 0.2,
-              background:
-                outcome === "success"
-                  ? "radial-gradient(circle, rgba(16, 185, 129, 0.45) 0%, transparent 70%)"
-                  : outcome === "error"
-                    ? "radial-gradient(circle, rgba(239, 68, 68, 0.4) 0%, transparent 70%)"
-                    : "radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, rgba(59, 130, 246, 0.2) 50%, transparent 70%)",
-            }}
-          />
 
           <motion.div
             ref={dialogRef}
@@ -197,7 +184,7 @@ export function CreationTransition({
             aria-labelledby={titleId}
             aria-describedby={descId}
             tabIndex={-1}
-            className="relative flex w-full max-w-[480px] flex-col overflow-hidden rounded-2xl border border-[var(--border2)] bg-[var(--bg1)] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.06)] outline-none"
+            className="relative flex w-full max-w-[480px] flex-col overflow-hidden rounded-2xl border border-[var(--border2)] bg-[var(--bg1)] outline-none"
             initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             animate={
               outcome === "success"
@@ -219,13 +206,13 @@ export function CreationTransition({
                 className={cn(
                   "h-full rounded-full transition-colors duration-300",
                   outcome === "success"
-                    ? "bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.7)]"
+                    ? "bg-[var(--green-bg)] "
                     : outcome === "error"
-                      ? "bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.6)]"
-                      : "bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.4)]",
+                      ? "bg-[var(--red-bg)] "
+                      : "",
                 )}
-                initial={{ width: "8%" }}
-                animate={{ width: `${progressPercent}%` }}
+                style={{ width: "100%", transformOrigin: "left" }} initial={{ scaleX: 0.08 }}
+                animate={{ scaleX: progressPercent / 100 }}
                 transition={{ duration: reduced ? 0 : 0.35, ease: EASE.standard }}
               />
             </div>
@@ -234,11 +221,11 @@ export function CreationTransition({
             <div className="flex flex-col gap-4 px-6 pt-6 pb-4">
               <div className="flex items-start justify-between gap-4">
                 {/* Authored Entity Emblem Badge */}
-                <div className="relative flex size-13 shrink-0 items-center justify-center rounded-xl border border-[var(--border2)] bg-gradient-to-b from-[var(--bg2)] to-[var(--bg1)] shadow-sm">
+                <div className="relative flex size-13 shrink-0 items-center justify-center rounded-xl border border-[var(--border2)] from-[var(--bg2)] to-[var(--bg1)] shadow-sm">
                   {/* Subtle orbiting perimeter tracer while in-flight */}
                   {outcome === "running" && !reduced && (
                     <motion.div
-                      className="absolute -inset-[2px] rounded-xl border border-transparent border-t-emerald-400/80 border-r-teal-400/60"
+                      className="absolute -inset-[2px] rounded-xl border border-transparent border-t-[var(--green)] border-r-[var(--ai)]"
                       animate={{ rotate: 360 }}
                       transition={{ duration: 2, ease: "linear", repeat: Infinity }}
                     />
@@ -253,7 +240,7 @@ export function CreationTransition({
                   <div className="absolute -bottom-1 -right-1 flex size-5.5 items-center justify-center rounded-full border border-[var(--bg1)] shadow-xs">
                     {outcome === "success" ? (
                       <motion.div
-                        className="flex size-full items-center justify-center rounded-full bg-emerald-500 text-white"
+                        className="flex size-full items-center justify-center rounded-full bg-[var(--green-bg)] text-[var(--text)]"
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         transition={SPRING.snappy}
@@ -261,7 +248,7 @@ export function CreationTransition({
                         <Check className="size-3 stroke-[3]" />
                       </motion.div>
                     ) : outcome === "error" ? (
-                      <div className="flex size-full items-center justify-center rounded-full bg-rose-500 text-white">
+                      <div className="flex size-full items-center justify-center rounded-full bg-[var(--red-bg)] text-[var(--text)]">
                         <AlertTriangle className="size-3 stroke-[2.5]" />
                       </div>
                     ) : (
@@ -275,16 +262,16 @@ export function CreationTransition({
                 {/* Progress / Step Counter Badge */}
                 <div className="flex items-center gap-1.5 font-mono text-[11px] text-[var(--text3)]">
                   {outcome === "success" ? (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 font-medium text-emerald-400 border border-emerald-500/20">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-[var(--green-bg)] px-2 py-0.5 font-medium text-[var(--green)] border border-[var(--green)]">
                       <Check className="size-3" /> 100% Ready
                     </span>
                   ) : outcome === "error" ? (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-rose-500/10 px-2 py-0.5 font-medium text-rose-400 border border-rose-500/20">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-[var(--red-bg)] px-2 py-0.5 font-medium text-[var(--red)] border border-[var(--red)]">
                       Failed
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 rounded-md bg-[var(--bg2)] px-2.5 py-1 text-[var(--text2)] border border-[var(--border)]">
-                      <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="size-1.5 rounded-full bg-[var(--green-bg)] animate-pulse" />
                       <span>
                         Step {Math.min(activeIndex + 1, totalSteps)} of {totalSteps}
                       </span>
@@ -320,10 +307,10 @@ export function CreationTransition({
                 {/* Live Activity Narrative */}
                 <div className="mt-1 flex items-center gap-2 text-[13px] text-[var(--text2)]" id={descId}>
                   {outcome === "running" && (
-                    <Loader2 className="size-3.5 shrink-0 animate-spin text-emerald-400" aria-hidden="true" />
+                    <Loader2 className="size-3.5 shrink-0 animate-spin text-[var(--green)]" aria-hidden="true" />
                   )}
                   {outcome === "success" && (
-                    <Check className="size-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+                    <Check className="size-3.5 shrink-0 text-[var(--green)]" aria-hidden="true" />
                   )}
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
@@ -373,7 +360,7 @@ export function CreationTransition({
                         <div className="relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--bg1)]">
                           {isDone ? (
                             <motion.div
-                              className="flex size-5.5 items-center justify-center rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400"
+                              className="flex size-5.5 items-center justify-center rounded-full bg-[var(--green-bg)] border border-[var(--green)] text-[var(--green)]"
                               initial={reduced ? undefined : { scale: 0.8 }}
                               animate={{ scale: 1 }}
                               transition={SPRING.snappy}
@@ -381,18 +368,18 @@ export function CreationTransition({
                               <Check className="size-3 stroke-[2.5]" aria-hidden="true" />
                             </motion.div>
                           ) : isCurrent ? (
-                            <div className="relative flex size-5.5 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/10">
+                            <div className="relative flex size-5.5 items-center justify-center rounded-full border border-[var(--green)] bg-[var(--green-bg)]">
                               {!reduced && (
                                 <motion.div
-                                  className="absolute inset-0 rounded-full border-2 border-transparent border-t-emerald-400 border-r-emerald-400/80"
+                                  className="absolute inset-0 rounded-full border-2 border-transparent border-t-[var(--green)] border-r-[var(--green)]"
                                   animate={{ rotate: 360 }}
                                   transition={{ duration: 0.9, ease: "linear", repeat: Infinity }}
                                 />
                               )}
-                              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+                              <span className="size-2 rounded-full bg-[var(--green-bg)] animate-pulse" />
                             </div>
                           ) : isError ? (
-                            <div className="flex size-5.5 items-center justify-center rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-400">
+                            <div className="flex size-5.5 items-center justify-center rounded-full bg-[var(--red-bg)] border border-[var(--red)] text-[var(--red)]">
                               <AlertTriangle className="size-3" aria-hidden="true" />
                             </div>
                           ) : (
@@ -425,7 +412,7 @@ export function CreationTransition({
                               initial={{ opacity: 0, height: 0 }}
                               animate={{ opacity: 1, height: "auto" }}
                               exit={{ opacity: 0, height: 0 }}
-                              className="mt-0.5 truncate text-[11.5px] text-emerald-400 font-medium"
+                              className="mt-0.5 truncate text-[11.5px] text-[var(--green)] font-medium"
                             >
                               {step.activity}
                             </motion.p>
@@ -436,15 +423,15 @@ export function CreationTransition({
                       {/* Right Status Tag */}
                       <div className="shrink-0">
                         {isDone ? (
-                          <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
+                          <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-[var(--green)] bg-[var(--green-bg)] border border-[var(--green)]">
                             Done
                           </span>
                         ) : isCurrent ? (
-                          <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 animate-pulse">
+                          <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold text-[var(--green)] bg-[var(--green-bg)] border border-[var(--green)] animate-pulse">
                             Provisioning
                           </span>
                         ) : isError ? (
-                          <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-rose-400 bg-rose-500/10 border border-rose-500/20">
+                          <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-[var(--red)] bg-[var(--red-bg)] border border-[var(--red)]">
                             Failed
                           </span>
                         ) : (
@@ -463,7 +450,7 @@ export function CreationTransition({
             {outcome === "error" ? (
               <div className="flex flex-col gap-3 p-5 bg-[var(--bg1)]">
                 {state.error && (
-                  <p className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-[12.5px] text-rose-400 leading-snug">
+                  <p className="rounded-lg border border-[var(--red)] bg-[var(--red-bg)] px-3.5 py-2.5 text-[12.5px] text-[var(--red)] leading-snug">
                     {state.error}
                   </p>
                 )}
@@ -482,7 +469,7 @@ export function CreationTransition({
               </div>
             ) : outcome === "success" ? (
               <div className="flex items-center justify-between px-6 py-4 bg-[var(--bg1)] text-[12.5px]">
-                <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
+                <span className="flex items-center gap-1.5 text-[var(--green)] font-medium">
                   <Check className="size-3.5" /> Workspace ready
                 </span>
                 <span className="flex items-center gap-2 text-[var(--text3)]">
@@ -492,7 +479,7 @@ export function CreationTransition({
             ) : (
               <div className="flex items-center justify-between px-6 py-3.5 bg-[var(--bg1)] text-[12px] text-[var(--text3)]">
                 <span className="flex items-center gap-1.5">
-                  <Loader2 className="size-3 animate-spin text-emerald-400" /> Building infrastructure…
+                  <Loader2 className="size-3 animate-spin text-[var(--green)]" /> Building infrastructure…
                 </span>
                 <span className="font-mono text-[11px]">LynkTrace Core</span>
               </div>

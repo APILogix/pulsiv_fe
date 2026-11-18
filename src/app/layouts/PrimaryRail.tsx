@@ -1,5 +1,6 @@
+import { motion } from '@/shared/motion/elements';
 import { Link } from 'react-router';
-import { motion } from 'framer-motion';
+
 import clsx from 'clsx';
 
 import { LynkTraceLogo } from '@/shared/components/LynkTraceLogo';

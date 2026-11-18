@@ -42,14 +42,14 @@ export const PROVIDER_META: Record<
   email: {
     label: "Email",
     icon: Mail,
-    colorClass: "text-blue-500",
-    bgClass: "bg-blue-500/10",
+    colorClass: "text-[var(--brand)]",
+    bgClass: "bg-[var(--brand-bg)]",
   },
   webhook: {
     label: "Webhook",
     icon: Globe,
-    colorClass: "text-violet-500",
-    bgClass: "bg-violet-500/10",
+    colorClass: "text-[var(--violet)]",
+    bgClass: "bg-[var(--violet-bg)]",
   },
   teams: {
     label: "Microsoft Teams",
@@ -91,25 +91,25 @@ const STATUS_CONFIG: Record<
 > = {
   active: {
     label: "Active",
-    badgeClass: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-    dotClass: "bg-emerald-500",
+    badgeClass: "bg-[var(--green-bg)] text-[var(--green)] dark:text-[var(--green)] border-[var(--green)]",
+    dotClass: "bg-[var(--green-bg)]",
   },
   needs_reauth: {
     label: "Needs re-auth",
-    badgeClass: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
-    dotClass: "bg-amber-500",
+    badgeClass: "bg-[var(--amber-bg)] text-[var(--amber)] dark:text-[var(--amber)] border-[var(--amber)]",
+    dotClass: "bg-[var(--amber-bg)]",
     disabledReason: "Requires re-authentication by an administrator before selection",
   },
   disabled: {
     label: "Disabled",
-    badgeClass: "bg-zinc-500/10 text-zinc-500 dark:text-zinc-400 border-zinc-500/20",
-    dotClass: "bg-zinc-400",
+    badgeClass: "bg-[var(--bg2)] text-[var(--text2)] dark:text-[var(--text3)] border-[var(--border2)]",
+    dotClass: "bg-[var(--bg2)]",
     disabledReason: "Connector is disabled in organization settings",
   },
   error: {
     label: "Config error",
-    badgeClass: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
-    dotClass: "bg-rose-500",
+    badgeClass: "bg-[var(--red-bg)] text-[var(--red)] dark:text-[var(--red)] border-[var(--red)]",
+    dotClass: "bg-[var(--red-bg)]",
     disabledReason: "Connector has health check or credential errors",
   },
 };
@@ -317,7 +317,7 @@ export function ConnectorPicker({
             className={cn(
               "flex w-full items-center justify-between gap-3 rounded-[var(--radius)] border px-3 py-2 text-left text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border2)] disabled:cursor-not-allowed disabled:opacity-50",
               isOrphaned
-                ? "border-amber-500/50 bg-amber-500/5 text-amber-700 dark:text-amber-300"
+                ? "border-[var(--amber)] bg-[var(--amber-bg)] text-[var(--amber)] dark:text-[var(--amber)]"
                 : selectedConnector
                   ? "border-[var(--border)] bg-[var(--bg1)] text-[var(--text)] hover:border-[var(--border2)]"
                   : "border-[var(--border)] bg-[var(--bg1)] text-[var(--text3)] hover:border-[var(--border2)]"
@@ -358,7 +358,7 @@ export function ConnectorPicker({
                   <span
                     className={cn(
                       "size-2 rounded-full",
-                      STATUS_CONFIG[selectedConnector.status]?.dotClass ?? "bg-zinc-400"
+                      STATUS_CONFIG[selectedConnector.status]?.dotClass ?? "bg-[var(--bg2)]"
                     )}
                     title={`Status: ${selectedConnector.status}`}
                   />
@@ -376,7 +376,7 @@ export function ConnectorPicker({
               </div>
             ) : isOrphaned ? (
               <div className="flex min-w-0 flex-1 items-center gap-2">
-                <AlertTriangle className="size-4 shrink-0 text-amber-500" aria-hidden="true" />
+                <AlertTriangle className="size-4 shrink-0 text-[var(--amber)]" aria-hidden="true" />
                 <div className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate font-medium">Connector unavailable</span>
                   <span className="truncate text-[11px] opacity-80">
@@ -387,7 +387,7 @@ export function ConnectorPicker({
                   <button
                     type="button"
                     onClick={clearSelection}
-                    className="rounded p-0.5 hover:bg-amber-500/10 focus-visible:outline-hidden"
+                    className="rounded p-0.5 hover:bg-[var(--amber-bg)] focus-visible:outline-hidden"
                     aria-label="Clear missing connector"
                   >
                     <X className="size-3.5" aria-hidden="true" />
@@ -486,7 +486,7 @@ export function ConnectorPicker({
               </div>
             ) : isError ? (
               <div className="p-3 text-center">
-                <p className="text-[12px] text-rose-500">Failed to load connectors.</p>
+                <p className="text-[12px] text-[var(--red)]">Failed to load connectors.</p>
                 <button
                   type="button"
                   onClick={() => void refetch()}
@@ -609,7 +609,7 @@ export function ConnectorPicker({
                           )}
 
                           {!isActive && statusInfo.disabledReason && (
-                            <span className="truncate text-amber-600 dark:text-amber-400">
+                            <span className="truncate text-[var(--amber)] dark:text-[var(--amber)]">
                               • {statusInfo.disabledReason}
                             </span>
                           )}

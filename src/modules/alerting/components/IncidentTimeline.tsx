@@ -68,12 +68,12 @@ export const IncidentTimeline: React.FC<IncidentTimelineProps> = ({
                   <div className="flex items-center gap-2">
                     {item.type === "state_change" && <IncidentStateBadge state={item.state} size="sm" />}
                     {item.type === "occurrence" && (
-                      <span className="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 font-semibold border border-rose-500/20 text-[10px]">
+                      <span className="px-2 py-0.5 rounded-full bg-[var(--red-bg)] text-[var(--red)] font-semibold border border-[var(--red)] text-[10px]">
                         Trigger Occurrence
                       </span>
                     )}
                     {item.type === "comment" && (
-                      <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-semibold border border-blue-500/20 text-[10px] flex items-center gap-1">
+                      <span className="px-2 py-0.5 rounded-full bg-[var(--brand-bg)] text-[var(--brand)] font-semibold border border-[var(--brand)] text-[10px] flex items-center gap-1">
                         <MessageSquare className="w-2.5 h-2.5" />
                         Comment
                       </span>

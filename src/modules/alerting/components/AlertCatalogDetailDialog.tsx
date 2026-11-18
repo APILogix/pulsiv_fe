@@ -138,7 +138,7 @@ export function AlertCatalogDetailDialog({
         {/* Error state */}
         {!isLoading && !policy && loadError && (
           <div className="flex flex-col items-center justify-center gap-3 py-8 text-center">
-            <div className="flex size-10 items-center justify-center rounded-full bg-red-500/10 text-red-400">
+            <div className="flex size-10 items-center justify-center rounded-full bg-[var(--red-bg)] text-[var(--red)]">
               <AlertCircle className="size-5" />
             </div>
             <div className="flex flex-col gap-1">
@@ -165,7 +165,7 @@ export function AlertCatalogDetailDialog({
                 <Pill>{labelize(policy.category)}</Pill>
                 {policy.isSystem && (
                   <span className="inline-flex items-center gap-1 rounded bg-[var(--bg2)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text3)]">
-                    <ShieldCheck className="size-3 text-emerald-400" />
+                    <ShieldCheck className="size-3 text-[var(--green)]" />
                     Platform Catalog
                   </span>
                 )}
@@ -187,7 +187,7 @@ export function AlertCatalogDetailDialog({
                     aria-label="Copy rule key"
                     className="inline-flex size-5 items-center justify-center rounded text-[var(--text3)] transition-colors hover:bg-[var(--bg2)] hover:text-[var(--text)]"
                   >
-                    {copied ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
+                    {copied ? <Check className="size-3 text-[var(--green)]" /> : <Copy className="size-3" />}
                   </button>
                 </div>
               </div>
@@ -270,7 +270,7 @@ export function AlertCatalogDetailDialog({
 
               {/* Platform Catalog Read-Only Notice */}
               <div className="flex items-start gap-2.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/25 px-3 py-2.5 text-[11.5px] text-[var(--text3)] leading-relaxed">
-                <ShieldCheck className="size-4 shrink-0 text-emerald-400 mt-0.5" />
+                <ShieldCheck className="size-4 shrink-0 text-[var(--green)] mt-0.5" />
                 <div>
                   <span className="font-medium text-[var(--text2)]">Global Platform Catalog:</span> All trigger
                   conditions, math operators, and evaluation schedules are verified and managed by the platform.

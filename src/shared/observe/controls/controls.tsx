@@ -19,10 +19,10 @@ function getOptionIndicator(val: string): string | null {
   // Regressions
   if (v === "true") return "bg-[var(--red)]";
   // Environments
-  if (v === "production") return "bg-emerald-400";
-  if (v === "staging") return "bg-amber-400";
+  if (v === "production") return "bg-[var(--green-bg)]";
+  if (v === "staging") return "bg-[var(--amber-bg)]";
   if (v === "development") return "bg-sky-400";
-  if (v === "preview" || v === "testing") return "bg-purple-400";
+  if (v === "preview" || v === "testing") return "bg-[var(--violet-bg)]";
   return null;
 }
 
@@ -322,7 +322,7 @@ export function Button({ children, variant = "secondary", onClick, type = "butto
 }) {
   const tone =
     variant === "primary" ? "bg-[var(--brand)] text-[var(--brand-fg)] font-semibold hover:bg-[var(--brand-d)]"
-    : variant === "danger" ? "border border-[rgba(239,68,68,0.35)] bg-[var(--red-bg)] text-[var(--red)] hover:bg-[rgba(239,68,68,0.16)]"
+    : variant === "danger" ? "border border-[var(--red)] bg-[var(--red-bg)] text-[var(--red)] hover:bg-[var(--red-bg)]"
     : variant === "ghost" ? "text-[var(--text2)] hover:bg-[var(--bg2)] hover:text-[var(--text)]"
     : "border border-[var(--border2)] bg-transparent text-[var(--text2)] hover:border-[var(--text3)] hover:text-[var(--text)]";
   return (

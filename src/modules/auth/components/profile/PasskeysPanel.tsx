@@ -592,7 +592,7 @@ export function PasskeysPanel() {
                 }
               }}
               disabled={remove.isPending}
-              className="bg-[var(--red)] text-white hover:brightness-110 font-medium text-[12px]"
+              className="bg-[var(--danger-fill)] text-[var(--danger-fg)] hover:brightness-110 font-medium text-[12px]"
             >
               {remove.isPending && <Loader2 size={13} className="mr-1.5 animate-spin" />}
               Remove Passkey

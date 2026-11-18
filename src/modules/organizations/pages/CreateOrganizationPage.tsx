@@ -83,25 +83,25 @@ function WorkspaceUrl({
       <div className="flex min-w-0 items-center gap-2">
         <span className="shrink-0 text-[11.5px] font-medium text-[var(--text3)]">URL</span>
         <span className="truncate font-mono font-medium text-[var(--text)]">
-          app.pulse.dev/<span className="font-semibold text-emerald-400">{slug}</span>
+          app.pulse.dev/<span className="font-semibold text-[var(--green)]">{slug}</span>
         </span>
       </div>
 
       <div className="min-w-0 flex shrink-0 items-center gap-1.5">
         {status === 'checking' && (
           <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--text3)]">
-            <Loader2 className="size-3 animate-spin text-emerald-400" aria-hidden="true" />
+            <Loader2 className="size-3 animate-spin text-[var(--green)]" aria-hidden="true" />
             Checking…
           </span>
         )}
         {status === 'available' && (
-          <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-400">
+          <span className="inline-flex items-center gap-1 rounded-md border border-[var(--green)] bg-[var(--green-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--green)]">
             <Check className="size-3 stroke-[2.5]" aria-hidden="true" />
             Available
           </span>
         )}
         {status === 'taken' && (
-          <span className="inline-flex items-center gap-1 rounded-md border border-rose-500/20 bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-400">
+          <span className="inline-flex items-center gap-1 rounded-md border border-[var(--red)] bg-[var(--red-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--red)]">
             <AlertTriangle className="size-3" aria-hidden="true" />
             Taken
           </span>

@@ -182,7 +182,7 @@
   50% { opacity: 0.5; transform: scale(0.85); }
 }
 .pulse-dot {
-  animation: pulse-dot 2s ease-in-out infinite;
+  animation: pulse-dot 250ms ease-in-out 1;
 }
 
 @keyframes ai-pulse {
@@ -190,17 +190,12 @@
   100% { transform: scale(2); opacity: 0; }
 }
 .ai-pulse {
-  animation: ai-pulse 2.4s ease-out infinite;
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  animation: ai-pulse 250ms ease-out 1;
 }
 .shimmer {
   background: linear-gradient(90deg, transparent, var(--ai-bg), transparent);
   background-size: 200% 100%;
-  animation: shimmer 1.4s linear infinite;
+  animation: shimmer 250ms linear 1;
 }
 
 @keyframes toastin {
@@ -228,15 +223,11 @@
 }
 
 /* Chart lines draw once on load (§9). */
-@keyframes chart-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
 /* Pair with pathLength="1" on the <path> element. */
 .chart-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: chart-draw 600ms ease-out forwards;
+  animation: chart-draw 250ms ease-out forwards;
 }
 
 /* Prefers reduced motion — kill infinite animations, keep fades. */
@@ -284,7 +275,7 @@
   opacity: 0;
   transform: translateX(-4px);
   pointer-events: none;
-  transition: opacity 150ms ease-out, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter);
   z-index: 110;
   box-shadow: var(--shadow-toast);
 }
@@ -312,8 +303,7 @@
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 160ms ease-out;
+    opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter);
 }
 /* The single grid child does the clipping. `min-height: 0` is required or the
    row refuses to collapse below its content height. */
@@ -341,15 +331,15 @@
   animation: nav-indicator-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes nav-indicator-in {
-  from { opacity: 0; scale: 1 0.3; }
-  to   { opacity: 1; scale: 1 1; }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rail-item::after { transition: opacity 100ms linear; transform: none; }
+  .rail-item::after { transition: opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter); transform: none; }
   .rail-item:hover::after,
   .rail-item:focus-visible::after { transform: none; }
-  .nav-group-children { transition: none; }
+  .nav-group-children { transition: opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter); }
   .nav-row-indicator { animation: none; }
 }
 
@@ -392,7 +382,7 @@ body.flyout-overlay-active #main-content {
 /* Hoverable card: a border step only. No lift, no brand shadow
    (design/dashboards/DESIGN.md). */
 .pulse-lift {
-  transition: border-color 160ms ease;
+  transition: opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter);
 }
 .pulse-lift:hover {
   border-color: var(--border2);
@@ -409,7 +399,7 @@ body.flyout-overlay-active #main-content {
   inset-block: 0;
   width: 33%;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ai) 55%, transparent), transparent);
-  animation: pulse-sweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: pulse-sweep 250ms cubic-bezier(0.4, 0, 0.2, 1) 1;
 }
 
 /* Radial ping used by live status dots. */
@@ -418,7 +408,7 @@ body.flyout-overlay-active #main-content {
   100% { transform: scale(2.6); opacity: 0; }
 }
 .pulse-ping {
-  animation: pulse-ping 1.8s ease-out infinite;
+  animation: pulse-ping 250ms ease-out 1;
 }
 
 /* Staggered entrance for grids of cards. */
@@ -436,7 +426,7 @@ body.flyout-overlay-active #main-content {
   .pulse-rise,
   .pulse-lift {
     animation: none !important;
-    transition: none !important;
+    transition: opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter) !important;
   }
   .pulse-lift:hover { transform: none; }
 }
@@ -457,14 +447,14 @@ body.flyout-overlay-active #main-content {
 }
 .app-loader-scan {
   background: linear-gradient(90deg, transparent, var(--brand), transparent);
-  animation: app-loader-scan 1.4s linear infinite;
+  animation: app-loader-scan 250ms linear 1;
 }
 
 @keyframes loading-skeleton-shift {
-  0%, 100% { background-color: var(--bg2); opacity: 0.85; }
-  50% { background-color: var(--bg3); opacity: 1; }
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
 }
-.loading-skeleton { animation: loading-skeleton-shift 1.2s ease-in-out infinite; }
+.loading-skeleton { animation: loading-skeleton-shift 250ms ease-in-out 1; }
 
 /* ── Phase 3 — page-shaped skeletons ──────────────────────────────────────
    `.skeleton-block` carries the entrance rise AND the shimmer in a single
@@ -482,9 +472,9 @@ body.flyout-overlay-active #main-content {
   background-color: var(--bg2);
   animation:
     skeleton-rise 160ms cubic-bezier(0.16, 1, 0.3, 1) both,
-    loading-skeleton-shift 1.2s ease-in-out infinite;
+    loading-skeleton-shift 250ms ease-in-out 1;
   /* Shimmer runs on the shared phase set by RouteSkeleton (0 elsewhere). */
-  animation-delay: 0ms, var(--sk-phase, 0ms);
+  animation-delay: 0ms;
 }
 
 /* A route skeleton that takes over from another one on screen does not
@@ -551,18 +541,17 @@ body.flyout-overlay-active #main-content {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 18 10;
-  animation: metric-trace-flow 1.1s linear infinite;
+  animation: metric-trace-flow 250ms linear 1;
 }
-.metric-loader-node { fill: var(--bg1); stroke: var(--ai); stroke-width: 2; animation: metric-node-pulse 1.4s ease-in-out infinite; }
-.metric-loader-bar { fill: var(--violet); opacity: 0.18; transform-box: fill-box; transform-origin: center bottom; animation: metric-bar-breathe 1.2s ease-in-out infinite; }
-@keyframes metric-trace-flow { to { stroke-dashoffset: -28; } }
-@keyframes metric-node-pulse { 50% { r: 6px; opacity: 0.55; } }
+.metric-loader-node { fill: var(--bg1); stroke: var(--ai); stroke-width: 2; animation: metric-node-pulse 250ms ease-in-out 1; }
+.metric-loader-bar { fill: var(--violet); opacity: 0.18; transform-box: fill-box; transform-origin: center bottom; animation: metric-bar-breathe 250ms ease-in-out 1; }
+@keyframes metric-node-pulse { 50% { opacity: 0.55; } }
 @keyframes metric-bar-breathe { 50% { transform: scaleY(0.45); opacity: 0.42; } }
 
 .auth-transition-progress {
   width: 100%;
   transform-origin: left center;
-  animation: auth-transition-fill 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: auth-transition-fill 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes auth-transition-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
@@ -571,18 +560,17 @@ body.flyout-overlay-active #main-content {
 .auth-trace-line {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  animation: auth-trace-draw 1.8s cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+  animation: auth-trace-draw 250ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
 }
 .auth-trace-mark {
-  animation: auth-trace-mark 420ms cubic-bezier(0.16, 1, 0.3, 1) 1.25s both;
+  animation: auth-trace-mark 250ms cubic-bezier(0.16, 1, 0.3, 1) 250ms both;
 }
-@keyframes auth-trace-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes auth-trace-mark { from { opacity: 0; } to { opacity: 1; } }
 /* Register panel: the setup rail draws down stop by stop (delays set inline).
    The SSO panel reuses auth-trace-line/mark with inline timing. */
 .auth-rail-segment {
   transform-origin: top;
-  animation: auth-rail-draw 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: auth-rail-draw 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes auth-rail-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
@@ -658,12 +646,12 @@ body.flyout-overlay-active #main-content {
 .board-flap {
   display: inline-block;
   transform-origin: 50% 60%;
-  animation: board-flap 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--flap-i, 0) * 22ms);
+  animation: board-flap 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0ms;
 }
 @keyframes board-flap {
-  0% { transform: perspective(240px) rotateX(-78deg); opacity: 0.35; filter: blur(0.6px); }
-  60% { opacity: 1; filter: none; }
+  0% { transform: perspective(240px) rotateX(-78deg); opacity: 0.35; }
+  60% { opacity: 1; }
   100% { transform: perspective(240px) rotateX(0deg); opacity: 1; }
 }
 /* Row expansion unfolds downward from the row it belongs to. */
@@ -671,8 +659,8 @@ body.flyout-overlay-active #main-content {
   animation: board-unfold 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes board-unfold {
-  from { clip-path: inset(0 0 100% 0); opacity: 0.4; }
-  to { clip-path: inset(0 0 0 0); opacity: 1; }
+  from { opacity: 0.4; }
+  to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .board-flap,

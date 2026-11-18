@@ -283,7 +283,7 @@ export function LinkedAccountsPanel() {
                 }
               }}
               disabled={unlinkMutation.isPending}
-              className="bg-[var(--red)] text-white hover:brightness-110 font-medium text-[12px] flex items-center gap-1.5"
+              className="bg-[var(--danger-fill)] text-[var(--danger-fg)] hover:brightness-110 font-medium text-[12px] flex items-center gap-1.5"
             >
               {unlinkMutation.isPending && <Loader2 size={13} className="animate-spin" />}
               Confirm Disconnect

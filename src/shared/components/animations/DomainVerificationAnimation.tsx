@@ -1,5 +1,6 @@
+import { motion } from '@/shared/motion/elements';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from "framer-motion";
 
 interface DomainVerificationAnimationProps {
   isVerified?: boolean;

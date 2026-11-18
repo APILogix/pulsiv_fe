@@ -45,10 +45,7 @@
   .pulse-toaster[data-sonner-toaster][data-theme] [data-sonner-toast][data-styled='true']:not([data-swiping='true']) {
     /* Same properties and durations sonner relies on; only the curve changes. */
     transition:
-      transform 400ms var(--toast-ease),
-      opacity 280ms ease-out,
-      height 400ms var(--toast-ease),
-      border-color 160ms ease-out;
+      opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter);
   }
 }
 
@@ -126,7 +123,7 @@
   border-radius: var(--radius);
   background: transparent;
   color: var(--text3);
-  transition: opacity 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
+  transition: opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter);
 }
 
 .pulse-toaster[data-sonner-toaster][data-theme] [data-sonner-toast] [data-close-button]:hover {
@@ -164,7 +161,7 @@
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+  transition: opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter);
 }
 
 .pulse-toaster[data-sonner-toaster][data-theme] [data-sonner-toast] [data-content] + [data-button] {

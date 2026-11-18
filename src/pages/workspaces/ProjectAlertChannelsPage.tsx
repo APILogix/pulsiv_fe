@@ -187,7 +187,7 @@ function ChannelDestination({
 
     return (
       <span
-        className="inline-flex items-center gap-1.5 truncate text-[12px] text-amber-600 dark:text-amber-400"
+        className="inline-flex items-center gap-1.5 truncate text-[12px] text-[var(--amber)] dark:text-[var(--amber)]"
         title="Linked organization connector is unavailable or was removed"
       >
         <AlertTriangle className="size-3.5 shrink-0" aria-hidden="true" />

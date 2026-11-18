@@ -1,0 +1,5 @@
+
+> lynktrace_fe@0.0.0 typecheck
+> tsc -b --pretty false
+
+src/shared/ui/loading/index.ts(1,30): error TS2724: '"./AppBootstrapLoader"' has no exported member named 'AppBootstrapGate'. Did you mean 'AppBootstrapLoader'?

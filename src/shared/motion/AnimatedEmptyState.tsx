@@ -1,5 +1,6 @@
+import { motion } from '@/shared/motion/elements';
 import type { ComponentType, ReactNode } from "react";
-import { motion } from "framer-motion";
+
 
 import { cn } from "@/lib/utils";
 import { DURATION, EASE } from "./tokens";
@@ -36,10 +37,7 @@ export type EmptyIllustration =
   | "workflow"
   | "inbox";
 
-const FLOAT = {
-  y: [0, -5, 0],
-  transition: { duration: 3.6, ease: EASE.inOut, repeat: Infinity },
-};
+const FLOAT = {};
 
 /* ─────────────────────────── illustrations ─────────────────────────── */
 

@@ -20,7 +20,7 @@ export interface LynkTraceLogoProps {
 export function LynkTraceLogo({
   size = 32,
   className,
-  animate = false,
+  animate: _animate,
   variant = 'badge',
 }: LynkTraceLogoProps) {
   const isBadge = variant === 'badge';
@@ -114,7 +114,6 @@ export function LynkTraceLogo({
         strokeLinecap="round"
         strokeLinejoin="round"
         filter={isMono ? undefined : `url(#lt-glow-${size})`}
-        className={animate ? 'animate-pulse' : undefined}
       />
 
       {/* Telemetry Nodes in mono theme */}

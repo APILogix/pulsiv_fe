@@ -178,7 +178,7 @@ export function GlobalStepUpModal() {
                 autoFocus
               />
               {errors.code && (
-                <p className="text-xs text-red-500">{errors.code.message}</p>
+                <p className="text-xs text-[var(--red)]">{errors.code.message}</p>
               )}
             </div>
 

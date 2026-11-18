@@ -9,7 +9,7 @@ body { font-variant-numeric: tabular-nums; }
   -webkit-tap-highlight-color: transparent;
 }
 :where(button, a, [role="tab"], [role="menuitem"]) {
-  transition: color var(--duration-product), background-color var(--duration-product), border-color var(--duration-product), box-shadow var(--duration-product), opacity var(--duration-product), transform var(--duration-product) var(--ease-product);
+  transition: opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter);
 }
 .app-header { box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 2%, transparent); }
 .app-shell #main-content { background: var(--bg); }
@@ -36,7 +36,7 @@ body { font-variant-numeric: tabular-nums; }
 [data-auth-shell] main { background: var(--bg1); }
 [data-auth-shell] main h1 { letter-spacing: -.04em; }
 [data-auth-shell] main :where(input:not([type="checkbox"]):not([type="radio"]), [data-slot="button"][data-size="default"]) { min-height: 44px; }
-.appearance-card { transition: border-color 160ms, background-color 160ms; }
+.appearance-card { transition: opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter); }
 /* A small, one-time reveal; never animate telemetry continuously. */
 .observe-panel { animation: panel-arrive 220ms var(--ease-product) both; }
 @keyframes panel-arrive { from { opacity: .7; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -45,7 +45,7 @@ body { font-variant-numeric: tabular-nums; }
 
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 120ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .observe-panel, .theme-toggle svg { animation: none; }
 }
 /* Component composition across the application. */
@@ -91,3 +91,42 @@ body { font-variant-numeric: tabular-nums; }
   .hero-facts > :last-child:nth-child(odd),
   .readout-band > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+/* All animation paths use only opacity and transform. State colors change immediately. */
+*, *::before, *::after {
+  transition-property: opacity, transform !important;
+  transition-duration: var(--duration-base) !important;
+  transition-timing-function: var(--ease-enter) !important;
+  animation-duration: var(--duration-enter) !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+}
+[data-state="closed"], [data-state="closed"]::before, [data-state="closed"]::after {
+  transition-timing-function: var(--ease-exit) !important;
+  animation-timing-function: var(--ease-exit) !important;
+  animation-duration: var(--duration-exit) !important;
+}
+.animate-spin, .animate-ping, .animate-bounce, .animate-pulse, .pulse-ping,
+.observe-panel, [class*="radar-spin"], [class*="pulse-ring"] { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.board-flap { animation: none !important; }
+/* Explicit Radix state selectors keep overlay motion consistent across Radix versions. */
+[data-slot="sheet-content"] { --sheet-x: 0px; --sheet-y: 0px; }
+[data-slot="sheet-content"][data-side="left"] { --sheet-x: -12px; }
+[data-slot="sheet-content"][data-side="right"] { --sheet-x: 12px; }
+[data-slot="sheet-content"][data-side="top"] { --sheet-y: -12px; }
+[data-slot="sheet-content"][data-side="bottom"] { --sheet-y: 12px; }
+[data-slot="sheet-content"][data-state="open"] { animation: product-sheet-in var(--duration-enter) var(--ease-enter) both; }
+[data-slot="sheet-content"][data-state="closed"] { animation: product-sheet-out var(--duration-exit) var(--ease-exit) both; }
+:is([data-slot="dialog-content"], [data-slot="popover-content"], [data-slot="dropdown-menu-content"])[data-state="open"] { animation: product-overlay-in var(--duration-enter) var(--ease-enter) both; }
+:is([data-slot="dialog-content"], [data-slot="popover-content"], [data-slot="dropdown-menu-content"])[data-state="closed"] { animation: product-overlay-out var(--duration-exit) var(--ease-exit) both; }
+:is([data-slot="sheet-overlay"], [data-slot="dialog-overlay"])[data-state="open"] { animation: product-fade-in var(--duration-enter) var(--ease-enter) both; }
+:is([data-slot="sheet-overlay"], [data-slot="dialog-overlay"])[data-state="closed"] { animation: product-fade-out var(--duration-exit) var(--ease-exit) both; }
+@keyframes product-sheet-in { from { opacity: 0; transform: translate3d(var(--sheet-x),var(--sheet-y),0); } to { opacity: 1; transform: none; } }
+@keyframes product-sheet-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(var(--sheet-x),var(--sheet-y),0); } }
+@keyframes product-overlay-in { from { opacity: 0; transform: translateY(4px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes product-overlay-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(2px) scale(.99); } }
+@keyframes product-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes product-fade-out { from { opacity: 1; } to { opacity: 0; } }

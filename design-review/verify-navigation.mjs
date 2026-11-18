@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import path from 'node:path';
 const harness=fs.readFileSync('scripts/audit-cwv.mjs','utf8').replace(/main\(\);\s*$/, '');
 const {ChromeRunner,CdpSession,AUTH_SEED_SCRIPT}=await import('data:text/javascript;base64,'+Buffer.from(harness).toString('base64'));
 const runner=new ChromeRunner();let cdp;const checks=[],errors=[];const pause=ms=>new Promise(r=>setTimeout(r,ms));

@@ -242,7 +242,7 @@ export function AiDrawerChat() {
                   className={cn(
                     "max-w-[85%] rounded-[var(--radius-lg)] p-3.5 leading-relaxed shadow-sm",
                     isUser
-                      ? "bg-[var(--brand)] text-white font-medium"
+                      ? "bg-[var(--brand)] text-[var(--brand-fg)] font-medium"
                       : "border border-[var(--border)] bg-[var(--bg1)] text-[var(--text)]"
                   )}
                 >

@@ -176,10 +176,10 @@ function LatencyHistogramView({
                   "w-full rounded-[2px] transition-all duration-150",
                   b.isSlow
                     ? isHovered
-                      ? "bg-[var(--red)] shadow-[0_0_8px_rgba(239,68,68,0.5)]"
+                      ? "bg-[var(--red)] "
                       : "bg-[var(--red)]/75"
                     : isHovered
-                      ? "bg-[var(--text)] shadow-[0_0_8px_rgba(255,255,255,0.2)]"
+                      ? "bg-[var(--text)] "
                       : "bg-[var(--border2)] hover:bg-[var(--text2)]",
                 )}
                 style={{ height: `${heightPct}%` }}

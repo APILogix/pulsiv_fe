@@ -25,7 +25,7 @@ export default function EmailVerificationStatusPage() {
       <Card className="border-[var(--border)] bg-[var(--bg1)]">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-[var(--text)]">
-            {verified ? <CheckCircle2 className="text-emerald-400" size={18} /> : <MailCheck className="text-amber-400" size={18} />}
+            {verified ? <CheckCircle2 className="text-[var(--green)]" size={18} /> : <MailCheck className="text-[var(--amber)]" size={18} />}
             {isLoading ? 'Checking status…' : verified ? 'Email verified' : 'Email verification required'}
           </CardTitle>
         </CardHeader>

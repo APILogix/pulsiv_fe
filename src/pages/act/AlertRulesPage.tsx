@@ -736,19 +736,19 @@ export default function AlertRulesPage() {
               {/* Status Badge */}
               <SheetCell>
                 {item.status === "using" && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11.5px] font-medium text-emerald-400">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--green-bg)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--green)]">
                     <CheckCircle2 className="size-3" />
                     Using
                   </span>
                 )}
                 {isOverridden && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/10 px-2.5 py-0.5 text-[11.5px] font-medium text-violet-400">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--violet-bg)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--violet)]">
                     <Sliders className="size-3" />
                     Overridden
                   </span>
                 )}
                 {isOptedOut && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-500/10 px-2.5 py-0.5 text-[11.5px] font-medium text-zinc-400">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg2)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--text3)]">
                     <Ban className="size-3" />
                     Opted Out
                   </span>
@@ -767,7 +767,7 @@ export default function AlertRulesPage() {
                     {item.effectiveOperator} {item.effectiveThreshold != null ? item.effectiveThreshold : "Default"}
                   </span>
                   {isOverridden && (
-                    <span className="rounded bg-violet-500/15 px-1 py-0.5 text-[10px] font-semibold uppercase text-violet-300">
+                    <span className="rounded bg-[var(--violet-bg)] px-1 py-0.5 text-[10px] font-semibold uppercase text-[var(--violet)]">
                       Tuned
                     </span>
                   )}

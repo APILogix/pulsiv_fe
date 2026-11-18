@@ -154,7 +154,7 @@ export default function BillingPlansPage() {
             onClick={() => setInterval("monthly")}
             className={`px-5 py-2 text-xs font-semibold rounded-full transition-all duration-200 cursor-pointer ${
               interval === "monthly"
-                ? "bg-[var(--brand)] text-white shadow-xs"
+                ? "bg-[var(--brand)] text-[var(--brand-fg)] shadow-xs"
                 : "text-[var(--text2)] hover:text-[var(--text)]"
             }`}
           >
@@ -165,13 +165,13 @@ export default function BillingPlansPage() {
             onClick={() => setInterval("annual")}
             className={`flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-full transition-all duration-200 cursor-pointer ${
               interval === "annual"
-                ? "bg-[var(--brand)] text-white shadow-xs"
+                ? "bg-[var(--brand)] text-[var(--brand-fg)] shadow-xs"
                 : "text-[var(--text2)] hover:text-[var(--text)]"
             }`}
           >
             <span>Annual billing</span>
             <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full ${
-              interval === "annual" ? "bg-white/20 text-white" : "bg-[var(--green)]/15 text-[var(--green)]"
+              interval === "annual" ? "bg-[var(--brand-fg)]/10 text-[var(--brand-fg)]" : "bg-[var(--green)]/15 text-[var(--green)]"
             }`}>
               Save ~17%
             </span>
@@ -208,7 +208,7 @@ export default function BillingPlansPage() {
                 key={plan.id}
                 className={`relative flex flex-col rounded-2xl border bg-[var(--bg1)] p-6 transition-all duration-200 ${
                   plan.popular
-                    ? "border-[var(--brand)] shadow-[0_0_24px_rgba(var(--brand-rgb),0.12)] ring-1 ring-[var(--brand)]/30"
+                    ? "border-[var(--brand)] ring-1 ring-[var(--brand)]/30"
                     : "border-[var(--border)] hover:border-[var(--border2)]"
                 }`}
               >

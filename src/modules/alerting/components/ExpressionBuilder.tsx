@@ -169,7 +169,7 @@ export const ExpressionBuilder: React.FC<ExpressionBuilderProps> = ({
                 <button
                   type="button"
                   onClick={() => removeCondition(cond.id)}
-                  className="p-1.5 rounded-md text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                  className="p-1.5 rounded-md text-muted-foreground hover:text-[var(--red)] hover:bg-[var(--red-bg)] transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -208,7 +208,7 @@ export const ExpressionBuilder: React.FC<ExpressionBuilderProps> = ({
       )}
 
       {/* Expression Compiled Preview */}
-      <div className="p-3 rounded-lg bg-black/40 border border-border/40 font-mono text-xs text-emerald-400 flex items-center justify-between">
+      <div className="p-3 rounded-lg bg-black/40 border border-border/40 font-mono text-xs text-[var(--green)] flex items-center justify-between">
         <span className="truncate">{compiledExpression}</span>
         <span className="text-[10px] text-muted-foreground uppercase tracking-widest pl-2">DSL</span>
       </div>

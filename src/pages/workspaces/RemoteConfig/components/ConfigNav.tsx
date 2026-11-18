@@ -54,7 +54,7 @@ export function ConfigNav({ items, active, onSelect }: ConfigNavProps) {
               <span
                 className={cn(
                   'flex min-w-[20px] shrink-0 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-semibold',
-                  item.danger ? 'bg-[var(--red)] text-white' : 'bg-[var(--brand)] text-white',
+                  item.danger ? 'bg-[var(--danger-fill)] text-[var(--danger-fg)]' : 'bg-[var(--brand)] text-[var(--brand-fg)]',
                 )}
               >
                 {item.changedCount}

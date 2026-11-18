@@ -64,7 +64,7 @@ export default function SdkConfigPage() {
         description="Versioned organization-level configuration delivered to supported SDKs."
         actions={
           !isCreating && (
-            <Button onClick={() => setIsCreating(true)} className="bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)]">
+            <Button onClick={() => setIsCreating(true)} className="bg-[var(--brand)] text-[var(--brand-fg)] hover:bg-[var(--brand-hover)]">
               <Plus className="mr-1.5 size-4" />
               New Configuration
             </Button>
@@ -122,7 +122,7 @@ export default function SdkConfigPage() {
                   <div className="min-w-0 mt-1 flex items-center gap-2 text-[12px] text-[var(--text3)]">
                     <span className="rounded-full bg-[var(--bg2)] px-2 py-0.5 border border-[var(--border)]">v{config.version}</span>
                     <span className="rounded-full bg-[var(--bg2)] px-2 py-0.5 border border-[var(--border)]">{config.environment}</span>
-                    <span className={`rounded-full px-2 py-0.5 font-medium ${config.isActive ? 'bg-emerald-500/10 text-emerald-500' : 'bg-[var(--bg2)] text-[var(--text3)]'}`}>
+                    <span className={`rounded-full px-2 py-0.5 font-medium ${config.isActive ? 'bg-[var(--green-bg)] text-[var(--green)]' : 'bg-[var(--bg2)] text-[var(--text3)]'}`}>
                       {config.isActive ? 'Active' : 'Inactive'}
                     </span>
                   </div>

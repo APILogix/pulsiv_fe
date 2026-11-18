@@ -9,6 +9,7 @@ import {
 import { useLocation } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 
+import { useDelayedPending } from '@/shared/ui/loading/DelayedLoading';
 import { cn } from "@/lib/utils";
 import { stripOrgSlug } from "@/shared/skeletons/slug";
 import { RouteSkeleton } from "@/shared/skeletons/RouteSkeleton";
@@ -105,7 +106,8 @@ export function RouteBoundary({
     });
   }, []);
 
-  const visible = flags.chunk === key || flags.hold === key;
+  const pending = flags.chunk === key || flags.hold === key;
+  const visible = useDelayedPending(pending, key);
 
   // Keep the overlay mounted for its exit fade. Derived during render (not in
   // an effect) so the element is never unmounted and remounted mid-handoff.
@@ -140,19 +142,20 @@ export function RouteBoundary({
           // skeleton into another, so module content appears in place while
           // the overlay fades off it.
           animate={transition && scope === "page"}
-          entering={visible}
+          entering={pending}
           setFlag={setFlag}
           className={className}
         >
           {children}
         </GateContent>
       </Suspense>
-      {(visible || leaving) && (
+      {(pending || visible || leaving) && (
         <div
           key={key}
           className="route-skeleton-overlay"
+          style={{ position: flags.chunk === key ? "relative" : undefined, visibility: visible || leaving ? "visible" : "hidden" }}
           data-state={leaving ? "leaving" : "visible"}
-          aria-hidden={leaving || undefined}
+          aria-hidden={!visible || leaving || undefined}
         >
           {skeleton}
         </div>

@@ -1,3 +1,4 @@
+import { EmptyStateView } from '@/shared/components/EmptyStateView';
 import { Link } from "react-router";
 import { Check, ChevronRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -328,21 +329,7 @@ export function EmptyPanel({
   description?: string;
   action?: React.ReactNode;
   className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex flex-col items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-[var(--border)] px-8 py-14 text-center",
-        className
-      )}
-    >
-      <Icon className="mb-4 size-5 text-[var(--text3)]" aria-hidden="true" />
-      <h3 className="text-[14px] font-semibold text-[var(--text)]">{title}</h3>
-      {description && <p className="mt-1.5 max-w-[46ch] text-[13px] leading-[1.6] text-[var(--text2)]">{description}</p>}
-      {action && <div className="mt-5">{action}</div>}
-    </div>
-  );
-}
+}) { return <EmptyStateView icon={Icon} title={title} description={description} action={action} className={cn("rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)} />; }
 
 // ── Notice ───────────────────────────────────────────────────
 

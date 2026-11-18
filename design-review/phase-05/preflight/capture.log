@@ -1,0 +1,24 @@
+{"page":"RequestsPage","theme":"light","width":360,"resolved":"/acme/observability/requests","heading":"Requests","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RequestsPage","theme":"light","width":1440,"resolved":"/acme/observability/requests","heading":"Requests","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RequestsPage","theme":"dark","width":360,"resolved":"/acme/observability/requests","heading":"Requests","overflow":false,"smallTargets":1,"errors":0}
+{"page":"RequestsPage","theme":"dark","width":1440,"resolved":"/acme/observability/requests","heading":"Requests","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ServiceCatalogPage","theme":"light","width":360,"resolved":"/acme/services","heading":"Service Catalog","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ServiceCatalogPage","theme":"light","width":1440,"resolved":"/acme/services","heading":"Service Catalog","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ServiceCatalogPage","theme":"dark","width":360,"resolved":"/acme/services","heading":"Service Catalog","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ServiceCatalogPage","theme":"dark","width":1440,"resolved":"/acme/services","heading":"Service Catalog","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ProjectSettingsPage","theme":"light","width":360,"resolved":"/acme/p/proj_1/settings/general","heading":"General","overflow":false,"smallTargets":3,"errors":0}
+{"page":"ProjectSettingsPage","theme":"light","width":1440,"resolved":"/acme/p/proj_1/settings/general","heading":"Runtime exception captured","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ProjectSettingsPage","theme":"dark","width":360,"resolved":"/acme/p/proj_1/settings/general","heading":"Runtime exception captured","overflow":false,"smallTargets":2,"errors":0}
+{"page":"ProjectSettingsPage","theme":"dark","width":1440,"resolved":"/acme/p/proj_1/settings/general","heading":"Runtime exception captured","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AiOverviewPage","theme":"light","width":360,"resolved":"/acme/ai","heading":"AI overview","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AiOverviewPage","theme":"light","width":1440,"resolved":"/acme/ai","heading":"AI overview","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AiOverviewPage","theme":"dark","width":360,"resolved":"/acme/ai","heading":"AI overview","overflow":false,"smallTargets":2,"errors":0}
+{"page":"AiOverviewPage","theme":"dark","width":1440,"resolved":"/acme/ai","heading":"AI overview","overflow":false,"smallTargets":2,"errors":0}
+{"page":"PlanPage","theme":"light","width":360,"resolved":"/acme/billing","heading":"Plan & subscription","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PlanPage","theme":"light","width":1440,"resolved":"/acme/billing","heading":"Plan & subscription","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PlanPage","theme":"dark","width":360,"resolved":"/acme/billing","heading":"Plan & subscription","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PlanPage","theme":"dark","width":1440,"resolved":"/acme/billing","heading":"Plan & subscription","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"light","width":360,"resolved":"/acme/account/profile","heading":"Profile & Personal Details","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"light","width":1440,"resolved":"/acme/account/profile","heading":"Profile & Personal Details","overflow":false,"smallTargets":10,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"dark","width":360,"resolved":"/acme/account/profile","heading":"Profile & Personal Details","overflow":false,"smallTargets":1,"errors":0}
+{"page":"PersonalDetailsPanel","theme":"dark","width":1440,"resolved":"/acme/account/profile","heading":"Profile & Personal Details","overflow":false,"smallTargets":10,"errors":0}

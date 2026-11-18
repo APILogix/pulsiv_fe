@@ -1,9 +1,10 @@
+import { DelayedLoading } from '@/shared/ui/loading/DelayedLoading';
 /* Hallmark · pre-emit critique: P5 H4 E5 S5 R5 V4 */
 import { cn } from "@/lib/utils";
 
 /** Route-level skeleton (§9): skeleton blocks in --bg2, never a page spinner. */
 export function RouteLoadingRegion({ className, label = "Loading page content" }: { className?: string; label?: string }) {
-  return (
+  return <DelayedLoading>
     <div className={cn("flex h-full w-full flex-col gap-6 p-4 sm:p-6", className)} role="status" aria-live="polite" aria-busy="true">
       <span className="sr-only">{label}</span>
       <div className="space-y-3">
@@ -23,5 +24,5 @@ export function RouteLoadingRegion({ className, label = "Loading page content" }
         <div className="loading-skeleton mt-6 h-[calc(100%-2.5rem)] min-h-40 w-full rounded-[var(--radius)]" />
       </div>
     </div>
-  );
+  </DelayedLoading>;
 }

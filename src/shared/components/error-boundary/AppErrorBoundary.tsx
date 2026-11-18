@@ -438,14 +438,14 @@ function AppErrorDetails({
     >
       {/* Root route brand header */}
       {isRootRoute && (
-        <header className="w-full max-w-4xl flex items-center justify-between py-4 mb-6 border-b border-[var(--border)]">
+        <header className="w-full max-w-3xl flex items-center justify-between py-4 mb-6 border-b border-[var(--border)]">
           <div className="flex items-center gap-3">
             <SentinelLogoMark size={24} />
             <span className="font-[family-name:var(--display)] text-sm font-semibold tracking-[-0.01em] text-[var(--text)]">
               LynkTrace
             </span>
             <span className="text-[var(--border2)]">/</span>
-            <span className="text-xs text-[var(--text3)]">Incident Isolation</span>
+            <span className="text-xs text-[var(--text3)]">View unavailable</span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -463,7 +463,7 @@ function AppErrorDetails({
       )}
 
       {/* Main Incident Console Card */}
-      <div className="w-full max-w-4xl flex flex-col gap-6 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-6 sm:p-8 shadow-[var(--shadow-modal)] relative transition-all duration-200">
+      <div className="w-full max-w-3xl flex flex-col gap-6 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-6 sm:p-8 shadow-[var(--shadow-card)] relative transition-all duration-200">
         
         {/* Header Row: Severity Badge, Title, Incident Tag */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -487,7 +487,7 @@ function AppErrorDetails({
               <div className="flex items-center gap-2.5 flex-wrap">
                 <h1 className="font-[family-name:var(--display)] text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">
                   {title || (parsed.category === 'chunk'
-                    ? 'Application bundle update available'
+                    ? 'This page could not load'
                     : parsed.category === 'network'
                       ? 'Network connection interrupted'
                       : parsed.category === 'auth'
@@ -501,10 +501,10 @@ function AppErrorDetails({
 
               <p className="text-[13px] leading-relaxed text-[var(--text2)] max-w-2xl">
                 {parsed.category === 'chunk'
-                  ? 'A newer application release was deployed. Reloading will fetch the latest assets and restore full functionality.'
+                  ? 'Reload to fetch the page again. If it keeps failing, copy the diagnostics and share them with support.'
                   : parsed.category === 'network'
-                    ? 'The application was unable to reach the telemetry gateway. Your session remains preserved while reconnecting.'
-                    : 'LynkTrace isolated an unhandled exception to prevent cascading failures. Diagnostic telemetry was recorded.'}
+                    ? 'Check your connection and try again.'
+                    : 'Try again or return to your dashboard. You can copy the diagnostics if the issue continues.'}
               </p>
             </div>
           </div>
@@ -530,42 +530,6 @@ function AppErrorDetails({
           </div>
         </div>
 
-        {/* LynkTrace AI Diagnostics Insight Card (§7 Three-Channel Law) */}
-        <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg2)] p-4 sm:p-5 relative overflow-hidden">
-          <div className="flex items-start justify-between gap-3 mb-2.5">
-            <div className="flex items-center gap-2">
-              <AiSpark size={14} className="text-[var(--ai)]" />
-              <h2 className="text-[13px] font-semibold text-[var(--text)]">
-                {aiDiagnosis.title}
-              </h2>
-            </div>
-            <ConfidencePill value={aiDiagnosis.confidence} />
-          </div>
-
-          <p className="text-[13px] leading-relaxed text-[var(--text2)] mb-3">
-            {aiDiagnosis.summary}
-          </p>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] text-xs text-[var(--text3)]">
-            <div className="flex items-center gap-2">
-              <span className="font-medium text-[var(--text2)]">Recommended action:</span>
-              <span>{aiDiagnosis.remediation}</span>
-            </div>
-
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {aiDiagnosis.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="font-[family-name:var(--mono)] text-[10px] px-1.5 py-0.5 rounded-[4px] bg-[var(--bg1)] text-[var(--text3)] border border-[var(--border)]"
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Persistent failure notice if user clicked retry multiple times */}
         {retryAttempts >= 2 && (
           <div className="rounded-[var(--radius)] border border-[rgba(245,158,11,0.25)] bg-[var(--amber-bg)] px-4 py-3 text-[12px] leading-relaxed text-[var(--amber)] flex items-start gap-2.5">
             <AlertTriangle className="size-4 shrink-0 mt-0.5" />
@@ -641,6 +605,43 @@ function AppErrorDetails({
           </div>
         </div>
 
+        <details className="min-w-0 border-t border-[var(--border)] pt-4"><summary className="min-h-11 cursor-pointer text-sm font-medium text-[var(--text2)]">Technical details and suggested explanation</summary><p className="my-3 text-xs leading-relaxed text-[var(--text3)]">Suggestions are based on the error type. Verify them against the diagnostics below.</p>
+        {/* LynkTrace AI Diagnostics Insight Card (§7 Three-Channel Law) */}
+        <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg2)] p-4 sm:p-5 relative overflow-hidden">
+          <div className="flex items-start justify-between gap-3 mb-2.5">
+            <div className="flex items-center gap-2">
+              <AiSpark size={14} className="text-[var(--ai)]" />
+              <h2 className="text-[13px] font-semibold text-[var(--text)]">
+                {aiDiagnosis.title}
+              </h2>
+            </div>
+            <ConfidencePill value={aiDiagnosis.confidence} />
+          </div>
+
+          <p className="text-[13px] leading-relaxed text-[var(--text2)] mb-3">
+            {aiDiagnosis.summary}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] text-xs text-[var(--text3)]">
+            <div className="flex items-center gap-2">
+              <span className="font-medium text-[var(--text2)]">Recommended action:</span>
+              <span>{aiDiagnosis.remediation}</span>
+            </div>
+
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {aiDiagnosis.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="font-[family-name:var(--mono)] text-[10px] px-1.5 py-0.5 rounded-[4px] bg-[var(--bg1)] text-[var(--text3)] border border-[var(--border)]"
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Persistent failure notice if user clicked retry multiple times */}
         {/* Diagnostics Workbench Pane */}
         <div className="w-full rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg)] overflow-hidden shadow-inner flex flex-col">
           {/* Tab Bar */}
@@ -844,12 +845,13 @@ function AppErrorDetails({
           )}
         </div>
 
+        </details>
         {/* Footer Navigation Seam */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] text-[var(--text3)] border-t border-[var(--border)]">
           <div className="flex items-center gap-2">
-            <span>LynkTrace Telemetry v2</span>
+            <span>LynkTrace</span>
             <span>•</span>
-            <span>Status: Incident Contained</span>
+            <span>View unavailable</span>
           </div>
 
           <div className="flex items-center gap-3">

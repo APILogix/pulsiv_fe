@@ -1,3 +1,4 @@
+import { DelayedLoading } from '@/shared/ui/loading/DelayedLoading';
 import { useState, useRef, useEffect, useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -166,8 +167,7 @@ export function InfiniteTable<T>({
       </div>
 
       {/* Scrollable body — fills all remaining space between the header and footer */}
-      {loading && visibleItems.length === 0 ? (
-        <div className="sidebar-scroll min-h-0 flex-1 overflow-y-auto">
+      {loading && visibleItems.length === 0 ? <DelayedLoading className="flex min-h-0 flex-1 flex-col"><div className="sidebar-scroll min-h-0 flex-1 overflow-y-auto">
           <div className="flex flex-col">
             {Array.from({ length: 10 }).map((_, i) => (
               <div
@@ -182,8 +182,7 @@ export function InfiniteTable<T>({
               </div>
             ))}
           </div>
-        </div>
-      ) : visibleItems.length === 0 ? (
+        </div></DelayedLoading> : visibleItems.length === 0 ? (
         <div className="sidebar-scroll min-h-0 flex-1 flex items-center justify-center">
           <AnimatedEmptyState
             illustration={emptyIllustration}

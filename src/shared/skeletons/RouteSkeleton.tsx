@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
 import { useLocation } from "react-router";
 
+import { DelayedLoading } from '@/shared/ui/loading/DelayedLoading';
 import { Block } from "./primitives";
 
 import {
@@ -346,7 +347,7 @@ export function RouteFrame({ pathname, children }: { pathname: string; children:
   if (kind === "full") return <div className="min-h-[100dvh] w-full">{children}</div>;
 
   // ModuleLayout gutter.
-  return <div className="w-full px-6 py-6">{children}</div>;
+  return <div className="w-full px-4 py-6 md:px-6 xl:px-8">{children}</div>;
 }
 
 /**
@@ -375,7 +376,7 @@ export function RouteSkeleton({
 
   const body = (
     <div
-      className="route-skeleton"
+      className="route-skeleton" role="status" aria-label="Loading page" aria-busy="true"
       data-sk-continue={continuing || undefined}
       style={{ "--sk-phase": `${phase}ms` } as CSSProperties}
     >
@@ -383,8 +384,8 @@ export function RouteSkeleton({
     </div>
   );
 
-  if (framed) return <RouteFrame pathname={path}>{body}</RouteFrame>;
-  if (!padded && !className) return body;
+  if (framed) return <DelayedLoading><RouteFrame pathname={path}>{body}</RouteFrame></DelayedLoading>;
+  if (!padded && !className) return <DelayedLoading>{body}</DelayedLoading>;
 
-  return <div className={className ?? "w-full px-6 py-6"}>{body}</div>;
+  return <DelayedLoading><div className={className ?? "w-full px-4 py-6 md:px-6 xl:px-8"}>{body}</div></DelayedLoading>;
 }

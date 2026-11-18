@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Loading presentation check</title></head>
+<body><div id="slow"></div><div id="fast"></div>
+<script type="module">
+import React, { useLayoutEffect } from 'react';
+import { createRoot } from 'react-dom/client';
+import { DelayedLoading } from '/src/shared/ui/loading/DelayedLoading.tsx';
+const results = { flashed: false };
+const slowHost = document.getElementById('slow');
+const fastHost = document.getElementById('fast');
+function content() { return React.createElement('div', { style: { width: 300, height: 200 } }, 'Reserved content'); }
+function Probe() {
+  useLayoutEffect(() => {
+    results.before = { state: slowHost.firstElementChild.dataset.loadingPresentation, height: slowHost.getBoundingClientRect().height };
+  }, []);
+  return React.createElement(DelayedLoading, null, content());
+}
+const slow = createRoot(slowHost);
+slow.render(React.createElement(Probe));
+const fast = createRoot(fastHost);
+const observer = new MutationObserver(() => {
+  if (fastHost.querySelector('[data-loading-presentation="visible"]')) results.flashed = true;
+});
+observer.observe(fastHost, { childList: true, attributes: true, subtree: true });
+fast.render(React.createElement(DelayedLoading, null, content()));
+setTimeout(() => fast.render(React.createElement('div', null, 'Ready')), 40);
+setTimeout(() => {
+  results.after = { state: slowHost.firstElementChild.dataset.loadingPresentation, height: slowHost.getBoundingClientRect().height };
+  observer.disconnect();
+  window.loadingPresentationResults = results;
+}, 240);
+</script></body></html>

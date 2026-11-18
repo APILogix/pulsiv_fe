@@ -7,6 +7,7 @@
  * Nothing here introduces a token; it composes the Mono world declared in
  * src/app/index.css.
  */
+import { useDelayedPending } from '@/shared/ui/loading/DelayedLoading';
 import { useId, type ReactNode } from "react";
 import { Link } from "react-router";
 import { AlertTriangle, ArrowRight, ChevronRight, MoreHorizontal, Search, X } from "lucide-react";
@@ -178,6 +179,7 @@ export function Readouts({
   label?: string;
   className?: string;
 }) {
+  const showPending = useDelayedPending(loading);
   if (cells.length === 0) return null;
   const grid = READOUT_GRID[Math.min(cells.length, 6)];
 
@@ -206,7 +208,7 @@ export function Readouts({
                 READOUT_TONE[cell.tone ?? "neutral"],
               )}
             >
-              {loading ? <span aria-hidden="true" className="loading-skeleton block h-[22px] w-16 rounded-[4px]" /> : cell.value}
+              {loading ? <span aria-hidden="true" style={{ visibility: showPending ? "visible" : "hidden" }} className="loading-skeleton block h-[22px] w-16 rounded-[4px]" /> : cell.value}
             </dd>
             {cell.sub !== undefined && cell.sub !== null && cell.sub !== false && (
               <dd className="truncate text-[12px] leading-[1.4] text-[var(--text3)]">{loading ? "\u00a0" : cell.sub}</dd>

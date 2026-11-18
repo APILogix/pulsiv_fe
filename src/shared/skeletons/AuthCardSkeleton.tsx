@@ -1,8 +1,9 @@
+import { DelayedLoading } from '@/shared/ui/loading/DelayedLoading';
 import { Block } from "./primitives";
 
 /** Auth card skeleton for public login/register/recovery pages. */
 export function AuthCardSkeleton() {
-  return (
+  return <DelayedLoading>
     <div className="flex w-full items-center justify-center" aria-busy="true" aria-label="Loading">
       <div className="flex w-full max-w-[400px] flex-col">
         <div className="mb-8 flex flex-col gap-3">
@@ -22,5 +23,5 @@ export function AuthCardSkeleton() {
         </div>
       </div>
     </div>
-  );
+  </DelayedLoading>;
 }

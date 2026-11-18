@@ -1,0 +1,8 @@
+
+C:\Users\vikas\OneDrive\Desktop\SaasBackend\pulsiv_fe\src\modules\ai\components\AiDrawerInvestigate.tsx
+   7:3  warning  'Sparkles' is defined but never used                                                                              @typescript-eslint/no-unused-vars
+  10:3  warning  'X' is defined but never used                                                                                     @typescript-eslint/no-unused-vars
+  51:6  warning  React Hook useEffect has a missing dependency: 'investigation'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+✖ 3 problems (0 errors, 3 warnings)
+

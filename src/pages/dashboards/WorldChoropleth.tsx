@@ -90,7 +90,7 @@ export function WorldChoropleth({ data, format }: { data: Country[]; format: (n:
             </p>
           </div>
         ) : (
-          <div className="flex items-center gap-3 px-1 text-[11px] text-[var(--text3)]">
+          <div className="min-w-0 flex items-center gap-3 px-1 text-[11px] text-[var(--text3)]">
             <span className="flex items-center gap-1.5">
               <span className="h-2 w-6 rounded-[2px]" style={{ background: "linear-gradient(90deg, color-mix(in oklab, var(--text) 18%, var(--bg1)), color-mix(in oklab, var(--text) 80%, var(--bg1)))" }} />
               Request share

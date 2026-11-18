@@ -76,7 +76,7 @@ const COLUMNS: SheetColumn[] = [
 
 export function AuditLogPanel() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <Notice tone="neutral" title="Preview with sample data">
         These entries are examples that show how the audit trail will read. They aren't this project's history;
         Revision history lists every revision that was actually published.

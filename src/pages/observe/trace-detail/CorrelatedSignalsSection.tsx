@@ -32,7 +32,7 @@ export function CorrelatedSignalsSection({ detail }: { detail: TraceDetailData }
       title="Related"
       description="The request, errors, and logs that share this trace."
     >
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         {/* Core identity & context */}
         <KeyValueGrid
           columns={3}
@@ -52,9 +52,9 @@ export function CorrelatedSignalsSection({ detail }: { detail: TraceDetailData }
 
         {/* Linked Request Card */}
         {requestId && (
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius)] border border-[var(--blue)]/30 bg-[var(--blue-bg)]/20 p-5">
-            <div className="flex items-center gap-3.5">
-              <div className="flex size-9 items-center justify-center rounded-[var(--radius)] bg-[var(--blue-bg)] text-[var(--blue)]">
+          <div className="min-w-0 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius)] border border-[var(--blue)]/30 bg-[var(--blue-bg)]/20 p-5">
+            <div className="min-w-0 flex items-center gap-3.5">
+              <div className="min-w-0 flex size-9 items-center justify-center rounded-[var(--radius)] bg-[var(--blue-bg)] text-[var(--blue)]">
                 <Globe className="size-4.5" />
               </div>
               <div>
@@ -67,7 +67,7 @@ export function CorrelatedSignalsSection({ detail }: { detail: TraceDetailData }
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="min-w-0 flex items-center gap-2.5">
               <CopyButton value={requestId} label="Copy ID" className="h-9 px-3 text-[12px]" />
               <Link
                 to={`/observability/requests/${encodeURIComponent(requestId)}`}
@@ -81,11 +81,11 @@ export function CorrelatedSignalsSection({ detail }: { detail: TraceDetailData }
         )}
 
         {/* Related Errors & Logs Cards */}
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="min-w-0 grid gap-6 lg:grid-cols-2">
           {/* Related Errors */}
           <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-5">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--red)]">
+            <div className="min-w-0 flex items-center justify-between border-b border-[var(--border)] pb-3">
+              <div className="min-w-0 flex items-center gap-2 text-[13px] font-semibold text-[var(--red)]">
                 <AlertTriangle className="size-4" />
                 <span>Correlated Errors ({relatedErrors.length})</span>
               </div>
@@ -96,7 +96,7 @@ export function CorrelatedSignalsSection({ detail }: { detail: TraceDetailData }
             ) : (
               <div className="mt-3 divide-y divide-[var(--border)]">
                 {relatedErrors.map((err, idx: number) => (
-                  <div key={idx} className="flex items-center justify-between py-2.5 text-[12.5px]">
+                  <div key={idx} className="min-w-0 flex items-center justify-between py-2.5 text-[12.5px]">
                     <div className="truncate font-[family-name:var(--mono)] font-medium text-[var(--text)] pr-3" title={err.message || err.name}>
                       {err.message || err.name || "Error Event"}
                     </div>
@@ -116,8 +116,8 @@ export function CorrelatedSignalsSection({ detail }: { detail: TraceDetailData }
 
           {/* Related Logs */}
           <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-5">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--text)]">
+            <div className="min-w-0 flex items-center justify-between border-b border-[var(--border)] pb-3">
+              <div className="min-w-0 flex items-center gap-2 text-[13px] font-semibold text-[var(--text)]">
                 <FileText className="size-4 text-[var(--blue)]" />
                 <span>Correlated Logs ({relatedLogs.length})</span>
               </div>
@@ -128,7 +128,7 @@ export function CorrelatedSignalsSection({ detail }: { detail: TraceDetailData }
             ) : (
               <div className="mt-3 divide-y divide-[var(--border)] max-h-60 overflow-y-auto">
                 {relatedLogs.slice(0, 15).map((log, idx: number) => (
-                  <div key={idx} className="flex items-center justify-between py-2 text-[12px]">
+                  <div key={idx} className="min-w-0 flex items-center justify-between py-2 text-[12px]">
                     <span className="truncate font-[family-name:var(--mono)] text-[var(--text2)] pr-3" title={log.message || log.name}>
                       {log.message || log.name}
                     </span>

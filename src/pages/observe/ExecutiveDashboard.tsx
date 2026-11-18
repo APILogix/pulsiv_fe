@@ -162,7 +162,7 @@ export default function ExecutiveDashboard() {
     .slice(0, 6);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="min-w-0 flex flex-col gap-4">
       <PageHeader
         title="Overview"
         actions={<TimeRangePicker />}
@@ -170,7 +170,7 @@ export default function ExecutiveDashboard() {
 
       <ReadoutBand cells={cells} loading={requests.isLoading && !requests.data} />
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">
+      <div className="min-w-0 grid gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">
         <Panel title="Traffic" description="Requests per bucket, with the failed share stacked in red." flush>
           <SignalHistogram bars={traffic.bars} loading={traffic.isLoading} height={132} countLabel="Requests" errorLabel="Errors" className="px-5 pb-4 pt-4" />
         </Panel>
@@ -181,13 +181,13 @@ export default function ExecutiveDashboard() {
 
       <Panel title="Services" description="Health per service from the analytics rollups." flush>
         {services.isLoading ? (
-          <div className="flex flex-col gap-1.5 p-5">{Array.from({ length: 4 }, (_, i) => <div key={i} className="h-8 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />)}</div>
+          <div className="min-w-0 flex flex-col gap-1.5 p-5">{Array.from({ length: 4 }, (_, i) => <div key={i} className="h-8 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />)}</div>
         ) : serviceRows.length === 0 ? (
           <div className="p-5"><EmptyNote>No service rollups for this window yet. Services appear once requests are ingested and the analytics workers have run.</EmptyNote></div>
         ) : (
           <div className="overflow-x-auto">
             <div className="min-w-[680px]">
-              <div className="grid grid-cols-[minmax(0,1fr)_96px_90px_90px_100px_100px] gap-4 border-b border-[var(--border)] px-5 py-2.5 text-[12px] font-medium text-[var(--text3)]">
+              <div className="min-w-0 grid grid-cols-[minmax(0,1fr)_96px_90px_90px_100px_100px] gap-4 border-b border-[var(--border)] px-5 py-2.5 text-[12px] font-medium text-[var(--text3)]">
                 <span>Service</span><span className="text-right">Requests</span><span className="text-right">Errors</span><span className="text-right">p95</span><span className="text-right">Availability</span><span>Status</span>
               </div>
               <ul className="divide-y divide-[var(--border)]">
@@ -211,10 +211,10 @@ export default function ExecutiveDashboard() {
         )}
       </Panel>
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="min-w-0 grid gap-4 xl:grid-cols-2">
         <Panel title="Open issues" description="Most frequent open error groups in the window." action={<Link to="/observability/error-groups" className="text-[12px] text-[var(--text2)] hover:text-[var(--text)]">All groups</Link>} flush>
           {groups.isLoading ? (
-            <div className="flex flex-col gap-1.5 p-5">{Array.from({ length: 4 }, (_, i) => <div key={i} className="h-10 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />)}</div>
+            <div className="min-w-0 flex flex-col gap-1.5 p-5">{Array.from({ length: 4 }, (_, i) => <div key={i} className="h-10 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />)}</div>
           ) : topGroups.length === 0 ? (
             <div className="p-5"><EmptyNote title="No open issues">No open error group was seen in this window.</EmptyNote></div>
           ) : (
@@ -241,7 +241,7 @@ export default function ExecutiveDashboard() {
 
         <Panel title="Slowest endpoints" description="Ranked by p95 latency." action={<Link to="/observability/latency" className="text-[12px] text-[var(--text2)] hover:text-[var(--text)]">Latency</Link>}>
           {endpoints.isLoading ? (
-            <div className="flex flex-col gap-2">{Array.from({ length: 4 }, (_, i) => <div key={i} className="h-9 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />)}</div>
+            <div className="min-w-0 flex flex-col gap-2">{Array.from({ length: 4 }, (_, i) => <div key={i} className="h-9 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />)}</div>
           ) : slowest.length === 0 ? (
             <EmptyNote>No endpoint rollups for this window yet.</EmptyNote>
           ) : (

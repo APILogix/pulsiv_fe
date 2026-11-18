@@ -149,9 +149,9 @@ function FeatureRow({
   const unmet = Boolean(def.requires && isEnabled && !features[def.requires]);
 
   return (
-    <div className="flex items-start justify-between gap-6 px-5 py-3.5">
+    <div className="min-w-0 flex items-start justify-between gap-6 px-5 py-3.5">
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+        <div className="min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-1">
           <span className="text-[13px] font-medium text-[var(--text)]">{def.label}</span>
           <FieldTooltip label={def.label} definition={def.tooltip} />
           {requiredLabel && (
@@ -194,7 +194,7 @@ export function FeaturesTab({ features, onChange }: FeaturesTabProps) {
   const countOn = (list: FeatureToggleDef[]) => list.filter((f) => features[f.key]).length;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <SectionBanner
         title="Features"
         definition="Selectively activate telemetry engines without modifying code. Settings take effect upon SDK cache refresh."
@@ -202,7 +202,7 @@ export function FeaturesTab({ features, onChange }: FeaturesTabProps) {
         Primary capture switches for errors, logs, traces, and metrics.
       </SectionBanner>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="min-w-0 flex flex-wrap items-center gap-2">
         <SearchField value={filter} onChange={setFilter} placeholder="Filter features" label="Filter telemetry features" />
         <ToolbarCount>
           {countOn(ALL_FEATURES)} of {ALL_FEATURES.length} on

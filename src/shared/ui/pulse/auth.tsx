@@ -19,7 +19,7 @@ export function AuthHeading({
 }) {
   return (
     <header className="mb-8">
-      <h1 className="text-[28px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--text)]">
+      <h1 className="text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.03em] text-[var(--text)]">
         {title}
       </h1>
       {description && (

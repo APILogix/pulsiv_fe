@@ -131,7 +131,7 @@ function SubscriptionFields({
       )}
 
       <CheckboxGroup legend="Alert categories" hint="Which alert families this connector receives.">
-        <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
+        <div className="min-w-0 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
           {ALERT_CATEGORIES.map((category) => (
             <label key={category} className="flex cursor-pointer items-center gap-2 text-[13px] text-[var(--text)]">
               <input
@@ -146,7 +146,7 @@ function SubscriptionFields({
         </div>
       </CheckboxGroup>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <DialogField label="Minimum severity" name="severityThreshold">
           <select
             id="severityThreshold"
@@ -179,7 +179,7 @@ function SubscriptionFields({
 
       {members.length > 0 && (
         <CheckboxGroup legend="Target members" hint="Leave all unchecked to notify everyone subscribed to the category.">
-          <div className="sidebar-scroll grid max-h-40 grid-cols-1 gap-x-4 gap-y-2.5 overflow-y-auto sm:grid-cols-2">
+          <div className="min-w-0 sidebar-scroll grid max-h-40 grid-cols-1 gap-x-4 gap-y-2.5 overflow-y-auto sm:grid-cols-2">
             {members.map((member) => (
               <label
                 key={member.userId}

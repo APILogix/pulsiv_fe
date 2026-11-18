@@ -132,7 +132,7 @@ export default function EscalationDetailPage() {
               onRetry={() => void refetch()}
             />
           ) : (
-            <div className="flex flex-col items-start gap-3 px-5 py-8">
+            <div className="min-w-0 flex flex-col items-start gap-3 px-5 py-8">
               <p className="max-w-[72ch] text-[13px] leading-[1.6] text-[var(--text2)]">
                 No escalation policy matches{" "}
                 <code className="break-all font-[family-name:var(--mono)] text-[var(--text)]">{policyId}</code> in this
@@ -220,7 +220,7 @@ export default function EscalationDetailPage() {
                 <div className="col-span-2 col-start-2 row-start-2 flex min-w-0 flex-col gap-1.5 sm:col-span-1 sm:col-start-3 sm:row-start-1">
                   <p className="text-[13px] leading-[1.5] text-[var(--text)]">{stepOutcome(step)}</p>
                   {hasTarget(step) || step.notifyOnCall ? (
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="min-w-0 flex flex-wrap items-center gap-1.5">
                       {step.connectorIds.length > 0 && (
                         <Pill>{plural(step.connectorIds.length, "connector", "connectors")}</Pill>
                       )}

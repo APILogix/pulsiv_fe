@@ -57,7 +57,7 @@ export default function AiInvestigationsPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="min-w-0 flex flex-col gap-6 p-6">
       <PageHero
         title="AI Root Cause Analysis"
         description="Provide a canonical resource reference. The backend automatically retrieves and correlates surrounding telemetry to determine the root cause."
@@ -80,7 +80,7 @@ export default function AiInvestigationsPage() {
           title="What are you investigating?"
           description="Select the resource type and enter its canonical Public ID."
         >
-          <div className="flex flex-col gap-5 pt-2">
+          <div className="min-w-0 flex flex-col gap-5 pt-2">
             <label className="flex flex-col gap-2">
               <span className="text-[12px] font-medium text-[var(--text2)]">Resource Type</span>
               <SegmentedControl
@@ -119,7 +119,7 @@ export default function AiInvestigationsPage() {
               )}
             </label>
 
-            <div className="flex items-center justify-between border-t border-[var(--border)] pt-4">
+            <div className="min-w-0 flex items-center justify-between border-t border-[var(--border)] pt-4">
               <span className="text-[11.5px] text-[var(--text3)]">
                 AI correlates error groups, traces, requests, and stack frames
               </span>
@@ -146,12 +146,12 @@ export default function AiInvestigationsPage() {
 
       {/* Results View — expands for rich telemetry density */}
       {investigation.isPending && (
-        <div className="w-full max-w-[1100px] flex flex-col items-center justify-center gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] px-6 py-20 text-center shadow-sm">
-          <div className="flex size-14 items-center justify-center rounded-full bg-[var(--ai-bg)] text-[var(--ai)] animate-pulse">
+        <div className="min-w-0 w-full max-w-[1100px] flex flex-col items-center justify-center gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] px-6 py-20 text-center shadow-sm">
+          <div className="min-w-0 flex size-14 items-center justify-center rounded-full bg-[var(--ai-bg)] text-[var(--ai)] animate-pulse">
             <FlaskConical className="size-7" />
           </div>
-          <div className="flex flex-col gap-1 max-w-[400px]">
-            <h3 className="text-[15px] font-semibold text-[var(--text)]">Analyzing Telemetry Context</h3>
+          <div className="min-w-0 flex flex-col gap-1 max-w-[400px]">
+            <h3 className="text-[length:var(--type-body)] font-semibold text-[var(--text)]">Analyzing Telemetry Context</h3>
             <p className="text-[12.5px] text-[var(--text3)] leading-relaxed">
               Correlating trace critical paths, correlated logs, error stack frames, and service dependencies for{" "}
               <code className="font-[family-name:var(--mono)] text-[var(--text)]">{publicId}</code>
@@ -167,10 +167,10 @@ export default function AiInvestigationsPage() {
       )}
 
       {investigation.data && (
-        <div className="w-full max-w-[1200px] flex flex-col gap-4">
-          <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+        <div className="min-w-0 w-full max-w-[1200px] flex flex-col gap-4">
+          <div className="min-w-0 flex items-center justify-between border-b border-[var(--border)] pb-3">
             <div>
-              <h2 className="text-[16px] font-semibold text-[var(--text)]">Root Cause Analysis</h2>
+              <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">Root Cause Analysis</h2>
               <p className="text-[12px] text-[var(--text3)]">
                 Grounded investigation results for {resource.toUpperCase()} {publicId}
               </p>

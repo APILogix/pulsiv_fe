@@ -18,7 +18,7 @@ export default function AnomaliesPage() {
     <FillPage className="gap-6">
       <PageHeader title="Endpoint signals" description="Live endpoint metrics from the analytics API. The backend does not currently expose a dedicated anomaly feed or configuration endpoint." />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+      <div className="min-w-0 grid grid-cols-2 gap-4 lg:grid-cols-3">
         <KpiCard label="Observed endpoints" value={isLoading ? "—" : endpoints.length} />
         <KpiCard label="Highest observed error rate" value={isLoading || highestErrorRate === null ? "—" : `${highestErrorRate.toFixed(2)}%`} />
         <KpiCard label="Highest observed p95" value={isLoading || highestLatency === null ? "—" : `${Math.round(highestLatency)}ms`} />
@@ -28,7 +28,7 @@ export default function AnomaliesPage() {
         {isLoading ? (
           <p className="text-[13px] text-[var(--text3)]">Loading endpoint metrics…</p>
         ) : error ? (
-          <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0 flex items-center justify-between gap-4">
             <p role="alert" className="text-[13px] text-[var(--red)]">Endpoint metrics could not be loaded.</p>
             <button type="button" onClick={() => void refetch()} className="text-[13px] font-medium text-[var(--brand)]">Retry</button>
           </div>
@@ -37,12 +37,12 @@ export default function AnomaliesPage() {
         ) : (
           <div className="divide-y divide-[var(--border)]">
             {endpoints.map((endpoint) => (
-              <div key={`${endpoint.service ?? ""}:${endpoint.endpoint}`} className="flex flex-wrap items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
+              <div key={`${endpoint.service ?? ""}:${endpoint.endpoint}`} className="min-w-0 flex flex-wrap items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
                 <div className="min-w-0">
                   <code className="block truncate font-[family-name:var(--mono)] text-[12px] text-[var(--text)]">{endpoint.endpoint}</code>
                   {endpoint.service && <span className="text-[11px] text-[var(--text3)]">{endpoint.service}</span>}
                 </div>
-                <div className="flex items-center gap-5 text-[12px] text-[var(--text2)]">
+                <div className="min-w-0 flex items-center gap-5 text-[12px] text-[var(--text2)]">
                   <span>{formatCompact(endpoint.requests)} requests</span>
                   <span>{endpoint.errorRatePct == null ? "—" : `${endpoint.errorRatePct.toFixed(2)}% errors`}</span>
                   <span>p95 {endpoint.p95Ms == null ? "—" : `${Math.round(endpoint.p95Ms)}ms`}</span>

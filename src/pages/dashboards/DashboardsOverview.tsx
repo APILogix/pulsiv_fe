@@ -98,7 +98,7 @@ export default function DashboardsOverview() {
         ]}
       />
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="min-w-0 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <Panel title="Recent activity" meta="Across every board, today" flush>
           <Timeline items={ACTIVITY} />
         </Panel>

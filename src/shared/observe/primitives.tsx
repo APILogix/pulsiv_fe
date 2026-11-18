@@ -258,8 +258,8 @@ export function PageHeader({ title, description, breadcrumbs, actions }: {
             })}
           </div>
         )}
-        <h1 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">{title}</h1>
-        {description && <p className="mt-1.5 max-w-[72ch] text-[13px] leading-[1.6] text-[var(--text2)]">{description}</p>}
+        <h1 className="text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">{title}</h1>
+        {description && <p className="mt-2 max-w-[64ch] text-[14px] leading-[1.6] text-[var(--text2)]">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -276,7 +276,7 @@ export function SectionCard({ title, description, action, children, className }:
   return (
     <div className={cn("min-w-0 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}>
       {(title || description || action) && (
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3.5">
           <div className="min-w-0">
             {title && <h3 className="truncate text-[14px] font-semibold tracking-[-0.01em] text-[var(--text)]">{title}</h3>}
             {description && <p className="mt-0.5 text-[12px] text-[var(--text2)]">{description}</p>}
@@ -293,7 +293,7 @@ export function SectionCard({ title, description, action, children, className }:
 // expands cleanly on medium/small viewports or wrapped toolbars, and never squashes controls.
 export function FillPage({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("flex min-h-[calc(100vh-var(--header-height)-3rem)] min-h-0 flex-col gap-4", className)}>
+    <div className={cn("explorer-page flex min-w-0 min-h-[calc(100dvh-var(--header-height)-3rem)] flex-col gap-6", className)}>
       {children}
     </div>
   );

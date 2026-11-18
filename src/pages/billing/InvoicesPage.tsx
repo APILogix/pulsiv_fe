@@ -84,7 +84,7 @@ export default function InvoicesPage() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Billing history"
         title="Invoices"
@@ -92,7 +92,7 @@ export default function InvoicesPage() {
         icon={Receipt}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="min-w-0 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Invoices" value={items.length} icon={Receipt} tone="brand" />
         <StatCard label="Paid" value={paidCount} icon={CircleDollarSign} tone="green" />
         <StatCard
@@ -124,7 +124,7 @@ export default function InvoicesPage() {
 
       {isLoading ? (
         <Panel title="Invoices" icon={Receipt}>
-          <div className="flex flex-col gap-3">
+          <div className="min-w-0 flex flex-col gap-3">
             {SKELETON_ROWS.map((row) => (
               <Skeleton key={row} className="h-10 w-full rounded-[9px]" />
             ))}

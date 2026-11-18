@@ -60,19 +60,19 @@ function toForm(profile: AccountProfile): UpdateAccountProfileInput {
 
 function ProfileSkeleton() {
   return (
-    <div className="flex w-full flex-col gap-6 animate-pulse">
+    <div className="min-w-0 flex w-full flex-col gap-6 animate-pulse">
       <div className="space-y-2">
         <Skeleton className="h-8 w-56 bg-[var(--bg2)]" />
         <Skeleton className="h-4 w-96 bg-[var(--bg2)]" />
       </div>
 
       <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-6">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+        <div className="min-w-0 flex flex-col gap-6 sm:flex-row sm:items-center">
           <Skeleton className="size-24 rounded-full bg-[var(--bg2)]" />
           <div className="space-y-3">
             <Skeleton className="h-5 w-48 bg-[var(--bg2)]" />
             <Skeleton className="h-4 w-64 bg-[var(--bg2)]" />
-            <div className="flex gap-2">
+            <div className="min-w-0 flex gap-2">
               <Skeleton className="h-8 w-28 bg-[var(--bg2)]" />
               <Skeleton className="h-8 w-24 bg-[var(--bg2)]" />
             </div>
@@ -81,7 +81,7 @@ function ProfileSkeleton() {
       </div>
 
       <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-6">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="min-w-0 grid gap-6 md:grid-cols-2">
           <div className="space-y-2">
             <Skeleton className="h-4 w-28 bg-[var(--bg2)]" />
             <Skeleton className="h-10 w-full bg-[var(--bg2)]" />
@@ -202,11 +202,11 @@ export function PersonalDetailsPanel() {
   const avatarStyle = { backgroundColor: colorForId(profile.id) };
 
   return (
-    <div className="flex w-full flex-col gap-6 text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 text-left">
       {/* Top Header with live save status */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-[28px]">
+          <h1 className="text-[length:var(--type-title)] font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-[length:var(--type-title)]">
             Profile & Personal Details
           </h1>
           <p className="mt-1 text-[13px] text-[var(--text2)]">
@@ -215,7 +215,7 @@ export function PersonalDetailsPanel() {
         </div>
 
         {/* Live Autosave Feedback Pill */}
-        <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg1)] px-3 py-1 text-[12px]">
+        <div className="min-w-0 inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg1)] px-3 py-1 text-[12px]">
           {update.isPending ? (
             <>
               <Clock3 className="size-3 animate-spin text-[var(--brand)]" />
@@ -237,7 +237,7 @@ export function PersonalDetailsPanel() {
 
       {/* Avatar Studio Card */}
       <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 shadow-xs sm:p-6">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+        <div className="min-w-0 flex flex-col gap-6 sm:flex-row sm:items-center">
           {/* Avatar Container */}
           <div className="relative group size-20 shrink-0 sm:size-22">
             <input
@@ -260,7 +260,7 @@ export function PersonalDetailsPanel() {
               />
             ) : (
               <div
-                className="flex size-full items-center justify-center rounded-full border-2 border-[var(--border2)] text-[26px] font-semibold text-white shadow-xs"
+                className="min-w-0 flex size-full items-center justify-center rounded-full border-2 border-[var(--border2)] text-[26px] font-semibold text-white shadow-xs"
                 style={avatarStyle}
               >
                 {initialsForName(form.display_name)}
@@ -278,7 +278,7 @@ export function PersonalDetailsPanel() {
 
           {/* Details & Actions */}
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="min-w-0 flex flex-wrap items-center gap-2">
               <span className="text-[16px] font-semibold text-[var(--text)]">
                 Profile Avatar
               </span>
@@ -290,7 +290,7 @@ export function PersonalDetailsPanel() {
               Displayed on comments, audit events, traces, and organization workspaces.
             </p>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="min-w-0 mt-3 flex flex-wrap items-center gap-2">
               <Button
                 type="button"
                 variant="outline"
@@ -321,14 +321,14 @@ export function PersonalDetailsPanel() {
 
       {/* Identity & Contact Details */}
       <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 shadow-xs sm:p-6">
-        <h2 className="text-[15px] font-semibold text-[var(--text)]">
+        <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">
           Personal Information
         </h2>
         <p className="mt-0.5 text-[13px] text-[var(--text3)]">
           Update how your identity is displayed to members across projects.
         </p>
 
-        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="min-w-0 mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
           {/* Display Name */}
           <div className="space-y-1.5">
             <label htmlFor="display-name" className="text-[13px] font-medium text-[var(--text)]">
@@ -368,8 +368,8 @@ export function PersonalDetailsPanel() {
             <label className="text-[13px] font-medium text-[var(--text)]">
               Email Address
             </label>
-            <div className="flex h-10 items-center justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 px-3 text-[13px]">
-              <div className="flex items-center gap-2.5">
+            <div className="min-w-0 flex h-10 items-center justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 px-3 text-[13px]">
+              <div className="min-w-0 flex items-center gap-2.5">
                 <Mail className="size-4 text-[var(--text3)]" />
                 <span className="font-mono text-[var(--text)]">{profile.email}</span>
               </div>
@@ -388,14 +388,14 @@ export function PersonalDetailsPanel() {
 
       {/* Regional & Localization */}
       <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 shadow-xs sm:p-6">
-        <h2 className="text-[15px] font-semibold text-[var(--text)]">
+        <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">
           Localization & Preferences
         </h2>
         <p className="mt-0.5 text-[13px] text-[var(--text3)]">
           Timezone governs telemetry timestamps, alert triggers, and scheduled report dates.
         </p>
 
-        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="min-w-0 mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
           {/* Timezone */}
           <div className="space-y-1.5">
             <label htmlFor="timezone" className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--text)]">
@@ -445,15 +445,15 @@ export function PersonalDetailsPanel() {
 
       {/* Communication Preferences */}
       <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 shadow-xs sm:p-6">
-        <h2 className="text-[15px] font-semibold text-[var(--text)]">
+        <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">
           Communication Preferences
         </h2>
         <p className="mt-0.5 text-[13px] text-[var(--text3)]">
           Manage transactional, product digest, and security updates sent to your email.
         </p>
 
-        <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
-          <div className="flex items-center justify-between gap-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-4">
+        <div className="min-w-0 mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div className="min-w-0 flex items-center justify-between gap-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-4">
             <div>
               <div className="text-[13px] font-medium text-[var(--text)]">Product Releases</div>
               <div className="text-[11px] text-[var(--text3)]">Weekly feature updates.</div>
@@ -464,7 +464,7 @@ export function PersonalDetailsPanel() {
             />
           </div>
 
-          <div className="flex items-center justify-between gap-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-4">
+          <div className="min-w-0 flex items-center justify-between gap-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-4">
             <div>
               <div className="text-[13px] font-medium text-[var(--text)]">Marketing & News</div>
               <div className="text-[11px] text-[var(--text3)]">Observability digest & news.</div>
@@ -475,9 +475,9 @@ export function PersonalDetailsPanel() {
             />
           </div>
 
-          <div className="flex items-center justify-between gap-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/20 p-4 opacity-80">
+          <div className="min-w-0 flex items-center justify-between gap-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/20 p-4 opacity-80">
             <div>
-              <div className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--text)]">
+              <div className="min-w-0 flex items-center gap-1.5 text-[13px] font-medium text-[var(--text)]">
                 <Lock className="size-3.5 text-[var(--text3)]" />
                 Security Notices
               </div>
@@ -491,7 +491,7 @@ export function PersonalDetailsPanel() {
       </section>
 
       {/* Manual Save Button Bar */}
-      <div className="flex justify-end gap-3 pt-2">
+      <div className="min-w-0 flex justify-end gap-3 pt-2">
         <Button
           type="button"
           onClick={save}

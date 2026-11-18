@@ -13,7 +13,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
       type={type}
       data-slot="input"
       className={cn(
-        "h-9 w-full min-w-0 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)] px-3 py-1 text-[13px] text-[var(--text)] transition-colors outline-none",
+        "h-11 w-full min-w-0 rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg1)] px-3 py-1 text-[13px] text-[var(--text)] transition-colors outline-none",
         "file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-[12px] file:font-medium file:text-[var(--text)]",
         "placeholder:text-[var(--text3)]",
         "focus-visible:border-[var(--brand)] focus-visible:ring-3 focus-visible:ring-[var(--brand-bg)]",

@@ -390,7 +390,7 @@ export default function SilencesPage() {
         pending={create.isPending}
         onSubmit={handleCreate}
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <DialogField label="Starts" name="startsAt" required>
             <input id="startsAt" name="startsAt" type="datetime-local" required className={fieldInputClass} />
           </DialogField>

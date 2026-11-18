@@ -675,7 +675,7 @@ export default function AlertRulesPage() {
               Reset filters
             </UiButton>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="min-w-0 flex items-center gap-2">
               <UiButton
                 variant="default"
                 size="sm"
@@ -725,7 +725,7 @@ export default function AlertRulesPage() {
 
               {/* Project */}
               <SheetCell className={HIDE_BELOW_MD}>
-                <div className="flex flex-col">
+                <div className="min-w-0 flex flex-col">
                   <span className="text-[12.5px] font-medium text-[var(--text2)]">{item.projectName}</span>
                   <span className="font-[family-name:var(--mono)] text-[11px] text-[var(--text3)]">
                     {item.projectSlug}
@@ -762,7 +762,7 @@ export default function AlertRulesPage() {
 
               {/* Effective Threshold */}
               <SheetCell className={HIDE_BELOW_LG}>
-                <div className="flex items-center gap-1.5">
+                <div className="min-w-0 flex items-center gap-1.5">
                   <span className="font-[family-name:var(--mono)] text-[12px] font-medium text-[var(--text2)]">
                     {item.effectiveOperator} {item.effectiveThreshold != null ? item.effectiveThreshold : "Default"}
                   </span>
@@ -783,7 +783,7 @@ export default function AlertRulesPage() {
 
               {/* Actions */}
               <SheetCell className="text-right">
-                <div className="flex items-center justify-end gap-1.5">
+                <div className="min-w-0 flex items-center justify-end gap-1.5">
                   <UiButton
                     variant={isOptedOut ? "default" : "outline"}
                     size="sm"
@@ -935,11 +935,11 @@ export default function AlertRulesPage() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex flex-col gap-4 py-2">
-            <div className="flex flex-col gap-1.5">
+          <div className="min-w-0 flex flex-col gap-4 py-2">
+            <div className="min-w-0 flex flex-col gap-1.5">
               <label className="text-[12px] font-medium text-[var(--text2)]">Target Project</label>
               <select
-                className="h-9 w-full rounded-[var(--radius-sm)] border border-[var(--border2)] bg-[var(--bg2)] px-3 text-[13px] text-[var(--text)] outline-none focus:border-[var(--focus)]"
+                className="h-11 w-full rounded-[var(--radius-sm)] border border-[var(--border2)] bg-[var(--bg2)] px-3 text-[13px] text-[var(--text)] outline-none focus:border-[var(--focus)]"
                 value={subscribeTargetProjectId}
                 onChange={(e) => setSubscribeTargetProjectId(e.target.value)}
               >
@@ -951,10 +951,10 @@ export default function AlertRulesPage() {
               </select>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="min-w-0 flex flex-col gap-1.5">
               <label className="text-[12px] font-medium text-[var(--text2)]">Catalog Alert Rule</label>
               <select
-                className="h-9 w-full rounded-[var(--radius-sm)] border border-[var(--border2)] bg-[var(--bg2)] px-3 text-[13px] text-[var(--text)] outline-none focus:border-[var(--focus)]"
+                className="h-11 w-full rounded-[var(--radius-sm)] border border-[var(--border2)] bg-[var(--bg2)] px-3 text-[13px] text-[var(--text)] outline-none focus:border-[var(--focus)]"
                 value={subscribeTargetCatalogKey}
                 onChange={(e) => setSubscribeTargetCatalogKey(e.target.value)}
               >
@@ -967,15 +967,15 @@ export default function AlertRulesPage() {
             </div>
 
             {selectedSubscribePolicy && (
-              <div className="flex flex-col gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg2)]/50 p-3">
-                <div className="flex items-center justify-between">
+              <div className="min-w-0 flex flex-col gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg2)]/50 p-3">
+                <div className="min-w-0 flex items-center justify-between">
                   <span className="text-[12px] font-medium text-[var(--text)]">{selectedSubscribePolicy.name}</span>
                   <SeverityBadge severity={selectedSubscribePolicy.severity} />
                 </div>
                 <p className="text-[12px] text-[var(--text3)] leading-relaxed">
                   {selectedSubscribePolicy.description}
                 </p>
-                <div className="flex items-center gap-3 pt-1 text-[11px] font-[family-name:var(--mono)] text-[var(--text3)]">
+                <div className="min-w-0 flex items-center gap-3 pt-1 text-[11px] font-[family-name:var(--mono)] text-[var(--text3)]">
                   <span>Category: {labelize(selectedSubscribePolicy.category)}</span>
                   <span>Cooldown: {formatSeconds(selectedSubscribePolicy.cooldownSeconds)}</span>
                 </div>

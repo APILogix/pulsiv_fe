@@ -177,7 +177,7 @@ const TONE_TEXT: Record<ReadoutTone, string> = {
 function Cells({ cells, loading }: { cells: ReadoutCell[]; loading?: boolean }) {
   return (
     <div
-      className="grid grid-cols-2 gap-px bg-[var(--border)] sm:grid-cols-3 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none"
+      className="readout-band grid grid-cols-2 gap-px bg-[var(--border)] sm:grid-cols-3 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none"
     >
       {cells.map((cell) => (
         <div key={cell.label} className="flex min-w-0 flex-col gap-2 bg-[var(--bg1)] px-4 py-3.5" title={cell.title}>
@@ -206,7 +206,7 @@ function Cells({ cells, loading }: { cells: ReadoutCell[]; loading?: boolean }) 
 /** Stand-alone hairline-divided readout band (detail pages, perf pages). */
 export function ReadoutBand({ cells, loading, className }: { cells: ReadoutCell[]; loading?: boolean; className?: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}>
+    <div className={cn("min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}>
       <Cells cells={cells} loading={loading} />
     </div>
   );

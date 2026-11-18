@@ -125,11 +125,11 @@ export function BackupCodesPanel() {
   }
 
   return (
-    <div className="flex w-full flex-col gap-6 text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 text-left">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[var(--border)]">
+      <div className="min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[var(--border)]">
         <div>
-          <h1 className="text-[20px] font-semibold text-[var(--text)] tracking-tight">
+          <h1 className="text-[length:var(--type-title)] font-semibold text-[var(--text)] tracking-tight">
             Recovery Codes
           </h1>
           <p className="text-[13px] text-[var(--text2)] max-w-2xl leading-relaxed mt-1">
@@ -154,13 +154,13 @@ export function BackupCodesPanel() {
 
       {!mfaEnabled ? (
         /* MFA Disabled State */
-        <div className="rounded-[var(--radius-lg)] border border-[var(--amber)]/30 bg-[var(--amber)]/5 p-6 flex flex-col sm:flex-row items-start justify-between gap-4">
-          <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-[var(--radius-md)] bg-[var(--amber)]/10 border border-[var(--amber)]/20 flex items-center justify-center text-[var(--amber)] shrink-0">
+        <div className="min-w-0 rounded-[var(--radius-lg)] border border-[var(--amber)]/30 bg-[var(--amber)]/5 p-6 flex flex-col sm:flex-row items-start justify-between gap-4">
+          <div className="min-w-0 flex items-start gap-3.5">
+            <div className="min-w-0 w-10 h-10 rounded-[var(--radius-md)] bg-[var(--amber)]/10 border border-[var(--amber)]/20 flex items-center justify-center text-[var(--amber)] shrink-0">
               <AlertTriangle size={20} />
             </div>
             <div className="space-y-1">
-              <h3 className="text-[14px] font-semibold text-[var(--text)]">
+              <h3 className="text-[length:var(--type-body)] font-semibold text-[var(--text)]">
                 Two-Factor Authentication Required
               </h3>
               <p className="text-[12px] text-[var(--text2)] leading-relaxed max-w-lg">
@@ -180,14 +180,14 @@ export function BackupCodesPanel() {
         <div className="space-y-6">
           {/* Status & Overview Card */}
           <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[var(--green)]/10 border border-[var(--green)]/20 flex items-center justify-center text-[var(--green)]">
+            <div className="min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="min-w-0 flex items-center gap-3">
+                <div className="min-w-0 w-10 h-10 rounded-full bg-[var(--green)]/10 border border-[var(--green)]/20 flex items-center justify-center text-[var(--green)]">
                   <ShieldCheck size={20} />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-[14px] font-semibold text-[var(--text)]">
+                  <div className="min-w-0 flex items-center gap-2">
+                    <h3 className="text-[length:var(--type-body)] font-semibold text-[var(--text)]">
                       Recovery Keys Configured
                     </h3>
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[var(--green)]/10 text-[var(--green)] border border-[var(--green)]/20">
@@ -204,7 +204,7 @@ export function BackupCodesPanel() {
             {/* Generated Codes Reveal */}
             {codes ? (
               <div className="space-y-4 pt-3 border-t border-[var(--border)] animate-in fade-in duration-300">
-                <div className="p-3.5 rounded-[var(--radius-md)] bg-[var(--amber)]/10 border border-[var(--amber)]/25 flex items-start gap-2.5">
+                <div className="min-w-0 p-3.5 rounded-[var(--radius-md)] bg-[var(--amber)]/10 border border-[var(--amber)]/25 flex items-start gap-2.5">
                   <AlertTriangle size={16} className="text-[var(--amber)] shrink-0 mt-0.5" />
                   <p className="text-[12px] text-[var(--text)] leading-relaxed">
                     <strong className="text-[var(--amber)]">Save your codes immediately.</strong> This is the only time these codes will be visible in plaintext. Once you navigate away, you will not be able to view them again.
@@ -212,7 +212,7 @@ export function BackupCodesPanel() {
                 </div>
 
                 <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg)] p-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {codes.map((code, index) => (
                       <button
                         key={code}
@@ -235,7 +235,7 @@ export function BackupCodesPanel() {
                 </div>
 
                 {/* Bulk Actions */}
-                <div className="flex flex-wrap items-center gap-2 pt-1">
+                <div className="min-w-0 flex flex-wrap items-center gap-2 pt-1">
                   <Button
                     variant="outline"
                     size="sm"
@@ -270,9 +270,9 @@ export function BackupCodesPanel() {
           </div>
 
           {/* Educational Callout */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 space-y-2">
-              <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--text)]">
+              <div className="min-w-0 flex items-center gap-2 text-[13px] font-medium text-[var(--text)]">
                 <Lock size={15} className="text-[var(--brand)]" /> Single-Use Token
               </div>
               <p className="text-[12px] text-[var(--text2)] leading-relaxed">
@@ -281,7 +281,7 @@ export function BackupCodesPanel() {
             </div>
 
             <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 space-y-2">
-              <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--text)]">
+              <div className="min-w-0 flex items-center gap-2 text-[13px] font-medium text-[var(--text)]">
                 <FileText size={15} className="text-[var(--green)]" /> Recommended Storage
               </div>
               <p className="text-[12px] text-[var(--text2)] leading-relaxed">

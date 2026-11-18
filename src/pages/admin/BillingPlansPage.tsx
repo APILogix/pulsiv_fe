@@ -137,7 +137,7 @@ export default function BillingPlansPage() {
     : FALLBACK_PLANS;
 
   return (
-    <div className="mx-auto max-w-[1280px] w-full flex flex-col gap-10 pb-20 px-4 sm:px-6">
+    <div className="min-w-0 mx-auto max-w-[1280px] w-full flex flex-col gap-10 pb-20 px-4 sm:px-6">
       {/* Header */}
       <div className="text-center mt-10 mb-2">
         <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text)] tracking-tight mb-3">
@@ -148,7 +148,7 @@ export default function BillingPlansPage() {
         </p>
 
         {/* Interval Selector */}
-        <div className="mt-8 inline-flex items-center gap-1 p-1 rounded-full bg-[var(--bg2)] border border-[var(--border)] shadow-xs">
+        <div className="min-w-0 mt-8 inline-flex items-center gap-1 p-1 rounded-full bg-[var(--bg2)] border border-[var(--border)] shadow-xs">
           <button
             type="button"
             onClick={() => setInterval("monthly")}
@@ -181,14 +181,14 @@ export default function BillingPlansPage() {
 
       {/* Grid */}
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg1)] p-6">
+            <div key={i} className="min-w-0 flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg1)] p-6">
               <Skeleton className="h-6 w-24" />
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-10 w-32 mt-4" />
               <Skeleton className="h-10 w-full mt-2" />
-              <div className="flex flex-col gap-2 mt-4">
+              <div className="min-w-0 flex flex-col gap-2 mt-4">
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-4/5" />
                 <Skeleton className="h-4 w-3/4" />
@@ -197,7 +197,7 @@ export default function BillingPlansPage() {
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {plans.map((plan) => {
             const Icon = plan.icon;
             const price = interval === "monthly" ? plan.monthlyPrice : plan.annualPrice;
@@ -218,7 +218,7 @@ export default function BillingPlansPage() {
                   </div>
                 )}
 
-                <div className="flex items-center gap-3 mb-3">
+                <div className="min-w-0 flex items-center gap-3 mb-3">
                   <div className={`p-2 rounded-xl ${plan.popular ? "bg-[var(--brand)]/10 text-[var(--brand)]" : "bg-[var(--bg2)] text-[var(--text)]"}`}>
                     <Icon className="size-5" />
                   </div>
@@ -233,7 +233,7 @@ export default function BillingPlansPage() {
                 </p>
 
                 {/* Price Display */}
-                <div className="mb-6 flex items-baseline gap-1">
+                <div className="min-w-0 mb-6 flex items-baseline gap-1">
                   {price !== null ? (
                     <>
                       <span className="text-3xl font-extrabold text-[var(--text)] font-heading tabular-nums tracking-tight">
@@ -256,12 +256,12 @@ export default function BillingPlansPage() {
                   <ArrowRight className="size-3.5 ml-1.5" />
                 </Button>
 
-                <div className="flex flex-col gap-2.5 flex-1 pt-4 border-t border-[var(--border)]">
+                <div className="min-w-0 flex flex-col gap-2.5 flex-1 pt-4 border-t border-[var(--border)]">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text3)] mb-1">
                     What's included
                   </span>
                   {plan.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5">
+                    <div key={idx} className="min-w-0 flex items-start gap-2.5">
                       {feature.included ? (
                         <Check className="size-3.5 text-[var(--green)] shrink-0 mt-0.5" />
                       ) : (

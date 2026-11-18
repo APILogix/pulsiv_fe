@@ -72,7 +72,7 @@ export function IntegrationDeliveries({ integrationId }: IntegrationDeliveriesPr
   const rangeEnd = Math.min((page + 1) * limit, total);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="min-w-0 flex flex-col gap-4">
       <Toolbar
         trailing={
           <span className="font-[family-name:var(--mono)] text-[11.5px] tabular-nums text-[var(--text3)]">
@@ -128,7 +128,7 @@ export function IntegrationDeliveries({ integrationId }: IntegrationDeliveriesPr
                     <Timestamp value={delivery.createdAt} />
                   </Td>
                   <Td>
-                    <div className="flex justify-end">
+                    <div className="min-w-0 flex justify-end">
                       <Button
                         variant="ghost"
                         disabled={retryingId === delivery.id || delivery.status === "pending"}
@@ -148,11 +148,11 @@ export function IntegrationDeliveries({ integrationId }: IntegrationDeliveriesPr
             })}
           </Table>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg1)] px-4 py-3">
+          <div className="min-w-0 flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg1)] px-4 py-3">
             <p className="text-[12px] tabular-nums text-[var(--text3)]">
               Showing {rangeStart} to {rangeEnd} of {formatNumber(total)} deliveries
             </p>
-            <div className="flex items-center gap-2">
+            <div className="min-w-0 flex items-center gap-2">
               <Button disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>
                 Previous
               </Button>

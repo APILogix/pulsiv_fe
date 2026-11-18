@@ -53,7 +53,7 @@ export default function AccountDeletionConfirmPage() {
     return (
       <div className="w-full">
         <AuthHeading title="Deletion not confirmed" description="Your account is unchanged." />
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           <AuthCallout icon={ShieldAlert} tone="danger" role="alert" title="The confirmation link was rejected">
             {message || 'The link is invalid or has expired.'} Request deletion again from account settings to get a
             new link.
@@ -80,7 +80,7 @@ export default function AccountDeletionConfirmPage() {
           )
         }
       />
-      <div className="flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         <AuthCallout icon={CalendarClock} tone="warning" title="Changed your mind?">
           Signing in again before the scheduled date cancels the deletion and restores your workspace.
         </AuthCallout>

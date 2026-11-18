@@ -41,7 +41,7 @@ const COLUMNS: SheetColumn[] = [
 
 export function SdkTelemetryPanel({ environmentName }: SdkTelemetryPanelProps) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <Notice tone="neutral" title="Preview with sample data">
         This view will show connected SDK instances, adopted versions, and config refresh health for{" "}
         {environmentName}. The numbers below are examples, not live data from this project's SDKs.

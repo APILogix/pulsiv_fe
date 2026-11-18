@@ -599,7 +599,7 @@ export default function AlertEventDetailPage() {
         pending={silenceFromEvent.isPending}
         onConfirm={onSilence}
       >
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           <DialogField label="Duration" name={durationId}>
             <select
               id={durationId}

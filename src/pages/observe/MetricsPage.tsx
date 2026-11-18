@@ -51,7 +51,7 @@ function Catalog({
 
   return (
     <Panel title="Metrics" description={loading ? undefined : `${visible.length} of ${entries.length} names in this window`} flush className="flex min-h-0 flex-col xl:sticky xl:top-0">
-      <div className="flex flex-col gap-2 border-b border-[var(--border)] p-3">
+      <div className="min-w-0 flex flex-col gap-2 border-b border-[var(--border)] p-3">
         <label className="relative block">
           <span className="sr-only">Filter metrics</span>
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-[var(--text3)]" aria-hidden="true" />
@@ -59,7 +59,7 @@ function Catalog({
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
             placeholder="Filter by name…"
-            className="h-8 w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)] pl-8 pr-2 text-[12px] text-[var(--text)] outline-none placeholder:text-[var(--text3)] focus:border-[var(--text3)]"
+            className="h-11 w-full rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg2)] pl-8 pr-2 text-[12px] text-[var(--text)] outline-none placeholder:text-[var(--text3)] focus:border-[var(--text3)]"
           />
         </label>
         {runtimeCount > 0 && (
@@ -71,7 +71,7 @@ function Catalog({
       </div>
       <div className="sidebar-scroll max-h-[640px] overflow-y-auto">
         {loading ? (
-          <div className="flex flex-col gap-1.5 p-3">
+          <div className="min-w-0 flex flex-col gap-1.5 p-3">
             {Array.from({ length: 8 }, (_, i) => <div key={i} className="h-9 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />)}
           </div>
         ) : visible.length === 0 ? (
@@ -154,13 +154,13 @@ export default function MetricsPage() {
   const totalNames = entries.length;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="min-w-0 flex flex-col gap-4">
       <PageHeader
         title="Metrics"
         actions={<TimeRangePicker />}
       />
 
-      <div className="grid items-start gap-4 xl:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="min-w-0 grid items-start gap-4 xl:grid-cols-[300px_minmax(0,1fr)]">
         <Catalog entries={entries} loading={catalog.isLoading} selected={selected} onSelect={select} />
 
         <div className="flex min-w-0 flex-col gap-4">
@@ -170,15 +170,15 @@ export default function MetricsPage() {
             </EmptyNote>
           ) : (
             <>
-              <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="min-w-0 flex flex-wrap items-end justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="truncate font-[family-name:var(--mono)] text-[16px] font-medium text-[var(--text)]" title={selected ?? undefined}>{selected ?? "—"}</h2>
+                  <h2 className="truncate font-[family-name:var(--mono)] text-[length:var(--type-section)] font-medium text-[var(--text)]" title={selected ?? undefined}>{selected ?? "—"}</h2>
                   <p className="mt-1 text-[12px] text-[var(--text3)]">
                     <span className="capitalize">{entry?.type ?? "metric"}</span>
                     {unit ? <> · unit <span className="font-[family-name:var(--mono)] text-[var(--text2)]">{unit}</span></> : null}
                   </p>
                 </div>
-                <div role="radiogroup" aria-label="Aggregation" className="flex items-center rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg1)] p-0.5">
+                <div role="radiogroup" aria-label="Aggregation" className="min-w-0 flex items-center rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg1)] p-0.5">
                   {AGGREGATES.map((a) => (
                     <button
                       key={a.value}
@@ -211,12 +211,12 @@ export default function MetricsPage() {
 
               <Panel title="Data points" description={rows.length ? `Latest ${rows.length} samples` : undefined} flush>
                 {events.isLoading ? (
-                  <div className="flex flex-col gap-1.5 p-5">{Array.from({ length: 5 }, (_, i) => <div key={i} className="h-8 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />)}</div>
+                  <div className="min-w-0 flex flex-col gap-1.5 p-5">{Array.from({ length: 5 }, (_, i) => <div key={i} className="h-8 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />)}</div>
                 ) : rows.length === 0 ? (
                   <div className="p-5"><EmptyNote>No samples for this name in the window.</EmptyNote></div>
                 ) : (
                   <div className="sidebar-scroll max-h-[420px] overflow-y-auto">
-                    <div className="sticky top-0 grid grid-cols-[104px_110px_minmax(0,1fr)_110px_90px] gap-4 border-b border-[var(--border)] bg-[var(--bg1)] px-5 py-2.5 text-[12px] font-medium text-[var(--text3)]">
+                    <div className="min-w-0 sticky top-0 grid grid-cols-[104px_110px_minmax(0,1fr)_110px_90px] gap-4 border-b border-[var(--border)] bg-[var(--bg1)] px-5 py-2.5 text-[12px] font-medium text-[var(--text3)]">
                       <span>Time</span><span className="text-right">Value</span><span>Service</span><span>Environment</span><span className="text-right">p95</span>
                     </div>
                     <ul className="divide-y divide-[var(--border)]">

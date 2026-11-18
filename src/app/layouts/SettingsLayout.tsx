@@ -10,6 +10,7 @@ import { RouteBoundary, useScrollRestoration } from '@/shared/motion';
 
 import { useAuth } from '@/modules/auth/hooks/useAuth';
 import { accountApi } from '@/modules/auth/api/account.api';
+import { ThemeSwitcher } from '@/theme/ThemeSwitcher';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function SettingsLayout() {
@@ -74,7 +75,7 @@ export default function SettingsLayout() {
                   key={item.path}
                   to={item.path}
                   className={clsx(
-                    'flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors',
+                    'flex min-h-11 shrink-0 items-center gap-2 rounded-[var(--radius)] px-3.5 py-1.5 text-[12px] font-medium transition-colors',
                     isActive
                       ? 'bg-[var(--brand)] text-[var(--brand-fg)]'
                       : 'bg-[var(--bg2)] text-[var(--text2)] hover:bg-[var(--bg3)] hover:text-[var(--text)]',
@@ -89,7 +90,7 @@ export default function SettingsLayout() {
         </div>
 
         {/* Two-Column Master / Detail Layout */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[280px_minmax(0,1fr)] xl:gap-10">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[232px_minmax(0,1fr)] xl:gap-10">
           {/* Left Column: Account Navigation Sidebar */}
           <aside className="sticky top-6 hidden lg:flex lg:flex-col lg:gap-5">
             {/* Identity Card */}
@@ -212,6 +213,7 @@ export default function SettingsLayout() {
 
           {/* Right Column: Main Content Canvas */}
           <main className="min-w-0 flex-1">
+            <section className="mb-6 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4" aria-label="Appearance"><h2 className="mb-3 text-sm font-medium">Appearance</h2><ThemeSwitcher variant="cards" /></section>
             <RouteBoundary scope="page">
               <Outlet />
             </RouteBoundary>

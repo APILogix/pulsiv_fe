@@ -142,7 +142,7 @@ export function PageHero({
   className?: string;
 }) {
   return (
-    <header className={cn("flex flex-col gap-5", className)}>
+    <header className={cn("page-heading flex flex-col gap-6", className)}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           {breadcrumbs && breadcrumbs.length > 0 && (
@@ -150,11 +150,11 @@ export function PageHero({
               <Breadcrumbs items={breadcrumbs} />
             </div>
           )}
-          <h1 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">
+          <h1 className="text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">
             {title}
           </h1>
           {description && (
-            <p className="mt-1.5 max-w-[72ch] text-[13px] leading-[1.6] text-[var(--text2)]">{description}</p>
+            <p className="mt-2 max-w-[64ch] text-[14px] leading-[1.6] text-[var(--text2)]">{description}</p>
           )}
         </div>
         {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -177,7 +177,7 @@ export interface HeroFact {
 export function HeroFacts({ facts }: { facts: HeroFact[] }) {
   if (facts.length === 0) return null;
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--border)] lg:grid-cols-4">
+    <dl className="hero-facts grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--border)] lg:grid-cols-4">
       {facts.map((fact) => (
         <div key={fact.label} className="flex min-w-0 flex-col gap-2.5 bg-[var(--bg1)] px-5 py-4">
           <dt className="truncate text-[12px] text-[var(--text2)]">{fact.label}</dt>
@@ -229,7 +229,7 @@ export function Panel({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--bg1)]",
+        "surface-panel min-w-0 overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--bg1)]",
         danger ? "border-[var(--red)]/30" : "border-[var(--border)]",
         className
       )}
@@ -245,8 +245,8 @@ export function Panel({
             {/* Only a danger panel keeps its glyph: it is state, not decoration. */}
             {danger && icon && <DangerGlyph icon={icon} />}
             <div className="min-w-0">
-              {title && <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--text)]">{title}</h2>}
-              {description && <p className="mt-1 max-w-[76ch] text-[12px] leading-[1.55] text-[var(--text2)]">{description}</p>}
+              {title && <h2 className="text-[16px] font-semibold tracking-[-0.01em] text-[var(--text)]">{title}</h2>}
+              {description && <p className="mt-1 max-w-[76ch] text-[14px] leading-[1.55] text-[var(--text2)]">{description}</p>}
             </div>
           </div>
           {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -503,7 +503,7 @@ export function SplitShell({
   className?: string;
 }) {
   return (
-    <div className={cn("grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_324px]", className)}>
+    <div className={cn("grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_280px]", className)}>
       <div className="flex min-w-0 flex-col gap-7">{children}</div>
       <div className="flex flex-col gap-7">{rail}</div>
     </div>

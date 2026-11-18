@@ -14,7 +14,7 @@ export function OverviewSection({ detail }: { detail: ErrorDetailResponse }) {
 
   return (
     <SectionShell id={sectionDomId("overview")} title="Overview" description="What was thrown, how it was caught, and where it ran.">
-      <div className="flex flex-col gap-5">
+      <div className="min-w-0 flex flex-col gap-5">
         <div className="rounded-[var(--radius)] bg-[var(--red-bg)] px-4 py-3.5">
           <div className="font-[family-name:var(--mono)] text-[14px] font-medium text-[var(--red)]">{detail.error?.name ?? "Error"}</div>
           <p className="mt-1 break-words font-[family-name:var(--mono)] text-[13px] leading-[1.6] text-[var(--text)]">
@@ -81,13 +81,13 @@ export function HttpSection({ detail }: { detail: ErrorDetailResponse }) {
       title="HTTP"
       description="The request that was being served when the error was thrown."
       action={
-        <div className="flex items-center gap-1.5">
+        <div className="min-w-0 flex items-center gap-1.5">
           {http.method && <MethodBadge method={http.method} />}
           {http.statusCode && <StatusCodeBadge code={http.statusCode} />}
         </div>
       }
     >
-      <div className="flex flex-col gap-5">
+      <div className="min-w-0 flex flex-col gap-5">
         <KeyValueGrid
           columns={2}
           items={[
@@ -135,7 +135,7 @@ export function MetadataSection({ detail }: { detail: ErrorDetailResponse }) {
       {meta.length === 0 && extra.length === 0 ? (
         <EmptyInline message="No metadata or extra context was attached to this error." />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="min-w-0 grid gap-6 lg:grid-cols-2">
           <PairTable title="Metadata" rows={meta} empty="None attached." />
           <PairTable title="Extra" rows={extra} empty="None attached." />
         </div>

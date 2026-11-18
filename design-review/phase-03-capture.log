@@ -1,0 +1,32 @@
+{"page":"login","theme":"light","width":360,"resolved":"/auth/login","overflow":false,"smallTargets":0,"errors":0}
+{"page":"login","theme":"light","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"login","theme":"dark","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"login","theme":"dark","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"dashboard","theme":"light","width":360,"resolved":"/acme/dashboard","overflow":false,"smallTargets":0,"errors":0}
+{"page":"dashboard","theme":"light","width":1440,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"dashboard","theme":"dark","width":360,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"dashboard","theme":"dark","width":1440,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"observe","theme":"light","width":360,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":9,"errors":0}
+{"page":"observe","theme":"light","width":1440,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":9,"errors":0}
+{"page":"observe","theme":"dark","width":360,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":9,"errors":0}
+{"page":"observe","theme":"dark","width":1440,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":9,"errors":0}
+{"page":"projects","theme":"light","width":360,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"projects","theme":"light","width":1440,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"projects","theme":"dark","width":360,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"projects","theme":"dark","width":1440,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":7,"errors":0}
+{"page":"incidents","theme":"light","width":360,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":1,"errors":0}
+{"page":"incidents","theme":"light","width":1440,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":1,"errors":0}
+{"page":"incidents","theme":"dark","width":360,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":1,"errors":0}
+{"page":"incidents","theme":"dark","width":1440,"resolved":"/acme/alerts/incidents","overflow":false,"smallTargets":0,"errors":0}
+{"page":"settings","theme":"light","width":360,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":6,"errors":0}
+{"page":"settings","theme":"light","width":1440,"resolved":"/acme/admin/settings","overflow":false,"smallTargets":0,"errors":0}
+{"page":"settings","theme":"dark","width":360,"resolved":"/acme/admin/settings","overflow":false,"smallTargets":0,"errors":0}
+file:///C:/Users/vikas/OneDrive/Desktop/SaasBackend/pulsiv_fe/design-review/capture-current.mjs:74
+        Object.assign(metrics, JSON.parse(geometry.result.value));
+               ^
+
+TypeError: Cannot convert undefined or null to object
+    at Object.assign (<anonymous>)
+    at file:///C:/Users/vikas/OneDrive/Desktop/SaasBackend/pulsiv_fe/design-review/capture-current.mjs:74:16
+
+Node.js v26.5.0

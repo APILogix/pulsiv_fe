@@ -24,9 +24,9 @@ export function MfaRecoveryPanel() {
   });
 
   return (
-    <div className="flex w-full max-w-[800px] flex-col gap-6 animate-in fade-in duration-300">
+    <div className="min-w-0 flex w-full max-w-[800px] flex-col gap-6 animate-in fade-in duration-300">
       <div>
-        <h1 className="mb-2 text-[24px] font-semibold text-foreground tracking-normal">MFA recovery</h1>
+        <h1 className="mb-2 text-[length:var(--type-title)] font-semibold text-foreground tracking-normal">MFA recovery</h1>
         <p className="text-[14px] leading-relaxed text-muted-foreground">
           Request recovery review if you cannot use your configured MFA methods or backup codes.
         </p>
@@ -34,12 +34,12 @@ export function MfaRecoveryPanel() {
 
       <section className="rounded-lg border border-border bg-card">
         <div className="border-b border-border px-6 py-5">
-          <div className="flex items-start gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--amber)]/30 bg-[var(--amber-bg)] text-[var(--amber)]">
+          <div className="min-w-0 flex items-start gap-4">
+            <div className="min-w-0 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--amber)]/30 bg-[var(--amber-bg)] text-[var(--amber)]">
               <ShieldAlert size={18} />
             </div>
             <div>
-              <h2 className="text-[16px] font-semibold text-foreground">Recovery review</h2>
+              <h2 className="text-[length:var(--type-section)] font-semibold text-foreground">Recovery review</h2>
               <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
                 This is for account recovery, not a shortcut around MFA. Provide enough context for support review.
               </p>
@@ -49,7 +49,7 @@ export function MfaRecoveryPanel() {
 
         {submitted ? (
           <div className="p-6">
-            <div className="flex items-start gap-3 rounded-lg border border-[var(--green)]/30 bg-[var(--green-bg)] p-4 text-primary">
+            <div className="min-w-0 flex items-start gap-3 rounded-lg border border-[var(--green)]/30 bg-[var(--green-bg)] p-4 text-primary">
               <HelpCircle size={18} className="mt-0.5 shrink-0" />
               <p className="text-[14px] leading-relaxed">
                 Recovery request submitted. Watch your verified email for next steps.
@@ -75,12 +75,12 @@ export function MfaRecoveryPanel() {
                 placeholder="Explain what happened and which MFA methods you can no longer access"
                 className="min-h-[160px] resize-none bg-background border-input text-foreground"
               />
-              <div className="flex justify-between text-xs text-muted-foreground">
+              <div className="min-w-0 flex justify-between text-xs text-muted-foreground">
                 <span>Minimum 20 characters</span>
                 <span>{reason.length}/1000</span>
               </div>
             </div>
-            <div className="flex justify-end">
+            <div className="min-w-0 flex justify-end">
               <Button
                 type="submit"
                 disabled={requestRecovery.isPending || reason.trim().length < 20}

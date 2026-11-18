@@ -13,10 +13,10 @@ export default function ServiceHealthPage() {
     : null;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="min-w-0 flex flex-col gap-5">
       <PageHeader title="Service health" actions={<TimeRangePicker />} />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="min-w-0 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <KpiCard label="Healthy services" value={isLoading ? "—" : `${healthyCount} / ${services.length}`} />
         <KpiCard label="Mean availability" value={meanAvailability == null ? "—" : `${meanAvailability.toFixed(2)}%`} />
         <KpiCard label="Open incidents" value={incidentSummary?.activeTotal ?? "—"} />
@@ -27,7 +27,7 @@ export default function ServiceHealthPage() {
         {isLoading ? (
           <p className="p-5 text-[13px] text-[var(--text3)]">Loading service metrics…</p>
         ) : error ? (
-          <div className="flex items-center justify-between gap-4 p-5">
+          <div className="min-w-0 flex items-center justify-between gap-4 p-5">
             <p role="alert" className="text-[13px] text-[var(--red)]">Service metrics could not be loaded.</p>
             <button type="button" onClick={() => void refetch()} className="text-[13px] font-medium text-[var(--brand)]">Retry</button>
           </div>

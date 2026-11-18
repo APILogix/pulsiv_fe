@@ -162,7 +162,7 @@ export function ProjectShellPage() {
       <div className="sidebar-scroll h-full w-full overflow-y-auto px-4 py-6 sm:px-6">
         <div className={`${WORKSPACE_RAIL} flex flex-col gap-4 pt-10`}>
           <div className="max-w-[640px]">
-            <h1 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">
+            <h1 className="text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--text)]">
               Project not found
             </h1>
             <p className="mt-2 text-[13px] leading-[1.6] text-[var(--text2)]">
@@ -187,9 +187,9 @@ export function ProjectShellPage() {
 
   return (
     <ProjectContext.Provider value={contextValue}>
-      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-[var(--bg)]">
+      <div className="min-w-0 flex h-full min-h-0 w-full flex-col overflow-hidden bg-[var(--bg)]">
         <ProjectHeaderBar project={effectiveProject} />
-        <div ref={scrollRef} className="scroll-region sidebar-scroll min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+        <div ref={scrollRef} className="min-w-0 scroll-region sidebar-scroll min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6">
           {/* One rail for every tab, applied here so no tab sets its own outer
               width and the page title never shifts between tabs. Each tab is
               its own lazy chunk with a tab-shaped skeleton; the shell (scope

@@ -178,7 +178,7 @@ const hourLabel = (i: number) => `${String(i).padStart(2, "0")}:00`;
 function EdgeDetail({ edge }: { edge: Edge }) {
   const through = TRACES.filter((t) => t.via === `${edge.from} → ${edge.to}`);
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="min-w-0 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0">
         <Facts
           items={[
@@ -302,7 +302,7 @@ export default function TracingDependencyMap() {
         detail={(x) => <EdgeDetail edge={x} />}
       />
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Ledger
           id="trace"
           title="Slowest traces"

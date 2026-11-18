@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 // ── Field shells ─────────────────────────────────────────────
 
 export const fieldInputClass =
-  "h-9 w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)] px-3 text-[13px] text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text3)] hover:border-[var(--border2)] focus:border-[var(--brand)] focus:ring-3 focus:ring-[var(--brand-bg)] disabled:cursor-not-allowed disabled:opacity-55";
+  "h-11 w-full rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg1)] px-3 text-[13px] text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text3)] hover:border-[var(--border2)] focus:border-[var(--brand)] focus:ring-3 focus:ring-[var(--brand-bg)] disabled:cursor-not-allowed disabled:opacity-55";
 
 export const fieldTextareaClass =
-  "min-h-[96px] w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)] p-3 text-[13px] leading-[1.5] text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text3)] hover:border-[var(--border2)] focus:border-[var(--brand)] focus:ring-3 focus:ring-[var(--brand-bg)] disabled:cursor-not-allowed disabled:opacity-55";
+  "min-h-[96px] w-full rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg1)] p-3 text-[13px] leading-[1.5] text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text3)] hover:border-[var(--border2)] focus:border-[var(--brand)] focus:ring-3 focus:ring-[var(--brand-bg)] disabled:cursor-not-allowed disabled:opacity-55";
 
 export const fieldMonoClass = `${fieldInputClass} font-[family-name:var(--mono)] text-[12px]`;
 
@@ -39,7 +39,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={cn("inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg2)] p-1", className)}
+      className={cn("inline-flex items-center gap-1 rounded-full border border-[var(--border2)] bg-[var(--bg1)] p-1", className)}
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -49,9 +49,16 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="tab"
             aria-selected={active}
+            tabIndex={active ? 0 : -1}
+            onKeyDown={(event) => {
+              const tabs = Array.from(event.currentTarget.parentElement!.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+              const index = tabs.indexOf(event.currentTarget);
+              const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length : event.key === 'ArrowLeft' ? (index - 1 + tabs.length) % tabs.length : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1;
+              if (next >= 0) { event.preventDefault(); tabs[next].focus(); tabs[next].click(); }
+            }}
             onClick={() => onChange(option.value)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--brand-bg)]",
+              "inline-flex items-center gap-1.5 min-h-11 rounded-[var(--radius)] px-3 py-2 text-[12px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--brand-bg)]",
               active
                 ? "bg-[var(--brand-bg)] text-[var(--brand)]"
                 : "text-[var(--text3)] hover:text-[var(--text2)]"
@@ -186,7 +193,7 @@ export function CodeInput({
       onChange={handleChange}
       aria-label={`${length}-character verification code`}
       className={cn(
-        "h-14 w-full rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg2)] text-center font-[family-name:var(--mono)] text-[24px] font-medium tracking-[0.5em] text-[var(--text)] outline-none transition-colors placeholder:tracking-[0.5em] placeholder:text-[var(--text3)] focus:border-[var(--brand)] focus:ring-3 focus:ring-[var(--brand-bg)] disabled:opacity-55",
+        "h-14 w-full rounded-[var(--radius-lg)] border border-[var(--border2)] bg-[var(--bg1)] text-center font-[family-name:var(--mono)] text-[24px] font-medium tracking-[0.5em] text-[var(--text)] outline-none transition-colors placeholder:tracking-[0.5em] placeholder:text-[var(--text3)] focus:border-[var(--brand)] focus:ring-3 focus:ring-[var(--brand-bg)] disabled:opacity-55",
         className
       )}
       placeholder={"•".repeat(length)}
@@ -222,7 +229,7 @@ export function SecretField({
   return (
     <div className={cn("flex min-w-0 max-w-full w-full flex-col gap-1.5", className)}>
       {label && <span className="font-mono text-[10px] font-medium uppercase tracking-[0.09em] text-[var(--text3)]">{label}</span>}
-      <div className="flex min-w-0 max-w-full w-full items-center gap-2 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)] pl-3 pr-1.5 py-1.5">
+      <div className="flex min-w-0 max-w-full w-full items-center gap-2 rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg1)] pl-3 pr-1.5 py-1.5">
         <code className="min-w-0 flex-1 truncate font-[family-name:var(--mono)] text-[12px] text-[var(--text)] select-all" title={revealed ? value : undefined}>
           {display}
         </code>

@@ -30,7 +30,7 @@ export function LimitsTab({ limits, onChange, onChangeTenant, errors }: LimitsTa
   const tenantEnabled = limits.tenantGovernance.enabled;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <SectionBanner
         title="Limits"
         definition="Hard boundaries that prevent memory exhaustion and buffer overflows. The backend rejects values outside the allowed ranges."
@@ -39,7 +39,7 @@ export function LimitsTab({ limits, onChange, onChangeTenant, errors }: LimitsTa
       </SectionBanner>
 
       <Panel title="In-memory caps" description="Safety buffers the SDK enforces inside each process.">
-        <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="min-w-0 grid gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
           <NumberField
             label="Max spans per trace"
             value={limits.maxSpansPerTrace}
@@ -114,7 +114,7 @@ export function LimitsTab({ limits, onChange, onChangeTenant, errors }: LimitsTa
                 MB
               </span>
             </div>
-            <div className="flex min-h-[18px] items-center gap-2">
+            <div className="min-w-0 flex min-h-[18px] items-center gap-2">
               <Toggle
                 id={autoId}
                 checked={isAutoMemory}

@@ -88,7 +88,7 @@ export default function AiKnowledgePage() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Artificial Intelligence"
         title="AI Knowledge"
@@ -104,8 +104,8 @@ export default function AiKnowledgePage() {
 
       {showUpload && (
         <Panel title="Add knowledge source" icon={Upload} tone="ai">
-          <div className="flex flex-col gap-4">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="min-w-0 flex flex-col gap-4">
+            <div className="min-w-0 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="flex flex-col gap-1.5">
                 <span className="text-[12px] font-medium text-[var(--text2)]">Title</span>
                 <input
@@ -137,7 +137,7 @@ export default function AiKnowledgePage() {
                 placeholder="Paste runbook or documentation content the AI should be able to reference…"
               />
             </label>
-            <div className="flex justify-end">
+            <div className="min-w-0 flex justify-end">
               <Button
                 variant="primary"
                 onClick={() => upload.mutate()}
@@ -159,7 +159,7 @@ export default function AiKnowledgePage() {
       )}
 
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg1)] p-2.5">
+      <div className="min-w-0 flex flex-wrap items-center gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg1)] p-2.5">
         <div className="relative min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--text3)]" />
           <input
@@ -167,7 +167,7 @@ export default function AiKnowledgePage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search knowledge…"
-            className="h-9 w-full rounded-[8px] border border-[var(--border)] bg-[var(--bg2)] pl-9 pr-3 text-sm text-[var(--text)] outline-none placeholder:text-[var(--text3)] focus:border-[var(--ai)]"
+            className="h-11 w-full rounded-[8px] border border-[var(--border2)] bg-[var(--bg2)] pl-9 pr-3 text-sm text-[var(--text)] outline-none placeholder:text-[var(--text3)] focus:border-[var(--ai)]"
           />
         </div>
         <SegmentedControl
@@ -216,11 +216,11 @@ export default function AiKnowledgePage() {
                     <Icon className="size-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
+                    <div className="min-w-0 flex items-center gap-2">
                       <span className="truncate text-[13.5px] font-medium text-[var(--text)]">{doc.title}</span>
                       <Pill tone="neutral">{meta.label}</Pill>
                     </div>
-                    <div className="mt-0.5 flex items-center gap-3 text-[11.5px] text-[var(--text3)]">
+                    <div className="min-w-0 mt-0.5 flex items-center gap-3 text-[11.5px] text-[var(--text3)]">
                       {doc.version !== undefined && <span>v{doc.version}</span>}
                       {doc.sizeBytes !== undefined && <span>{formatBytes(doc.sizeBytes)}</span>}
                       {doc.updatedAt && (

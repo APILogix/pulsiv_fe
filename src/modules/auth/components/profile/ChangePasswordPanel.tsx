@@ -80,10 +80,10 @@ export function ChangePasswordPanel() {
   };
 
   return (
-    <div className="flex w-full flex-col gap-6 text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 text-left">
       {/* Header */}
       <div>
-        <h1 className="text-[24px] font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-[28px]">
+        <h1 className="text-[length:var(--type-title)] font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-[length:var(--type-title)]">
           Password & Authentication
         </h1>
         <p className="mt-1 text-[13px] text-[var(--text2)]">
@@ -91,11 +91,11 @@ export function ChangePasswordPanel() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.2fr)_360px]">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.2fr)_360px]">
         {/* Main Password Form */}
         <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] shadow-xs">
           <div className="border-b border-[var(--border)] px-5 py-4 sm:px-6">
-            <h2 className="text-[15px] font-semibold text-[var(--text)]">
+            <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">
               Change Account Password
             </h2>
             <p className="mt-0.5 text-[13px] text-[var(--text3)]">
@@ -106,7 +106,7 @@ export function ChangePasswordPanel() {
           <form id="password-form" onSubmit={handleSubmit(onSubmit)} className="space-y-5 p-5 sm:p-6">
             {/* Current Password */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+              <div className="min-w-0 flex items-center justify-between">
                 <label htmlFor="current-password" className="text-[13px] font-medium text-[var(--text)]">
                   Current Password
                 </label>
@@ -172,7 +172,7 @@ export function ChangePasswordPanel() {
               {/* Password Strength Meter */}
               {newPassword && (
                 <div className="mt-2 space-y-1.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/60 p-3">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="min-w-0 flex items-center justify-between text-[11px]">
                     <span className="text-[var(--text3)]">Password Strength:</span>
                     <span className="font-mono font-medium text-[var(--text)]">{strengthMeta.label}</span>
                   </div>
@@ -211,13 +211,13 @@ export function ChangePasswordPanel() {
               </div>
 
               {passwordsMatch && (
-                <div className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--green)]">
+                <div className="min-w-0 flex items-center gap-1.5 text-[12px] font-medium text-[var(--green)]">
                   <CheckCircle2 className="size-3.5" />
                   Passwords match
                 </div>
               )}
               {passwordsMismatch && (
-                <div className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--amber)]">
+                <div className="min-w-0 flex items-center gap-1.5 text-[12px] font-medium text-[var(--amber)]">
                   <X className="size-3.5" />
                   Passwords do not match yet
                 </div>
@@ -227,7 +227,7 @@ export function ChangePasswordPanel() {
               )}
             </div>
 
-            <div className="flex justify-end pt-3">
+            <div className="min-w-0 flex justify-end pt-3">
               <Button
                 type="submit"
                 disabled={isPending || score < 3}
@@ -242,9 +242,9 @@ export function ChangePasswordPanel() {
         {/* Requirements & Best Practice Checklist Sidebar */}
         <aside className="flex flex-col gap-5">
           <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 shadow-xs">
-            <div className="flex items-center gap-2 border-b border-[var(--border)] pb-3">
+            <div className="min-w-0 flex items-center gap-2 border-b border-[var(--border)] pb-3">
               <ShieldCheck className="size-4 text-[var(--green)]" />
-              <h3 className="text-[14px] font-semibold text-[var(--text)]">
+              <h3 className="text-[length:var(--type-body)] font-semibold text-[var(--text)]">
                 Password Requirements
               </h3>
             </div>
@@ -269,9 +269,9 @@ export function ChangePasswordPanel() {
           </div>
 
           <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 shadow-xs">
-            <div className="flex items-center gap-2">
+            <div className="min-w-0 flex items-center gap-2">
               <KeyRound className="size-4 text-[var(--text3)]" />
-              <h3 className="text-[14px] font-semibold text-[var(--text)]">
+              <h3 className="text-[length:var(--type-body)] font-semibold text-[var(--text)]">
                 Security Recommendations
               </h3>
             </div>

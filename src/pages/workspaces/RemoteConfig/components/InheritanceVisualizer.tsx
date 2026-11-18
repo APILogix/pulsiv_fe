@@ -37,7 +37,7 @@ export function InheritanceVisualizer({ environmentName }: InheritanceVisualizer
       title="Inheritance"
       description="How the settings an SDK receives are layered, from built-in defaults up to this environment. Later layers override earlier ones."
     >
-      <div className="flex flex-col gap-5">
+      <div className="min-w-0 flex flex-col gap-5">
         <Notice tone="neutral" title="Preview">
           This view explains the layering model. It doesn't show this project's per-layer overrides yet.
         </Notice>

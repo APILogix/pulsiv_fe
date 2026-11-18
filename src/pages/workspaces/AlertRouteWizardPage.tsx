@@ -196,7 +196,7 @@ export default function AlertRouteWizardPage() {
 
       <div className={`${FOCUS_COLUMN} flex flex-col gap-6`}>
         <Panel title="Details">
-          <div className="flex flex-col gap-5">
+          <div className="min-w-0 flex flex-col gap-5">
             <DialogField label="Name" name="name" required>
               <input
                 id="name"
@@ -263,8 +263,8 @@ export default function AlertRouteWizardPage() {
             </>
           }
         >
-          <div className="flex flex-col gap-6">
-            <div role="group" aria-labelledby={CONNECTORS_LABEL_ID} className="flex flex-col gap-2">
+          <div className="min-w-0 flex flex-col gap-6">
+            <div role="group" aria-labelledby={CONNECTORS_LABEL_ID} className="min-w-0 flex flex-col gap-2">
               <p id={CONNECTORS_LABEL_ID} className="text-[13px] font-medium text-[var(--text2)]">
                 Connectors
                 <span aria-hidden="true" className="ml-0.5 text-[var(--text3)]">

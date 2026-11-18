@@ -41,13 +41,13 @@ function AsideFrame({
     <aside
       // Sticky so a long form column scrolls past a figure that stays put.
       // `min-h-fit` lets the panel grow instead of clipping on short screens.
-      className="sticky top-0 hidden h-[100dvh] min-h-fit flex-col justify-between gap-10 self-start border-r border-[var(--border)] bg-[var(--bg1)] px-12 py-10 lg:flex xl:px-16 xl:py-12"
+      className="sticky top-0 hidden h-[100dvh] min-h-fit flex-col justify-between gap-8 self-start border-r border-[var(--border)] bg-[var(--bg1)] px-12 py-10 lg:flex xl:px-16 xl:py-12"
       aria-label={label}
     >
       <Wordmark />
       {figure}
       <div className="max-w-[30rem]">
-        <h2 className="text-[40px] font-semibold leading-[1.04] tracking-[-0.035em] text-[var(--text)] xl:text-[46px]">
+        <h2 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.035em] text-[var(--text)] xl:text-[36px]">
           {title}
         </h2>
         <p className="mt-4 max-w-[42ch] text-[15px] leading-[1.6] text-[var(--text2)]">{children}</p>

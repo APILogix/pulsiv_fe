@@ -17,7 +17,7 @@ export default function EmailVerificationStatusPage() {
   const verified = Boolean(status?.verified ?? status?.email_verified ?? user?.email_verified);
 
   return (
-    <div className="flex max-w-[800px] flex-col gap-6">
+    <div className="min-w-0 flex max-w-[800px] flex-col gap-6">
       <div>
         <h1 className="text-xl font-semibold text-[var(--text)]">Email verification</h1>
         <p className="mt-1 text-sm text-[var(--text2)]">Manage the verification status of your account email.</p>

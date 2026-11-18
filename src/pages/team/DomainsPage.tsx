@@ -100,7 +100,7 @@ function safeJson(value: Record<string, unknown>) {
 
 function DetailsLoading({ label }: { label: string }) {
   return (
-    <div role="status" aria-label={label} className="flex flex-col gap-3">
+    <div role="status" aria-label={label} className="min-w-0 flex flex-col gap-3">
       {Array.from({ length: 3 }, (_, index) => (
         <span key={index} aria-hidden="true" className="loading-skeleton block h-8 w-full rounded-[4px]" />
       ))}
@@ -115,9 +115,9 @@ function DetailsLoading({ label }: { label: string }) {
  */
 function DnsCheckStatus({ domain }: { domain: string }) {
   return (
-    <div className="flex flex-col items-center gap-6 py-4 text-center">
+    <div className="min-w-0 flex flex-col items-center gap-6 py-4 text-center">
       <DomainVerificationAnimation isVerified={false} />
-      <div className="flex flex-col items-center gap-1.5">
+      <div className="min-w-0 flex flex-col items-center gap-1.5">
         <p className="text-[14px] font-semibold text-[var(--text)]">Checking DNS</p>
         <p className="max-w-[320px] text-[13px] leading-[1.6] text-[var(--text2)]">
           Looking up the TXT record for{" "}
@@ -501,7 +501,7 @@ export default function DomainsPage() {
                       </span>
                     </SheetCell>
                     <SheetCell align="right">
-                      <div className="flex items-center justify-end gap-1.5">
+                      <div className="min-w-0 flex items-center justify-end gap-1.5">
                         {!domain.isVerified && (
                           <UiButton variant="outline" size="sm" disabled={pending} onClick={() => verify(domain)}>
                             {isChecking && <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />}
@@ -572,7 +572,7 @@ export default function DomainsPage() {
             {verifyingDomain ? (
               <DnsCheckStatus domain={verifyingDomain} />
             ) : (
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_240px]">
+              <div className="min-w-0 grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_240px]">
                 <div className="flex min-w-0 flex-col gap-5">
                   {focusedRecord ? (
                     <>

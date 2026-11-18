@@ -50,7 +50,7 @@ export function ErrorDetailView({ errorId }: { errorId: string }) {
           </span>
         }
       />
-      <div className="flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         <OverviewSection detail={data} />
         <StackTraceSection detail={data} />
         <BreadcrumbsSection detail={data} />

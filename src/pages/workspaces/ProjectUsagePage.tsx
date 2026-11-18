@@ -190,7 +190,7 @@ export default function ProjectUsagePage() {
         title="Usage trend"
         description="Accepted events, requests, and errors across the selected range."
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0 flex flex-wrap items-center gap-2">
             <SegmentedControl
               value={usageRange}
               onChange={setUsageRange}
@@ -233,7 +233,7 @@ export default function ProjectUsagePage() {
 
       {monthly && (
         <Panel title="Plan consumption" description={`Billing month ${monthly.yearMonth}.`}>
-          <div className="flex flex-col gap-5">
+          <div className="min-w-0 flex flex-col gap-5">
             <Meter
               label="Events against plan allowance"
               used={monthly.totalEvents}

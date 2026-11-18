@@ -155,7 +155,7 @@ export function RelatedResources({ detail }: { detail: ObservabilityEventDetail 
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="min-w-0 flex flex-col gap-4">
       {groups.map((g) => {
         const meta = RELATED_META[g.kind];
         const Icon = meta.icon;
@@ -187,7 +187,7 @@ export function RelatedResources({ detail }: { detail: ObservabilityEventDetail 
                     {to ? (
                       <Link to={to} className="flex items-center gap-3 px-5 py-2.5 transition-colors hover:bg-[var(--bg2)] focus-visible:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand)]">{body}</Link>
                     ) : (
-                      <div className="flex items-center gap-3 px-5 py-2.5">{body}</div>
+                      <div className="min-w-0 flex items-center gap-3 px-5 py-2.5">{body}</div>
                     )}
                   </li>
                 );
@@ -208,7 +208,7 @@ export function AttributesPanels({ detail }: { detail: ObservabilityEventDetail 
   if (attrs.length === 0 && meta.length === 0) return null;
   return (
     <Panel title="Attributes" description="Custom attributes and SDK metadata sent with this event.">
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="min-w-0 grid gap-6 lg:grid-cols-2">
         <PairTable title="Custom attributes" rows={attrs} empty="None attached." />
         <PairTable title="SDK metadata" rows={meta} empty="None attached." />
       </div>
@@ -251,8 +251,8 @@ export function AIInvestigationPanel({ detail, resource, ask }: {
 
   return (
     <Panel title="AI analysis" description={`Ask the model about this ${noun} with its correlated telemetry as context.`}>
-      <div className="flex flex-col gap-4">
-        <div role="radiogroup" aria-label="Question type" className="flex flex-wrap gap-1.5">
+      <div className="min-w-0 flex flex-col gap-4">
+        <div role="radiogroup" aria-label="Question type" className="min-w-0 flex flex-wrap gap-1.5">
           {available.map((value) => (
             <button
               key={value}
@@ -282,7 +282,7 @@ export function AIInvestigationPanel({ detail, resource, ask }: {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder={`Optional: ask something specific about this ${noun}`}
-            className="h-9 min-w-0 flex-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)] px-3 text-[13px] text-[var(--text)] outline-none placeholder:text-[var(--text3)] focus:border-[var(--ai-d)]"
+            className="h-11 min-w-0 flex-1 rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg2)] px-3 text-[13px] text-[var(--text)] outline-none placeholder:text-[var(--text3)] focus:border-[var(--ai-d)]"
           />
           <button type="submit" className={aiButtonClass} disabled={loading}>
             <Sparkles className="size-3.5" aria-hidden="true" />
@@ -306,7 +306,7 @@ export function AIInvestigationPanel({ detail, resource, ask }: {
             />
             {findings.length > 0 && (
               <div>
-                <h3 className="text-[13px] font-medium text-[var(--text)]">Observations</h3>
+                <h3 className="text-[length:var(--type-body)] font-medium text-[var(--text)]">Observations</h3>
                 <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-[13px] leading-[1.6] text-[var(--text2)]">
                   {findings.map((f) => <li key={f}>{f}</li>)}
                 </ul>
@@ -315,7 +315,7 @@ export function AIInvestigationPanel({ detail, resource, ask }: {
           </>
         ) : facts.length > 0 ? (
           <div>
-            <h3 className="text-[12px] text-[var(--text3)]">Context the model will read</h3>
+            <h3 className="text-[length:var(--type-body)] text-[var(--text3)]">Context the model will read</h3>
             <ul className="mt-1.5 flex flex-col gap-1 font-[family-name:var(--mono)] text-[12px] text-[var(--text2)]">
               {facts.slice(0, 8).map((f) => <li key={f} className="truncate" title={f}>{f}</li>)}
             </ul>

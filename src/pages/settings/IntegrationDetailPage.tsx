@@ -150,7 +150,7 @@ export default function IntegrationDetailPage() {
 
   if (!i) {
     return (
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         <PageHero
           eyebrow="Connectors"
           title="Integration not found"
@@ -307,12 +307,12 @@ export default function IntegrationDetailPage() {
           <RowStack>
             {testRuns.map((run) => (
               <Row key={run.id} className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
+                <div className="min-w-0 flex items-center gap-2.5">
                   <Pill tone={HEALTHY_TEST_STATUSES.has(run.status) ? "green" : "red"} dot>
                     {run.status}
                   </Pill>
                 </div>
-                <div className="flex items-center gap-5 text-[12.5px]">
+                <div className="min-w-0 flex items-center gap-5 text-[12.5px]">
                   <span className="font-[family-name:var(--mono)] tabular-nums text-[var(--text2)]">
                     {run.durationMs ? formatLatency(run.durationMs) : "-"}
                   </span>
@@ -351,7 +351,7 @@ export default function IntegrationDetailPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow={`${i.type} connector`}
         title={i.name}

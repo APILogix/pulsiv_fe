@@ -76,7 +76,7 @@ function HourlyBars({ hours, peakHour }: { hours: Array<{ hour: number; eventCou
       <div
         role="img"
         aria-label={`${formatNumber(total)} events today. Busiest hour ${hourLabel(peakHour)} with ${formatNumber(byHour[peakHour] ?? 0)} events.`}
-        className="relative flex h-32 items-end gap-[3px] border-b border-[var(--border)]"
+        className="min-w-0 relative flex h-32 items-end gap-[3px] border-b border-[var(--border)]"
         onPointerLeave={() => setHoverHour(null)}
       >
         {byHour.map((value, hour) => {
@@ -86,7 +86,7 @@ function HourlyBars({ hours, peakHour }: { hours: Array<{ hour: number; eventCou
             <div
               key={hour}
               onPointerEnter={() => setHoverHour(hour)}
-              className="flex h-full flex-1 cursor-crosshair items-end"
+              className="min-w-0 flex h-full flex-1 cursor-crosshair items-end"
             >
               <div
                 className={cn(
@@ -129,7 +129,7 @@ function Breakdown({ data, emptyLabel }: { data: Record<string, number>; emptyLa
         const label = key.replace(/_/g, " ");
         return (
           <li key={key} className="group flex flex-col gap-1.5" title={`${label}: ${formatNumber(value)} events`}>
-            <div className="flex items-baseline justify-between gap-3">
+            <div className="min-w-0 flex items-baseline justify-between gap-3">
               <span className="truncate text-[13px] text-[var(--text2)] first-letter:uppercase group-hover:text-[var(--text)]">
                 {label}
               </span>
@@ -275,7 +275,7 @@ export default function ProjectOverviewPage() {
 
       <Readouts cells={readouts} label="Today" />
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="min-w-0 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <Panel
           title="Hourly ingestion"
           description={`Events per hour today, in ${details.timezone}.`}
@@ -297,7 +297,7 @@ export default function ProjectOverviewPage() {
 
         <Panel title="Daily trend" description="Events per day and the change from the day before.">
           {trend.length > 1 ? (
-            <div className="flex flex-col gap-4">
+            <div className="min-w-0 flex flex-col gap-4">
               <Sparkline
                 data={trend}
                 labels={dailyTrend.map((point) => point.date)}
@@ -329,7 +329,7 @@ export default function ProjectOverviewPage() {
         </Panel>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Panel title="By category" description="Share of today's events, by category.">
           <Breakdown data={usage.categoryBreakdown} emptyLabel="No categorised events today." />
         </Panel>
@@ -338,7 +338,7 @@ export default function ProjectOverviewPage() {
         </Panel>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Panel
           title="Ingestion"
           description="Telemetry this project accepts from its SDKs."

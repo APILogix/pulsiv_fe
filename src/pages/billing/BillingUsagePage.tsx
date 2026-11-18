@@ -95,14 +95,14 @@ function buildHeatmapRows(activity: { date: string; events: number }[]) {
 
 function UsageSkeleton() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <Panel title="Usage" icon={LineChart}>
-        <div className="flex flex-col gap-3">
+        <div className="min-w-0 flex flex-col gap-3">
           <Skeleton className="h-7 w-48" />
           <Skeleton className="h-4 w-72" />
         </div>
       </Panel>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="min-w-0 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {SKELETON_KEYS.map((key) => (
           <Skeleton key={key} className="h-[132px] w-full rounded-[14px]" />
         ))}
@@ -140,7 +140,7 @@ export default function BillingUsagePage() {
 
   if (!currentUsage || !dailyUsage || !limits) {
     return (
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         <PageHero
           eyebrow="Consumption"
           title="Usage"
@@ -198,7 +198,7 @@ export default function BillingUsagePage() {
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Consumption"
         title="Usage"
@@ -208,7 +208,7 @@ export default function BillingUsagePage() {
         <HeroFacts facts={facts} />
       </PageHero>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="min-w-0 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Telemetry today"
           value={formatCompact(todayEvents)}
@@ -241,7 +241,7 @@ export default function BillingUsagePage() {
         />
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_324px]">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_324px]">
         <Panel
           title="Credits & volume over time"
           description="Daily credit consumption and telemetry volume for this organization."
@@ -254,7 +254,7 @@ export default function BillingUsagePage() {
         </Panel>
 
         <Panel title="Cycle consumption" description="Monthly credit quota burned so far." icon={Gauge}>
-          <div className="flex flex-col items-center gap-4">
+          <div className="min-w-0 flex flex-col items-center gap-4">
             <Ring
               value={Math.min(monthToDateEvents, eventCeiling)}
               max={eventCeiling}
@@ -263,19 +263,19 @@ export default function BillingUsagePage() {
               sublabel="of base quota"
             />
             <dl className="w-full">
-              <div className="flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
+              <div className="min-w-0 flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
                 <dt className="text-[12.5px] text-[var(--text2)]">Credits used</dt>
                 <dd className="font-[family-name:var(--mono)] text-[12.5px] font-semibold tabular-nums text-[var(--text)]">
                   {formatNumber(monthToDateEvents)}
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
+              <div className="min-w-0 flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
                 <dt className="text-[12.5px] text-[var(--text2)]">Credits remaining</dt>
                 <dd className="font-[family-name:var(--mono)] text-[12.5px] font-semibold tabular-nums text-[var(--text)]">
                   {formatNumber(remainingEvents)}
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
+              <div className="min-w-0 flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
                 <dt className="text-[12.5px] text-[var(--text2)]">Base credit cap</dt>
                 <dd className="font-[family-name:var(--mono)] text-[12.5px] font-semibold tabular-nums text-[var(--text)]">
                   {formatCompact(eventCeiling)}
@@ -286,13 +286,13 @@ export default function BillingUsagePage() {
         </Panel>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
         <Panel
           title="Metered dimensions"
           description="Resource counts against the ceilings granted by this plan."
           icon={Gauge}
         >
-          <div className="flex flex-col gap-5">
+          <div className="min-w-0 flex flex-col gap-5">
             <Meter
               label="Monthly billable credits"
               used={monthToDateEvents}
@@ -330,7 +330,7 @@ export default function BillingUsagePage() {
           </div>
         </Panel>
 
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           <Panel
             title="Activity calendar"
             description="Last 12 weeks of ingestion, day by day."
@@ -341,7 +341,7 @@ export default function BillingUsagePage() {
 
           <Panel title="Forecast" description="Where this cycle lands at the current run rate." icon={TrendingUp}>
             <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-1">
+              <div className="min-w-0 flex flex-col gap-1">
                 <dt className="text-[12px] text-[var(--text3)]">
                   Projected total credits
                 </dt>
@@ -349,7 +349,7 @@ export default function BillingUsagePage() {
                   {formatNumber(projectedMonthEnd)}
                 </dd>
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="min-w-0 flex flex-col gap-1">
                 <dt className="text-[12px] text-[var(--text3)]">
                   Daily run rate
                 </dt>

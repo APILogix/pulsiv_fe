@@ -148,7 +148,7 @@ function VersionsTab({
             return (
               <SheetListItem key={version.id} className="items-start">
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="min-w-0 flex flex-wrap items-center gap-2">
                     <span className="font-[family-name:var(--mono)] text-[13px] font-medium tabular-nums text-[var(--text)]">
                       #{version.revision}
                     </span>
@@ -268,7 +268,7 @@ function ResolveTab({
   };
 
   return (
-    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
+    <div className="min-w-0 grid grid-cols-1 items-start gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
       <Panel
         title="Payload simulator"
         description="Compile the payload a running SDK receives for an environment and platform."
@@ -542,7 +542,7 @@ function RemoteConfigPageContent() {
       {configs.length === 0 ? (
         <RemoteConfigEmptyState environmentName={envName} onResetScope={() => setEnvironmentId("")} />
       ) : (
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-8">
+        <div className="min-w-0 grid grid-cols-1 items-start gap-6 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-8">
           <RemoteConfigNav
             activeSection={activeSection}
             onSelectSection={setActiveSection}

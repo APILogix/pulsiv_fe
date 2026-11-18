@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import clsx from 'clsx';
+import { Sheet, SheetContent, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 
 import {
   mainNavigation,
@@ -47,6 +48,16 @@ function getDynamicChildren(
 export function AppDualSidebar() {
   const { setHasInnerItems, isFlyoutOpen, setIsFlyoutOpen } = useSidebarStore();
   const location = useLocation();
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const menuTrigger = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767px)');
+    const update = () => { setMobile(media.matches); if (!media.matches) setMobileOpen(false); };
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
   const [hasMounted, setHasMounted] = useState(false);
   useEffect(() => {
     setHasMounted(true);
@@ -175,7 +186,8 @@ export function AppDualSidebar() {
 
   useEffect(() => {
     const handleToggleMobileSidebar = () => {
-      setIsFlyoutOpen((prev) => !prev);
+      menuTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setMobileOpen((prev) => !prev);
     };
 
     window.addEventListener('toggle-mobile-sidebar', handleToggleMobileSidebar);
@@ -238,7 +250,7 @@ export function AppDualSidebar() {
     [groupedItems.length, navItemsToRender],
   );
 
-  return (
+  const navigation = (
     <>
       <PrimaryRail
         activeRailItem={activeRailItem}
@@ -249,17 +261,17 @@ export function AppDualSidebar() {
         ref={flyoutRef}
         className={clsx(
           'flyout-container font-sans bg-[var(--sidebar)] border-r border-[var(--border)] flex flex-col z-[90] overflow-hidden whitespace-nowrap relative shrink-0 motion-reduce:transition-none',
-          hasMounted && 'transition-[width,opacity] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
-          isEffectiveFlyoutOpen ? 'w-[var(--flyout-width)] opacity-100' : 'w-0 opacity-0 border-r-0',
+          hasMounted && 'transition-opacity duration-200 ease-out',
+          (mobile || isEffectiveFlyoutOpen) ? 'w-[var(--flyout-width)] opacity-100' : 'w-0 opacity-0 border-r-0',
         )}
-        aria-hidden={!isEffectiveFlyoutOpen}
+        aria-hidden={!(mobile || isEffectiveFlyoutOpen)}
         // `inert` (React 19) removes the collapsed flyout from the tab order and
         // the accessibility tree. Without it, `aria-hidden` alone would leave
         // focusable links inside a hidden region — a WCAG failure, and the
         // reason a collapsed sidebar used to swallow Tab presses.
-        inert={!isEffectiveFlyoutOpen}
+        inert={!(mobile || isEffectiveFlyoutOpen)}
       >
-        <div className="h-[var(--header-height)] flex items-center justify-between gap-2 px-4 border-b border-[var(--border)] shrink-0">
+        <div className="h-[var(--header-height)] flex items-center justify-between gap-2 px-4 pr-12 border-b border-[var(--border)] shrink-0">
           <div className="min-w-0">
             {flyoutContext && (
               <span className="block text-[11px] leading-4 text-[var(--text3)]">
@@ -310,9 +322,7 @@ export function AppDualSidebar() {
                     className={clsx('nav-group-children', expanded && 'open')}
                     inert={!expanded}
                   >
-                    {/* Single grid child — the accordion animates
-                        `grid-template-rows: 0fr → 1fr` on the parent, so the
-                        open height always equals the real content height. */}
+                    {/* Collapsed groups leave the tab order via inert. */}
                     <ul className="nav-group-rows flex flex-col gap-px pt-0.5">
                       {items.map((child) => {
                         const Icon = child.icon;
@@ -385,5 +395,18 @@ export function AppDualSidebar() {
         {navItemsToRender.length > 0 && <QuotaCardWidget />}
       </div>
     </>
+  );
+  if (!mobile) return navigation;
+  return (
+    <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+      <SheetContent side="left" className="mobile-navigation !w-[296px] !max-w-[calc(100vw-24px)] flex-row gap-0 p-0" onCloseAutoFocus={(event) => {
+        event.preventDefault();
+        if (menuTrigger.current?.getClientRects().length) menuTrigger.current.focus();
+      }}>
+        <SheetTitle className="sr-only">Application navigation</SheetTitle>
+        <SheetDescription className="sr-only">Choose a workspace or section, then a page.</SheetDescription>
+        {navigation}
+      </SheetContent>
+    </Sheet>
   );
 }

@@ -85,7 +85,7 @@ function getBusinessBoard() {
 
 function TenantDetail({ x }: { x: Tenant }) {
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="min-w-0 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         <Facts
           items={[
@@ -192,7 +192,7 @@ export default function BusinessMetrics() {
         />
       </Panel>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="min-w-0 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Panel title="SDK versions" meta="Share of tenants">
           <SplitBar label="Tenants by SDK version" format={(v) => `${v}%`} segments={versions} />
         </Panel>
@@ -212,7 +212,7 @@ export default function BusinessMetrics() {
           <ul className="flex flex-col" aria-label="Feature adoption by share of active tenants">
             {features.map((f) => (
               <li key={f.label} className="border-t border-[var(--border)] py-2.5 first:border-t-0">
-                <div className="flex items-baseline justify-between gap-3 text-[13px]">
+                <div className="min-w-0 flex items-baseline justify-between gap-3 text-[13px]">
                   <span className="text-[var(--text2)]">{f.label}</span>
                   <span className="font-mono text-[var(--text)]">{f.value}%</span>
                 </div>

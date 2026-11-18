@@ -185,7 +185,7 @@ export function SpanTreeWaterfall({
     <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]">
       {/* Missing Parent Warning Alert Banner (if applicable) */}
       {hasMissingParents && (
-        <div className="flex items-center gap-2.5 border-b border-[var(--amber)]/30 bg-[var(--amber-bg)]/40 px-5 py-3 text-[12px] text-[var(--amber)]">
+        <div className="min-w-0 flex items-center gap-2.5 border-b border-[var(--amber)]/30 bg-[var(--amber-bg)]/40 px-5 py-3 text-[12px] text-[var(--amber)]">
           <AlertCircle className="size-4 shrink-0 text-[var(--amber)]" />
           <span>
             <strong>Missing Parent Detected:</strong> One or more spans reference a parent span ID not present in this trace batch. These spans have been safely attached as top-level operations.
@@ -195,10 +195,10 @@ export function SpanTreeWaterfall({
 
       {/* Explanatory UX Guidance Banner for Developers / Junior Devs */}
       {showExplanation && (
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] bg-[var(--bg2)]/40 px-5 py-3.5 text-[12px]">
-          <div className="flex items-start gap-2.5">
+        <div className="min-w-0 flex items-start justify-between gap-4 border-b border-[var(--border)] bg-[var(--bg2)]/40 px-5 py-3.5 text-[12px]">
+          <div className="min-w-0 flex items-start gap-2.5">
             <Info className="size-4 shrink-0 text-[var(--brand)] mt-0.5" />
-            <div className="flex flex-col gap-1 leading-relaxed text-[var(--text2)]">
+            <div className="min-w-0 flex flex-col gap-1 leading-relaxed text-[var(--text2)]">
               <span className="font-semibold text-[var(--text)]">
                 Understanding the Trace Timeline & Internal Calculation Time:
               </span>
@@ -227,14 +227,14 @@ export function SpanTreeWaterfall({
       {/* Trace Execution Time Attribution Bar */}
       {executionBreakdown && (
         <div className="border-b border-[var(--border)] bg-[var(--bg2)]/50 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-2">
+          <div className="min-w-0 flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div className="min-w-0 flex items-center gap-2">
               <SlidersHorizontal className="size-4 text-[var(--brand)]" />
               <span className="font-[family-name:var(--mono)] text-[11px] font-semibold text-[var(--text)]">
                 Trace Execution Time Attribution
               </span>
             </div>
-            <div className="flex items-center gap-2 text-[11.5px]">
+            <div className="min-w-0 flex items-center gap-2 text-[11.5px]">
               <span className="text-[var(--text3)]">Total Duration:</span>
               <strong className="font-[family-name:var(--mono)] font-semibold text-[var(--text)]">
                 {formatDurationMs(executionBreakdown.totalDurationMs)}
@@ -243,7 +243,7 @@ export function SpanTreeWaterfall({
           </div>
 
           {/* Segmented Stacked Progress Bar */}
-          <div className="relative h-4 w-full overflow-hidden rounded-full bg-[var(--bg3)] flex shadow-inner">
+          <div className="min-w-0 relative h-4 w-full overflow-hidden rounded-full bg-[var(--bg3)] flex shadow-inner">
             {executionBreakdown.internalComputeMs > 0 && (
               <div
                 style={{ width: `${Math.max(1, executionBreakdown.internalComputePercent)}%` }}
@@ -275,15 +275,15 @@ export function SpanTreeWaterfall({
           </div>
 
           {/* Legend Pills */}
-          <div className="flex flex-wrap items-center gap-4 mt-3 text-[11.5px]">
-            <div className="flex items-center gap-1.5">
+          <div className="min-w-0 flex flex-wrap items-center gap-4 mt-3 text-[11.5px]">
+            <div className="min-w-0 flex items-center gap-1.5">
               <span className="size-2.5 rounded-full bg-[var(--violet)]" />
               <span className="font-medium text-[var(--text)]">Internal Calculation:</span>
               <span className="font-[family-name:var(--mono)] font-semibold text-[var(--violet)]">
                 {formatDurationMs(executionBreakdown.internalComputeMs)} ({formatPercent(executionBreakdown.internalComputePercent)})
               </span>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="min-w-0 flex items-center gap-1.5">
               <span className="size-2.5 rounded-full bg-[var(--amber)]" />
               <span className="font-medium text-[var(--text)]">Database Calls:</span>
               <span className="font-[family-name:var(--mono)] font-semibold text-[var(--amber)]">
@@ -294,7 +294,7 @@ export function SpanTreeWaterfall({
               </span>
             </div>
             {executionBreakdown.httpMs > 0 && (
-              <div className="flex items-center gap-1.5">
+              <div className="min-w-0 flex items-center gap-1.5">
                 <span className="size-2.5 rounded-full bg-[var(--blue)]" />
                 <span className="font-medium text-[var(--text)]">External HTTP:</span>
                 <span className="font-[family-name:var(--mono)] font-semibold text-[var(--blue)]">
@@ -303,7 +303,7 @@ export function SpanTreeWaterfall({
               </div>
             )}
             {executionBreakdown.cacheMs > 0 && (
-              <div className="flex items-center gap-1.5">
+              <div className="min-w-0 flex items-center gap-1.5">
                 <span className="size-2.5 rounded-full bg-[var(--text2)]" />
                 <span className="font-medium text-[var(--text)]">Cache:</span>
                 <span className="font-[family-name:var(--mono)] font-semibold text-[var(--text2)]">
@@ -316,8 +316,8 @@ export function SpanTreeWaterfall({
       )}
 
       {/* Waterfall Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] p-5">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="min-w-0 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] p-5">
+        <div className="min-w-0 flex flex-wrap items-center gap-3">
           {/* Search box */}
           <div className="relative min-w-[240px]">
             <Search className="absolute left-3 top-2.5 size-3.5 text-[var(--text3)]" />
@@ -326,7 +326,7 @@ export function SpanTreeWaterfall({
               placeholder="Search spans by name, ID, service…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-9 w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] pl-9 pr-8 font-[family-name:var(--mono)] text-[12px] text-[var(--text)] placeholder-[var(--text3)] outline-none focus:border-[var(--brand)] transition-colors"
+              className="h-11 w-full rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg)] pl-9 pr-8 font-[family-name:var(--mono)] text-[12px] text-[var(--text)] placeholder-[var(--text3)] outline-none focus:border-[var(--brand)] transition-colors"
             />
             {searchQuery && (
               <button
@@ -340,7 +340,7 @@ export function SpanTreeWaterfall({
           </div>
 
           {/* Kind filters */}
-          <div className="flex items-center gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-1">
+          <div className="min-w-0 flex items-center gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-1">
             {[
               { id: "all", label: "All Spans" },
               { id: "db", label: "Database" },
@@ -398,7 +398,7 @@ export function SpanTreeWaterfall({
         </div>
 
         {/* Tree controls */}
-        <div className="flex items-center gap-2">
+        <div className="min-w-0 flex items-center gap-2">
           <Button variant="ghost" className="h-8 text-[11.5px] px-2.5 font-medium" onClick={expandAll}>
             Expand All
           </Button>
@@ -412,10 +412,10 @@ export function SpanTreeWaterfall({
       <div className="relative w-full overflow-x-auto">
         <div className="min-w-[840px] w-full">
           {/* Time axis header — 3 Columns: Span Hierarchy, Timeline Bar, Duration */}
-          <div className="grid grid-cols-[minmax(320px,420px)_1fr_130px] items-center border-b border-[var(--border)] bg-[var(--bg2)]/60 text-[10.5px] font-[family-name:var(--mono)] text-[var(--text3)]">
+          <div className="min-w-0 grid grid-cols-[minmax(320px,420px)_1fr_130px] items-center border-b border-[var(--border)] bg-[var(--bg2)]/60 text-[10.5px] font-[family-name:var(--mono)] text-[var(--text3)]">
             <div className="px-5 py-3 font-semibold">Span Hierarchy</div>
             <div className="relative min-w-0 px-3 py-3">
-              <div className="flex justify-between">
+              <div className="min-w-0 flex justify-between">
                 {timeTicks.map((t, i) => (
                   <span key={i} className="tabular-nums font-medium">
                     {formatDurationMs(t)}
@@ -543,7 +543,7 @@ export function SpanTreeWaterfall({
                       {/* Column 2: Timeline Waterfall Bar */}
                       <div className="relative min-w-0 h-full flex items-center px-3 py-2 overflow-hidden">
                         {/* Background vertical guide lines */}
-                        <div className="pointer-events-none absolute inset-0 flex justify-between opacity-15">
+                        <div className="min-w-0 pointer-events-none absolute inset-0 flex justify-between opacity-15">
                           <div className="h-full w-px bg-[var(--border)]" />
                           <div className="h-full w-px bg-[var(--border)]" />
                           <div className="h-full w-px bg-[var(--border)]" />
@@ -553,7 +553,7 @@ export function SpanTreeWaterfall({
 
                         {/* Waterfall Bar wrapper */}
                         <div
-                          className="relative flex h-4 items-center"
+                          className="min-w-0 relative flex h-4 items-center"
                           style={{
                             left: `${node.offsetPercent}%`,
                             width: `${node.widthPercent}%`,
@@ -609,7 +609,7 @@ export function SpanTreeWaterfall({
                     {showGaps && gapAfter && (
                       <div
                         key={gapAfter.id}
-                        className="grid grid-cols-[minmax(320px,420px)_1fr_130px] items-center bg-[var(--violet-bg)]/20 border-y border-dashed border-[var(--violet)]/35 py-1.5 select-none transition-colors"
+                        className="min-w-0 grid grid-cols-[minmax(320px,420px)_1fr_130px] items-center bg-[var(--violet-bg)]/20 border-y border-dashed border-[var(--violet)]/35 py-1.5 select-none transition-colors"
                       >
                         {/* Column 1: Gap Info */}
                         <div
@@ -631,7 +631,7 @@ export function SpanTreeWaterfall({
                         {/* Column 2: Gap Timeline Bar */}
                         <div className="relative min-w-0 h-full flex items-center px-3 py-1 overflow-hidden">
                           <div
-                            className="relative flex h-3.5 items-center"
+                            className="min-w-0 relative flex h-3.5 items-center"
                             style={{
                               left: `${gapAfter.offsetPercent}%`,
                               width: `${gapAfter.widthPercent}%`,

@@ -21,7 +21,7 @@ import {
  * need attention (warning, error, AI) tint the hairline. All styling is in
  * `src/styles/toast.css`, scoped under `.pulse-toaster`.
  *
- * Both Sentinel themes are dark, so the sonner theme is pinned to `dark`.
+ * Sonner follows the resolved appearance; portals inherit the document tokens.
  */
 const glyph = 'size-4 stroke-[2]';
 

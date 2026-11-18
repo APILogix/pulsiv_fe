@@ -50,7 +50,7 @@ const PROVIDERS = [
 
 function LinkedAccountsSkeleton() {
   return (
-    <div className="flex w-full flex-col gap-6 animate-pulse text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 animate-pulse text-left">
       <div className="space-y-2">
         <Skeleton className="h-8 w-64 bg-[var(--bg2)]" />
         <Skeleton className="h-4 w-96 bg-[var(--bg2)]" />
@@ -58,8 +58,8 @@ function LinkedAccountsSkeleton() {
 
       <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] divide-y divide-[var(--border)]">
         {[1, 2].map((i) => (
-          <div key={i} className="p-5 flex items-center justify-between">
-            <div className="flex items-center gap-3">
+          <div key={i} className="min-w-0 p-5 flex items-center justify-between">
+            <div className="min-w-0 flex items-center gap-3">
               <Skeleton className="h-10 w-10 rounded-full bg-[var(--bg2)]" />
               <div className="space-y-2">
                 <Skeleton className="h-4 w-32 bg-[var(--bg2)]" />
@@ -134,11 +134,11 @@ export function LinkedAccountsPanel() {
   }
 
   return (
-    <div className="flex w-full flex-col gap-6 text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 text-left">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[var(--border)]">
+      <div className="min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[var(--border)]">
         <div>
-          <h1 className="text-[20px] font-semibold text-[var(--text)] tracking-tight">
+          <h1 className="text-[length:var(--type-title)] font-semibold text-[var(--text)] tracking-tight">
             Linked Accounts
           </h1>
           <p className="text-[13px] text-[var(--text2)] max-w-2xl leading-relaxed mt-1">
@@ -149,9 +149,9 @@ export function LinkedAccountsPanel() {
 
       {/* Provider List */}
       <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] overflow-hidden">
-        <div className="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
+        <div className="min-w-0 px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
           <div>
-            <h2 className="text-[14px] font-semibold text-[var(--text)]">
+            <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">
               OAuth Identity Providers
             </h2>
             <p className="text-[12px] text-[var(--text2)] mt-0.5">
@@ -168,14 +168,14 @@ export function LinkedAccountsPanel() {
             return (
               <div
                 key={id}
-                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--bg2)]/30 transition-colors"
+                className="min-w-0 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--bg2)]/30 transition-colors"
               >
                 <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-[var(--radius-md)] bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                  <div className="min-w-0 w-10 h-10 rounded-[var(--radius-md)] bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center shrink-0">
                     <Icon size={20} />
                   </div>
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
+                    <div className="min-w-0 flex items-center gap-2 flex-wrap">
                       <span className="text-[14px] font-medium text-[var(--text)]">{label}</span>
                       {isConnected ? (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[var(--green)]/10 text-[var(--green)] border border-[var(--green)]/20">
@@ -191,7 +191,7 @@ export function LinkedAccountsPanel() {
                       {description}
                     </p>
                     {identity && (
-                      <div className="flex items-center gap-2 text-[11px] text-[var(--text3)] mt-1 tabular-nums">
+                      <div className="min-w-0 flex items-center gap-2 text-[11px] text-[var(--text3)] mt-1 tabular-nums">
                         <span>Connected on {new Date(identity.linked_at).toLocaleDateString()}</span>
                         {identity.provider_user_id && (
                           <>
@@ -204,7 +204,7 @@ export function LinkedAccountsPanel() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                <div className="min-w-0 flex items-center gap-2 self-end sm:self-auto shrink-0">
                   {isConnected ? (
                     <Button
                       variant="outline"
@@ -238,7 +238,7 @@ export function LinkedAccountsPanel() {
       </div>
 
       {/* Enterprise SSO Callout */}
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 flex items-start gap-3.5">
+      <div className="min-w-0 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 flex items-start gap-3.5">
         <Building2 size={18} className="text-[var(--brand)] shrink-0 mt-0.5" />
         <div className="space-y-1 text-[12px] text-[var(--text2)] leading-relaxed">
           <p className="font-medium text-[var(--text)] text-[13px]">

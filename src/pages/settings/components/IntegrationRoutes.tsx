@@ -107,7 +107,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <Panel
         title="Add a routing rule"
         description="Rules narrow which events reach this connector. Leave a filter on any to match everything."
@@ -120,7 +120,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
             </Notice>
           )}
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <Field label="Event type" hint="Use * to match every event.">
               <input
                 name="eventType"
@@ -162,7 +162,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
             )}
           </div>
 
-          <div className="flex items-center border-t border-[var(--border)] pt-4">
+          <div className="min-w-0 flex items-center border-t border-[var(--border)] pt-4">
             <SubmitButton>
               <Plus className="size-4" aria-hidden="true" />
               Add rule

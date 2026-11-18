@@ -40,7 +40,7 @@ const AI_ITEMS = mainNavigation.filter((item) => AI_ZONE.has(item.label));
 const ADMIN_ITEMS = mainNavigation.filter((item) => ADMIN_ZONE.has(item.label));
 
 const ROW_CLASSES =
-  'rail-item relative size-10 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)]';
+  'rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)]';
 
 function ActiveMarker() {
   return (
@@ -49,7 +49,7 @@ function ActiveMarker() {
       transition={SPRING.layout}
       aria-hidden="true"
       className="absolute top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[var(--brand)]"
-      style={{ left: 'calc(-1 * (var(--rail-width) - 40px) / 2)' }}
+      style={{ left: 'calc(-1 * (var(--rail-width) - 44px) / 2)' }}
     />
   );
 }
@@ -144,11 +144,11 @@ export function PrimaryRail({ activeRailItem, handleRailClick }: PrimaryRailProp
         onPointerEnter={() => prefetchRoute(dashboardPath)}
         className="flex h-[var(--header-height)] w-full shrink-0 items-center justify-center border-b border-[var(--border)] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--border2)]"
       >
-        <LynkTraceLogo size={28} animate={true} />
+        <LynkTraceLogo size={28} animate={false} />
       </Link>
 
       {/* No overflow clipping here: rail tooltips render outside the rail. */}
-      <div className="flex w-full grow flex-col items-center py-3">
+      <div className="flex w-full grow min-h-0 overflow-y-auto flex-col items-center py-3">
         <ul className="flex flex-col items-center gap-1">{PRODUCT_ITEMS.map(renderItem)}</ul>
 
         {AI_ITEMS.length > 0 && (

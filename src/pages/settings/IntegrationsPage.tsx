@@ -58,7 +58,7 @@ function ConnectorTile({ type }: { type: string }) {
 }
 
 function CardGrid({ children }: { children: React.ReactNode }) {
-  return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">{children}</div>;
+  return <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">{children}</div>;
 }
 
 function GridSkeleton() {
@@ -88,21 +88,21 @@ function ConnectedConnectorCard({
 }) {
   return (
     <ConnectorCardShell>
-      <div className="flex flex-col gap-3">
-        <div className="flex items-start justify-between gap-3">
+      <div className="min-w-0 flex flex-col gap-3">
+        <div className="min-w-0 flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
             <ConnectorTile type={connector.type} />
             <div className="min-w-0">
               <p className="font-[family-name:var(--mono)] text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[var(--text3)]">
                 {connector.type}
               </p>
-              <h3 className="mt-1 truncate text-[14px] font-semibold text-[var(--text)]">{connector.name}</h3>
+              <h3 className="mt-1 truncate text-[length:var(--type-body)] font-semibold text-[var(--text)]">{connector.name}</h3>
             </div>
           </div>
           <StatusBadge status={connector.status} />
         </div>
         <dl className="flex flex-col gap-1.5 border-t border-[var(--border)] pt-3 text-[12.5px]">
-          <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0 flex items-center justify-between gap-3">
             <dt className="text-[var(--text3)]">Last delivery</dt>
             <dd>
               {connector.health?.lastSuccessfulDeliveryAt ? (
@@ -112,7 +112,7 @@ function ConnectedConnectorCard({
               )}
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0 flex items-center justify-between gap-3">
             <dt className="text-[var(--text3)]">Connected</dt>
             <dd>
               <Timestamp value={connector.createdAt} />
@@ -138,15 +138,15 @@ function CatalogConnectorCard({
 }) {
   return (
     <ConnectorCardShell>
-      <div className="flex flex-col gap-3">
-        <div className="flex items-start justify-between gap-3">
+      <div className="min-w-0 flex flex-col gap-3">
+        <div className="min-w-0 flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
             <ConnectorTile type={connectorType.type} />
             <div className="min-w-0">
               <p className="font-[family-name:var(--mono)] text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[var(--text3)]">
                 {connectorType.type}
               </p>
-              <h3 className="mt-1 truncate text-[14px] font-semibold text-[var(--text)]">{connectorType.displayName}</h3>
+              <h3 className="mt-1 truncate text-[length:var(--type-body)] font-semibold text-[var(--text)]">{connectorType.displayName}</h3>
             </div>
           </div>
           <Pill tone="neutral">Available</Pill>
@@ -229,7 +229,7 @@ export default function IntegrationsPage() {
   if (selectedType) {
     const SelectedGlyph = glyphFor(selectedType.type);
     return (
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         <PageHero
           eyebrow="Connectors"
           title={`Connect ${selectedType.displayName}`}
@@ -278,7 +278,7 @@ export default function IntegrationsPage() {
                 </Field>
               ))}
 
-              <div className="flex items-center gap-2 border-t border-[var(--border)] pt-4">
+              <div className="min-w-0 flex items-center gap-2 border-t border-[var(--border)] pt-4">
                 <SubmitButton>Save integration</SubmitButton>
                 <Button variant="ghost" onClick={() => setSelectedType(null)}>
                   Cancel
@@ -292,7 +292,7 @@ export default function IntegrationsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Connectors"
         title="Integrations"

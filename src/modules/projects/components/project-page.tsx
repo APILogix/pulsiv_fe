@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 // ── Frame ────────────────────────────────────────────────────
 
 /** Centered data rail. The project shell applies it once around every tab. */
-export const WORKSPACE_RAIL = "mx-auto w-full max-w-[1400px]";
+export const WORKSPACE_RAIL = "mx-auto w-full max-w-[var(--data-rail)]";
 
 /** Settings forms stay readable under a full-width header. */
 export const SETTINGS_COLUMN = "w-full max-w-[880px]";
@@ -104,13 +104,13 @@ export function ProjectPageHeader({
           </nav>
         )}
         <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
-          <h1 className="min-w-0 break-words text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">
+          <h1 className="min-w-0 break-words text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">
             {title}
           </h1>
           {badges}
         </div>
         {description && (
-          <p className="mt-1.5 max-w-[72ch] text-[13px] leading-[1.6] text-[var(--text2)]">{description}</p>
+          <p className="mt-2 max-w-[64ch] text-[14px] leading-[1.6] text-[var(--text2)]">{description}</p>
         )}
         {facts.length > 0 && (
           <dl className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px]">
@@ -263,7 +263,7 @@ export function Sheet({
         <div className="flex flex-col gap-3 border-b border-[var(--border)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             {title && (
-              <h2 id={headingId} className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--text)]">
+              <h2 id={headingId} className="text-[16px] font-semibold tracking-[-0.01em] text-[var(--text)]">
                 {title}
               </h2>
             )}
@@ -323,7 +323,7 @@ export function SheetTable({
   className?: string;
 }) {
   return (
-    <div className={cn("sidebar-scroll overflow-x-auto", className)}>
+    <div data-table-scroll="" tabIndex={0} role="region" aria-label={caption ?? "Collection table, scroll for more columns"} className={cn("sidebar-scroll min-w-0 max-w-full overflow-x-auto", className)}>
       <table className="w-full border-collapse text-left text-[13px]" style={minWidth ? { minWidth } : undefined}>
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>

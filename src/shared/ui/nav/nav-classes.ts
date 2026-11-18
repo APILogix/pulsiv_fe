@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 /** Collapsible group heading: a quiet sentence-case label, never mono caps. */
 export function navGroupHeaderClass(expanded: boolean) {
   return cn(
-    "group/nav-heading flex h-7 w-full items-center justify-between gap-2 rounded-[var(--radius)] px-2.5",
+    "group/nav-heading flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius)] px-2.5",
     "text-[12px] font-medium tracking-[-0.005em] transition-colors duration-150",
     "hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)]",
     expanded ? "text-[var(--text2)]" : "text-[var(--text3)]",
@@ -30,7 +30,7 @@ export function navGroupChevronClass(expanded: boolean) {
 /** A navigable row: icon + label, with a token-driven active state. */
 export function navRowClass(active: boolean) {
   return cn(
-    "group/nav-row relative flex h-8 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline",
+    "group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline",
     "text-[13px] leading-none transition-colors duration-150",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)]",
     active

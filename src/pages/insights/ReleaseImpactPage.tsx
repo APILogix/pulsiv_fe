@@ -16,14 +16,14 @@ export default function ReleaseImpactPage() {
   const releases = data?.items ?? [];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHeader title="Releases" description="Recent deployment markers recorded for this organization or project." />
 
       <SectionCard title="Release history" className="p-0">
         {isLoading ? (
           <p className="p-5 text-[13px] text-[var(--text3)]">Loading releases…</p>
         ) : error ? (
-          <div className="flex items-center justify-between gap-4 p-5">
+          <div className="min-w-0 flex items-center justify-between gap-4 p-5">
             <p role="alert" className="text-[13px] text-[var(--red)]">Release history could not be loaded.</p>
             <button type="button" onClick={() => void refetch()} className="text-[13px] font-medium text-[var(--brand)]">Retry</button>
           </div>

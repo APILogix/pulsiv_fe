@@ -1,0 +1,641 @@
+{
+  "scope": "Static JSX presentation attributes only; shared recipes carry inherited changes to other pages.",
+  "changed": [
+    {
+      "file": "src/pages/act/AlertEventDetailPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/act/AlertEventsPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/act/AlertMetricsPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/act/AlertOverviewPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/act/AlertRulesPage.tsx",
+      "edits": 12
+    },
+    {
+      "file": "src/pages/act/ChannelDetailPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/act/ChannelsPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/act/DeadLettersPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/act/EscalationDetailPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/act/IncidentDetailPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/act/IncidentsPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/act/RoutingRulesPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/act/SilencesPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/admin/BillingPlansPage.tsx",
+      "edits": 10
+    },
+    {
+      "file": "src/pages/ai/AiAssistantPage.tsx",
+      "edits": 16
+    },
+    {
+      "file": "src/pages/ai/AiInvestigationsPage.tsx",
+      "edits": 10
+    },
+    {
+      "file": "src/pages/ai/AiKnowledgePage.tsx",
+      "edits": 8
+    },
+    {
+      "file": "src/pages/ai/AiOverviewPage.tsx",
+      "edits": 7
+    },
+    {
+      "file": "src/pages/ai/AiReportsPage.tsx",
+      "edits": 9
+    },
+    {
+      "file": "src/pages/ai/AiSettingsPage.tsx",
+      "edits": 7
+    },
+    {
+      "file": "src/pages/ai/AiUsagePage.tsx",
+      "edits": 6
+    },
+    {
+      "file": "src/pages/billing/BillingUsagePage.tsx",
+      "edits": 16
+    },
+    {
+      "file": "src/pages/billing/InvoiceDetailPage.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/billing/InvoicesPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/billing/PaymentMethodsPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/billing/PlanPage.tsx",
+      "edits": 21
+    },
+    {
+      "file": "src/pages/connections/ApiEndpointsPage.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/connections/ConnectionHealthPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/connections/ConnectionsOverview.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/connections/KeysTokensPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/connections/PipelinePage.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/connections/RateLimitsPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/dashboards/board/kit.tsx",
+      "edits": 11
+    },
+    {
+      "file": "src/pages/dashboards/BusinessMetrics.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/dashboards/CreateReportPage.tsx",
+      "edits": 5
+    },
+    {
+      "file": "src/pages/dashboards/DashboardsOverview.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/dashboards/ErrorTriage.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/dashboards/ExecutiveCommandCenter.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/dashboards/GeoAnalytics.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/dashboards/InfrastructureCost.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/dashboards/PerformanceDeepDive.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/dashboards/RealtimeTraffic.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/dashboards/ReleaseQuality.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/dashboards/ScheduledReportsPage.tsx",
+      "edits": 8
+    },
+    {
+      "file": "src/pages/dashboards/SecurityThreat.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/dashboards/TracingDependencyMap.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/dashboards/widgets.tsx",
+      "edits": 30
+    },
+    {
+      "file": "src/pages/dashboards/WorldChoropleth.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/insights/AiOverviewPage.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/insights/AnomaliesPage.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/insights/ReleaseImpactPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/insights/RootCausePage.tsx",
+      "edits": 5
+    },
+    {
+      "file": "src/pages/observe/components/detail-kit.tsx",
+      "edits": 10
+    },
+    {
+      "file": "src/pages/observe/components/RelatedTab.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/observe/components/TimeSeriesChart.tsx",
+      "edits": 5
+    },
+    {
+      "file": "src/pages/observe/CronsPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/observe/detail/detail-panels.tsx",
+      "edits": 8
+    },
+    {
+      "file": "src/pages/observe/detail/ResourceDetailPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/observe/error-detail/ErrorDetailView.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/observe/error-detail/sections.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/observe/error-detail/StackTraceViewer.tsx",
+      "edits": 7
+    },
+    {
+      "file": "src/pages/observe/EventLoopPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/observe/ExecutiveDashboard.tsx",
+      "edits": 7
+    },
+    {
+      "file": "src/pages/observe/GcMonitoringPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/observe/LatencyPage.tsx",
+      "edits": 49
+    },
+    {
+      "file": "src/pages/observe/MetricsPage.tsx",
+      "edits": 10
+    },
+    {
+      "file": "src/pages/observe/request-detail/RequestDetailView.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/observe/request-detail/sections.tsx",
+      "edits": 12
+    },
+    {
+      "file": "src/pages/observe/RuntimeMetricsPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/observe/ServiceHealthPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/observe/trace-detail/AIInvestigationSection.tsx",
+      "edits": 9
+    },
+    {
+      "file": "src/pages/observe/trace-detail/CorrelatedSignalsSection.tsx",
+      "edits": 12
+    },
+    {
+      "file": "src/pages/observe/trace-detail/SpanDetailDrawer.tsx",
+      "edits": 49
+    },
+    {
+      "file": "src/pages/observe/trace-detail/SpanTreeWaterfall.tsx",
+      "edits": 24
+    },
+    {
+      "file": "src/pages/observe/trace-detail/SummaryCards.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/observe/trace-detail/TraceDetailView.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/services/ServiceCatalogPage.tsx",
+      "edits": 18
+    },
+    {
+      "file": "src/pages/services/ServiceDependenciesPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/services/ServiceSlosPage.tsx",
+      "edits": 5
+    },
+    {
+      "file": "src/pages/settings/components/IntegrationAudit.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/settings/components/IntegrationDeliveries.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/settings/components/IntegrationRoutes.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/settings/DataRetentionPage.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/settings/IntegrationDetailPage.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/settings/IntegrationsAuditPage.tsx",
+      "edits": 5
+    },
+    {
+      "file": "src/pages/settings/IntegrationsPage.tsx",
+      "edits": 12
+    },
+    {
+      "file": "src/pages/settings/SlackErrorPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/settings/SlackSuccessPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/team/DomainsPage.tsx",
+      "edits": 5
+    },
+    {
+      "file": "src/pages/team/MembersPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/team/OrgOverviewPage.tsx",
+      "edits": 16
+    },
+    {
+      "file": "src/pages/team/OrgProfilePage.tsx",
+      "edits": 7
+    },
+    {
+      "file": "src/pages/team/RolesPermissionsPage.tsx",
+      "edits": 8
+    },
+    {
+      "file": "src/pages/team/ScimPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/team/SdkConfigPage.tsx",
+      "edits": 6
+    },
+    {
+      "file": "src/pages/team/SsoPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/team/TeamPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/workspaces/AlertRouteWizardPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/workspaces/DeadLetterQueuePage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/workspaces/MemberAlertPreferencesPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/workspaces/ProjectActivityPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/workspaces/ProjectAlertChannelsPage.tsx",
+      "edits": 7
+    },
+    {
+      "file": "src/pages/workspaces/ProjectAnalyticsCharts.tsx",
+      "edits": 5
+    },
+    {
+      "file": "src/pages/workspaces/ProjectAnalyticsPage.tsx",
+      "edits": 8
+    },
+    {
+      "file": "src/pages/workspaces/ProjectApiKeysPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/workspaces/ProjectConnectorsPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/workspaces/ProjectEnvironmentsPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/workspaces/ProjectMembersPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/workspaces/ProjectOverviewPage.tsx",
+      "edits": 7
+    },
+    {
+      "file": "src/pages/workspaces/ProjectSettingsPage.tsx",
+      "edits": 5
+    },
+    {
+      "file": "src/pages/workspaces/ProjectShellPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/workspaces/ProjectThresholdsPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/workspaces/ProjectUsagePage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/components/AuditLogPanel.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/components/DependencyGraphModal.tsx",
+      "edits": 5
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/components/DraftStateBanner.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/components/HelpSystem.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/components/InheritanceVisualizer.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/components/PublishDrawer.tsx",
+      "edits": 6
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/components/RemoteConfigNav.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/components/RolloutStrategyPanel.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/components/SdkTelemetryPanel.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/tabs/FeaturesTab.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/tabs/InstrumentationTab.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/tabs/KillswitchesTab.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/tabs/LimitsTab.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/tabs/PrivacyTab.tsx",
+      "edits": 6
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/tabs/SamplingTab.tsx",
+      "edits": 6
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfig/tabs/TransportTab.tsx",
+      "edits": 7
+    },
+    {
+      "file": "src/pages/workspaces/RemoteConfigPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/modules/auth/components/profile/AccountOverviewPanel.tsx",
+      "edits": 39
+    },
+    {
+      "file": "src/modules/auth/components/profile/ActiveSessionsPanel.tsx",
+      "edits": 23
+    },
+    {
+      "file": "src/modules/auth/components/profile/AddDeviceDialog.tsx",
+      "edits": 8
+    },
+    {
+      "file": "src/modules/auth/components/profile/AuditLogsPanel.tsx",
+      "edits": 20
+    },
+    {
+      "file": "src/modules/auth/components/profile/BackupCodesPanel.tsx",
+      "edits": 18
+    },
+    {
+      "file": "src/modules/auth/components/profile/ChangePasswordPanel.tsx",
+      "edits": 13
+    },
+    {
+      "file": "src/modules/auth/components/profile/LinkedAccountsPanel.tsx",
+      "edits": 14
+    },
+    {
+      "file": "src/modules/auth/components/profile/MfaRecoveryPanel.tsx",
+      "edits": 8
+    },
+    {
+      "file": "src/modules/auth/components/profile/MfaSecurityPanel.tsx",
+      "edits": 26
+    },
+    {
+      "file": "src/modules/auth/components/profile/PasskeysPanel.tsx",
+      "edits": 23
+    },
+    {
+      "file": "src/modules/auth/components/profile/PersonalDetailsPanel.tsx",
+      "edits": 25
+    },
+    {
+      "file": "src/modules/auth/components/profile/PrivacyAndDeletionPanel.tsx",
+      "edits": 10
+    },
+    {
+      "file": "src/modules/auth/components/profile/TrustedDevicesPanel.tsx",
+      "edits": 8
+    },
+    {
+      "file": "src/modules/auth/pages/AccountDeletionConfirmPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/modules/auth/pages/AccountUnlockConfirmPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/modules/auth/pages/AuthCallbackPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/modules/auth/pages/EffectiveAuthPolicyPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/modules/auth/pages/EmailVerificationStatusPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/modules/auth/pages/LoginMfaPage.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/modules/auth/pages/LoginPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/modules/auth/pages/ResetPasswordPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/modules/auth/pages/SecurityCenterPage.tsx",
+      "edits": 5
+    },
+    {
+      "file": "src/modules/auth/pages/SessionsPage.tsx",
+      "edits": 4
+    },
+    {
+      "file": "src/modules/auth/pages/SsoLoginPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/modules/auth/pages/StepUpPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/modules/auth/pages/VerifyEmailPage.tsx",
+      "edits": 1
+    },
+    {
+      "file": "src/modules/dashboard/DashboardPage.tsx",
+      "edits": 3
+    },
+    {
+      "file": "src/modules/organizations/pages/AcceptInviteLandingPage.tsx",
+      "edits": 2
+    },
+    {
+      "file": "src/modules/organizations/pages/CreateOrganizationPage.tsx",
+      "edits": 6
+    }
+  ]
+}

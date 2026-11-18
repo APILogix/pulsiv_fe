@@ -514,7 +514,7 @@ export function ScimProvisioningPage({ mode = "admin" }: ScimProvisioningPagePro
                     </SheetCell>
                     <SheetCell className={HIDE_BELOW_LG}>
                       {token.scopes.length ? (
-                        <div className="flex max-w-[340px] flex-wrap gap-1">
+                        <div className="min-w-0 flex max-w-[340px] flex-wrap gap-1">
                           {token.scopes.map((scope) => (
                             // Scopes are identifiers: undo Pill's sentence-case first letter.
                             <Pill
@@ -633,7 +633,7 @@ export function ScimProvisioningPage({ mode = "admin" }: ScimProvisioningPagePro
               )}
             </fieldset>
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="min-w-0 grid gap-5 sm:grid-cols-2">
               <DialogField
                 label="Allowed IP CIDRs"
                 name="scim-allowed-ips"
@@ -686,7 +686,7 @@ export function ScimProvisioningPage({ mode = "admin" }: ScimProvisioningPagePro
         }}
       >
         {revokeTarget && (
-          <div className="flex flex-col gap-2 text-[13px] leading-[1.6] text-[var(--text2)]">
+          <div className="min-w-0 flex flex-col gap-2 text-[13px] leading-[1.6] text-[var(--text2)]">
             <p>
               Token <span className="font-[family-name:var(--mono)] text-[12px] text-[var(--text)]">{maskToken(revokeTarget.id)}</span>
             </p>

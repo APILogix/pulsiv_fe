@@ -415,7 +415,7 @@ export default function AlertOverviewPage() {
         </SheetTable>
       </Sheet>
 
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Sheet
           title="Recent incidents"
           description="The newest incidents across your monitored projects."

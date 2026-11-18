@@ -136,7 +136,7 @@ function entitlementDisplay(value: EntitlementValue): { value: string; enabled: 
 
 function EntitlementLine({ label, value, enabled }: { label: string; value: string; enabled: boolean }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-2">
+    <div className="min-w-0 flex items-center justify-between gap-3 py-2">
       <span className="flex min-w-0 items-center gap-2.5 text-[13px]">
         {enabled ? (
           <Check className="size-4 shrink-0 text-[var(--green)]" aria-hidden="true" />
@@ -154,17 +154,17 @@ function EntitlementLine({ label, value, enabled }: { label: string; value: stri
 
 function PlanSkeleton() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <Panel title="Subscription" icon={CreditCard}>
-        <div className="flex flex-col gap-3">
+        <div className="min-w-0 flex flex-col gap-3">
           <Skeleton className="h-7 w-56" />
           <Skeleton className="h-4 w-80" />
         </div>
       </Panel>
       <Panel title="Entitlements" icon={Gauge}>
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           {SKELETON_ROWS.map((row) => (
-            <div key={row} className="flex flex-col gap-2">
+            <div key={row} className="min-w-0 flex flex-col gap-2">
               <Skeleton className="h-3.5 w-40" />
               <Skeleton className="h-1.5 w-full rounded-full" />
             </div>
@@ -251,7 +251,7 @@ export default function PlanPage() {
 
   if (!summary) {
     return (
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         <PageHero
           eyebrow="Subscription"
           title="Plan & subscription"
@@ -297,7 +297,7 @@ export default function PlanPage() {
   const isEnterprise = (plan.planTier ?? "").toLowerCase() === "enterprise";
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Subscription"
         title="Plan & subscription"
@@ -324,14 +324,14 @@ export default function PlanPage() {
         description="Your current tier, burst policies, and active entitlements."
       />
 
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
         <Panel
           title={planName}
           description="Everything active on this organization today."
           icon={CreditCard}
           tone="brand"
           actions={
-            <div className="flex items-center gap-2">
+            <div className="min-w-0 flex items-center gap-2">
               <Pill tone="green">Current plan</Pill>
               {!plan.hardCap && (
                 <Pill tone="brand">2x Burst Headroom</Pill>
@@ -339,7 +339,7 @@ export default function PlanPage() {
             </div>
           }
           footer={
-            <div className="flex justify-between items-center w-full text-[12px] text-[var(--text3)]">
+            <div className="min-w-0 flex justify-between items-center w-full text-[12px] text-[var(--text3)]">
               <span>
                 Hard cap: {plan.hardCap ? "Enabled" : "Disabled (soft-cap bursts allowed)"}
               </span>
@@ -382,7 +382,7 @@ export default function PlanPage() {
           }
         >
           {isEnterprise ? (
-            <div className="flex flex-col gap-3 py-1">
+            <div className="min-w-0 flex flex-col gap-3 py-1">
               <p className="text-[13px] leading-relaxed text-[var(--text2)]">
                 This organization runs on the Enterprise tier with 50M monthly credits, 5k AI credits, dedicated priority queues, and custom compliance retention.
               </p>
@@ -428,7 +428,7 @@ export default function PlanPage() {
           </Button>
         }
       >
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="min-w-0 grid grid-cols-1 gap-5 sm:grid-cols-2">
           {events && (
             <Meter
               label="Monthly billable credits"
@@ -497,14 +497,14 @@ export default function PlanPage() {
         }
       >
         {subscriptionAddons.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {subscriptionAddons.map((addon, i) => (
               <div
                 key={i}
-                className="flex flex-col justify-between p-4 rounded-xl border border-[var(--border)] bg-[var(--bg1)]"
+                className="min-w-0 flex flex-col justify-between p-4 rounded-xl border border-[var(--border)] bg-[var(--bg1)]"
               >
                 <div>
-                  <div className="flex justify-between items-start gap-2 mb-1">
+                  <div className="min-w-0 flex justify-between items-start gap-2 mb-1">
                     <h4 className="text-sm font-semibold text-[var(--text)]">{addon.name}</h4>
                     <Pill tone="green">Active</Pill>
                   </div>
@@ -512,7 +512,7 @@ export default function PlanPage() {
                     Qty: {addon.quantity} &middot; ${formatNumber(addon.unitPriceMinor / 100)}/mo
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-[var(--border)] flex justify-end">
+                <div className="min-w-0 mt-4 pt-3 border-t border-[var(--border)] flex justify-end">
                   <Button
                     variant="ghost"
                     className="text-[var(--red)] hover:text-[var(--red)] cursor-pointer text-xs py-1 px-2.5"
@@ -526,7 +526,7 @@ export default function PlanPage() {
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center py-8 text-center">
+          <div className="min-w-0 flex flex-col items-center justify-center py-8 text-center">
             <Sparkles className="size-8 text-[var(--text3)] mb-2 opacity-50" />
             <p className="text-sm font-medium text-[var(--text)]">No active add-ons</p>
             <p className="text-xs text-[var(--text3)] max-w-sm mt-1 mb-4">
@@ -585,11 +585,11 @@ export default function PlanPage() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex flex-col gap-3 max-h-[60vh] overflow-y-auto py-2">
+          <div className="min-w-0 flex flex-col gap-3 max-h-[60vh] overflow-y-auto py-2">
             {addonCatalog.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between p-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg1)] hover:border-[var(--brand)] transition-colors"
+                className="min-w-0 flex items-center justify-between p-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg1)] hover:border-[var(--brand)] transition-colors"
               >
                 <div>
                   <h4 className="text-sm font-semibold text-[var(--text)]">{item.name}</h4>
@@ -628,7 +628,7 @@ export default function PlanPage() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-3 max-h-[65vh] overflow-y-auto">
+          <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 gap-4 py-3 max-h-[65vh] overflow-y-auto">
             {allPlans.map((p) => {
               const isCurrent = p.key.toLowerCase() === (plan.planTier ?? "").toLowerCase();
               const monthlyCost = p.monthlyPriceMinor !== null ? `$${formatNumber(p.monthlyPriceMinor / 100)}/mo` : "Custom Contract";
@@ -642,7 +642,7 @@ export default function PlanPage() {
                   }`}
                 >
                   <div>
-                    <div className="flex justify-between items-center mb-1">
+                    <div className="min-w-0 flex justify-between items-center mb-1">
                       <h4 className="text-base font-bold text-[var(--text)] font-heading">{p.displayName || p.name}</h4>
                       {isCurrent && <Pill tone="green">Current</Pill>}
                     </div>

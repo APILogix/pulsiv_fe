@@ -34,14 +34,14 @@ export function StackTraceViewer({ frames }: { frames: StackFrame[] }) {
     });
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="min-w-0 flex flex-col gap-3">
+      <div className="min-w-0 flex flex-wrap items-center justify-between gap-3">
         <p className="text-[12px] text-[var(--text3)]">
           <span className="font-[family-name:var(--mono)] tabular-nums text-[var(--text2)]">{frames.length}</span> frames
           {hasVendor && <> · <span className="font-[family-name:var(--mono)] tabular-nums text-[var(--text2)]">{inAppCount}</span> in your code</>}
         </p>
         {hasVendor && (
-          <div role="radiogroup" aria-label="Frames shown" className="flex items-center rounded-[var(--radius)] border border-[var(--border)] p-0.5">
+          <div role="radiogroup" aria-label="Frames shown" className="min-w-0 flex items-center rounded-[var(--radius)] border border-[var(--border)] p-0.5">
             {[{ v: false, l: "All frames" }, { v: true, l: "In-app only" }].map((o) => (
               <button
                 key={o.l}
@@ -76,7 +76,7 @@ export function StackTraceViewer({ frames }: { frames: StackFrame[] }) {
 
           return (
             <li key={`${loc}-${index}`} className={cn("border-b border-[var(--border)] last:border-0", inApp ? "bg-[var(--bg1)]" : "bg-[var(--bg)]")}>
-              <div className="group flex items-center gap-2 px-3 py-2">
+              <div className="min-w-0 group flex items-center gap-2 px-3 py-2">
                 <button
                   type="button"
                   onClick={() => hasSnippet && toggle(index)}
@@ -95,19 +95,19 @@ export function StackTraceViewer({ frames }: { frames: StackFrame[] }) {
               {open && (
                 <div className="sidebar-scroll overflow-x-auto border-t border-[var(--border)] bg-[var(--bg)] py-1.5 font-[family-name:var(--mono)] text-[12px] leading-[1.7]">
                   {pre.map((text, i) => (
-                    <div key={`pre-${i}`} className="flex gap-4 px-3 text-[var(--text3)]">
+                    <div key={`pre-${i}`} className="min-w-0 flex gap-4 px-3 text-[var(--text3)]">
                       <span className="w-10 shrink-0 select-none text-right tabular-nums opacity-60">{start + i}</span>
                       <pre className="whitespace-pre">{text}</pre>
                     </div>
                   ))}
                   {line && (
-                    <div className="flex gap-4 bg-[var(--red-bg)] px-3 text-[var(--text)]">
+                    <div className="min-w-0 flex gap-4 bg-[var(--red-bg)] px-3 text-[var(--text)]">
                       <span className="w-10 shrink-0 select-none text-right tabular-nums text-[var(--red)]">{lineNo ?? start + pre.length}</span>
                       <pre className="whitespace-pre">{line}</pre>
                     </div>
                   )}
                   {post.map((text, i) => (
-                    <div key={`post-${i}`} className="flex gap-4 px-3 text-[var(--text3)]">
+                    <div key={`post-${i}`} className="min-w-0 flex gap-4 px-3 text-[var(--text3)]">
                       <span className="w-10 shrink-0 select-none text-right tabular-nums opacity-60">{(lineNo ?? start + pre.length) + 1 + i}</span>
                       <pre className="whitespace-pre">{text}</pre>
                     </div>

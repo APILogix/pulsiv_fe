@@ -23,7 +23,7 @@ export function ModuleLayout() {
 
   return (
     <div ref={scrollRef} className="scroll-region h-full w-full overflow-y-auto sidebar-scroll">
-      <div className="w-full px-6 py-6">
+      <div className="page-canvas mx-auto min-w-0 w-full max-w-[var(--data-rail)] px-4 py-6 md:px-6 xl:px-8">
         <RouteBoundary scope="page">
           <Outlet />
         </RouteBoundary>

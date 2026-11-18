@@ -73,13 +73,13 @@ function SessionRow({
       <div className="flex min-w-0 items-start gap-3">
         <IconChip icon={deviceIcon(session)} tone={session.is_current ? 'green' : 'neutral'} />
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0 flex flex-wrap items-center gap-2">
             <p className="truncate text-[13.5px] font-medium text-[var(--text)]">
               {session.device_name ?? 'Unknown device'}
             </p>
             {session.is_current && <Pill tone="green" dot>Current session</Pill>}
           </div>
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--text3)]">
+          <div className="min-w-0 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--text3)]">
             <span className="font-[family-name:var(--mono)] tabular-nums text-[var(--text2)]">{session.ip_address}</span>
             {session.ip_geo_country && <span>{session.ip_geo_country}</span>}
             {session.device_type && <span>{session.device_type}</span>}
@@ -141,7 +141,7 @@ export default function SessionsPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Account security"
         title="Active sessions"
@@ -152,7 +152,7 @@ export default function SessionsPage() {
       </PageHero>
 
       {isLoading ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="min-w-0 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {SKELETON_SLOTS.map((slot) => (
             <CardSkeleton key={slot} />
           ))}

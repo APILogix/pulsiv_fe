@@ -147,7 +147,7 @@ function ProfileFunctions({ summary }: { summary: ProfileSummary | null }) {
   const max = Math.max(1, ...top.map((f) => f.selfPct));
   return (
     <Panel title="Hot functions" description={`Self time across ${summary.totalSamples.toLocaleString()} samples. Idle and GC frames are listed as the runtime reports them.`} flush>
-      <div className="grid grid-cols-[minmax(0,1fr)_200px_72px] gap-4 border-b border-[var(--border)] px-5 py-2.5 text-[12px] font-medium text-[var(--text3)]">
+      <div className="min-w-0 grid grid-cols-[minmax(0,1fr)_200px_72px] gap-4 border-b border-[var(--border)] px-5 py-2.5 text-[12px] font-medium text-[var(--text3)]">
         <span>Function</span><span>Self time</span><span className="text-right">Samples</span>
       </div>
       <ol className="divide-y divide-[var(--border)]">
@@ -301,7 +301,7 @@ export default function ResourceDetailPage({ resource, id }: { resource: DetailR
         onSelect={setTab}
       />
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="min-w-0 grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex min-w-0 flex-col gap-4">
           {tab === "details" && (
             <>

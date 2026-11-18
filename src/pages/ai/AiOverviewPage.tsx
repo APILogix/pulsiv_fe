@@ -61,7 +61,7 @@ export default function AiOverviewPage() {
     .slice(0, 6);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="AI core"
         title="AI overview"
@@ -79,7 +79,7 @@ export default function AiOverviewPage() {
       {usage.isLoading ? (
         <AiLoadingBlock rows={1} />
       ) : (
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="min-w-0 grid grid-cols-2 gap-4 lg:grid-cols-4">
           <StatCard
             label="Credits remaining"
             value={credit ? formatNumber(credit.remaining) : "—"}
@@ -98,7 +98,7 @@ export default function AiOverviewPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
         {/* Health score */}
         <Panel title="AI Health" icon={Gauge} tone="ai">
           {headroom === null ? (
@@ -108,7 +108,7 @@ export default function AiOverviewPage() {
               description="Health reflects available AI credit headroom for the current cycle."
             />
           ) : (
-            <div className="flex flex-col items-center gap-3 py-2">
+            <div className="min-w-0 flex flex-col items-center gap-3 py-2">
               <Ring
                 value={headroom}
                 max={100}
@@ -130,7 +130,7 @@ export default function AiOverviewPage() {
 
         {/* Recommendations (derived from real signals, no fabricated data) */}
         <Panel title="AI recommendations" icon={Lightbulb} tone="ai">
-          <div className="flex flex-col gap-3">
+          <div className="min-w-0 flex flex-col gap-3">
             {headroom !== null && headroom < 20 && (
               <Notice icon={CreditCard} tone="amber" title="Credits running low">
                 Only {credit ? formatNumber(credit.remaining) : "a few"} credits remain. Raise the budget or limits in{" "}
@@ -165,7 +165,7 @@ export default function AiOverviewPage() {
       </div>
 
       {/* Quick actions */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="min-w-0 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {QUICK_ACTIONS.map((a) => (
           <Link
             key={a.to}
@@ -176,7 +176,7 @@ export default function AiOverviewPage() {
               <a.icon className="size-4" />
             </span>
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[var(--text)]">
+              <div className="min-w-0 flex items-center gap-1.5 text-[14px] font-semibold text-[var(--text)]">
                 {a.title}
                 <ArrowRight className="size-3.5 text-[var(--text3)] transition-transform group-hover:translate-x-0.5" />
               </div>

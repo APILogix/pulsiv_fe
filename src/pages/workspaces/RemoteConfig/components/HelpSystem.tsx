@@ -23,7 +23,7 @@ function DefinitionDisclosure({ text, className }: { text: string; className?: s
   const panelId = useId();
 
   return (
-    <div className="flex flex-col items-start gap-2">
+    <div className="min-w-0 flex flex-col items-start gap-2">
       <button
         type="button"
         aria-expanded={open}
@@ -80,7 +80,7 @@ export function SectionBanner({
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       {title && (
-        <h2 className="text-[15px] font-semibold leading-[1.3] tracking-[-0.015em] text-[var(--text)]">
+        <h2 className="text-[length:var(--type-section)] font-semibold leading-[1.3] tracking-[-0.02em] text-[var(--text)]">
           {title}
         </h2>
       )}

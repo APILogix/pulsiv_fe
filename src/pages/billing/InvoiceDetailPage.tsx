@@ -54,7 +54,7 @@ export default function InvoiceDetailPage() {
 
   if (!inv) {
     return (
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         <PageHero eyebrow="Invoice" title="Invoice not found" icon={Receipt} breadcrumbs={CRUMBS} />
         <Notice tone="red" icon={TriangleAlert} title="We could not load this invoice">
           The invoice may have been removed, or it belongs to another organization.
@@ -106,7 +106,7 @@ export default function InvoiceDetailPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Invoice"
         title={inv.number}
@@ -176,13 +176,13 @@ export default function InvoiceDetailPage() {
               ))}
             </Table>
             <dl className="flex flex-col gap-2 border-t border-[var(--border)] px-5 py-4">
-              <div className="flex items-baseline justify-end gap-6">
+              <div className="min-w-0 flex items-baseline justify-end gap-6">
                 <dt className="text-[12.5px] text-[var(--text2)]">Line items</dt>
                 <dd className="w-32 text-right font-[family-name:var(--mono)] text-[12.5px] tabular-nums text-[var(--text2)]">
                   {CURRENCY.format(lineItemTotal)}
                 </dd>
               </div>
-              <div className="flex items-baseline justify-end gap-6 border-t border-[var(--border)] pt-2">
+              <div className="min-w-0 flex items-baseline justify-end gap-6 border-t border-[var(--border)] pt-2">
                 <dt className="text-[12.5px] font-semibold text-[var(--text)]">Total</dt>
                 <dd className="w-32 text-right font-[family-name:var(--mono)] text-[13px] font-semibold tabular-nums text-[var(--text)]">
                   {CURRENCY.format(inv.amount)}

@@ -288,8 +288,8 @@ function KeyUsageDrawer({
           </div>
         </DrawerHeader>
 
-        <div className="sidebar-scroll flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 sidebar-scroll flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5">
+          <div className="min-w-0 flex flex-wrap items-center gap-2">
             <SegmentedControl value={range} onChange={setRange} options={USAGE_RANGE_OPTIONS} ariaLabel="Usage range" />
             <SegmentedControl
               value={granularity}
@@ -309,7 +309,7 @@ function KeyUsageDrawer({
           </div>
 
           {isLoading ? (
-            <div role="status" aria-label="Loading usage" className="flex flex-col gap-4">
+            <div role="status" aria-label="Loading usage" className="min-w-0 flex flex-col gap-4">
               <div aria-hidden="true" className="loading-skeleton h-[88px] rounded-[var(--radius-lg)]" />
               <div aria-hidden="true" className="loading-skeleton h-[320px] rounded-[var(--radius-lg)]" />
             </div>

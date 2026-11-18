@@ -73,7 +73,7 @@ export default function AuthCallbackPage() {
           title="Sign-in didn't complete"
           description="Nothing was saved to this device. Try again, or sign in another way."
         />
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           <AuthCallout
             icon={ShieldAlert}
             tone="danger"

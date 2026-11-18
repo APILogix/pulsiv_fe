@@ -321,8 +321,8 @@ function ChannelFields({ channel, projectId, onTest, testing = false }: ChannelF
   return (
     <>
       {/* Connector Picker Section */}
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
+      <div className="min-w-0 flex flex-col gap-2">
+        <div className="min-w-0 flex items-center justify-between">
           <label className="text-[13px] font-medium text-[var(--text)]">
             Organization connector <span className="font-normal text-[var(--brand)]">(Recommended)</span>
           </label>
@@ -357,7 +357,7 @@ function ChannelFields({ channel, projectId, onTest, testing = false }: ChannelF
       {/* Hidden input to pass connectorId in FormData */}
       <input type="hidden" name="connectorId" value={useConnector ? (selectedConnectorId ?? "") : ""} />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <DialogField
           label="Channel type"
           name="channelType"
@@ -365,7 +365,7 @@ function ChannelFields({ channel, projectId, onTest, testing = false }: ChannelF
           hint={useConnector && selectedConnector ? `Locked to ${selectedConnector.name}'s provider` : undefined}
         >
           {useConnector && selectedConnector ? (
-            <div className="flex h-9 w-full items-center justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)] px-3 text-[13px] text-[var(--text)]">
+            <div className="min-w-0 flex h-9 w-full items-center justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)] px-3 text-[13px] text-[var(--text)]">
               <span className="capitalize">{channelType}</span>
               <input type="hidden" name="channelType" value={channelType} />
               <span className="text-[11px] text-[var(--text3)]">From connector</span>
@@ -448,8 +448,8 @@ function ChannelFields({ channel, projectId, onTest, testing = false }: ChannelF
 
       {/* Test delivery button in edit mode */}
       {channel && onTest && (
-        <div className="flex items-center justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 p-3">
-          <div className="flex flex-col">
+        <div className="min-w-0 flex items-center justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 p-3">
+          <div className="min-w-0 flex flex-col">
             <span className="text-[13px] font-medium text-[var(--text)]">Test alert delivery</span>
             <span className="text-[11px] text-[var(--text3)]">
               Send a test notification payload to verify channel connectivity (rate-limited to 5/min).
@@ -876,7 +876,7 @@ export default function ProjectAlertChannelsPage() {
                 className={fieldInputClass}
               />
             </DialogField>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <DialogField label="Minimum severity" name="severityThreshold">
                 <select
                   id="severityThreshold"

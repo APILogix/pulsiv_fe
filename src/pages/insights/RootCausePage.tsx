@@ -19,14 +19,14 @@ export default function RootCausePage() {
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHeader title="Incident analysis" description="Choose an active or recent incident and review the alert data recorded by the backend." />
 
       {isLoading ? (
         <SectionCard title="Incidents"><p className="text-[13px] text-[var(--text3)]">Loading incidents…</p></SectionCard>
       ) : error ? (
         <SectionCard title="Incidents">
-          <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0 flex items-center justify-between gap-4">
             <p role="alert" className="text-[13px] text-[var(--red)]">Incidents could not be loaded.</p>
             <button type="button" onClick={() => void refetch()} className="text-[13px] font-medium text-[var(--brand)]">Retry</button>
           </div>
@@ -35,14 +35,14 @@ export default function RootCausePage() {
         <SectionCard title="No incidents"><p className="text-[13px] text-[var(--text3)]">The alerting API has no incidents to analyze.</p></SectionCard>
       ) : (
         <>
-          <div className="flex"><FilterSelect value={selectedId} onChange={setSelectedId} options={options} label="Incident" /></div>
+          <div className="min-w-0 flex"><FilterSelect value={selectedId} onChange={setSelectedId} options={options} label="Incident" /></div>
 
           {incident && (
             <>
               <SectionCard title="Incident">
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="min-w-0 flex flex-wrap items-center gap-3">
                   <SeverityBadge severity={incident.severity} />
-                  <h2 className="min-w-0 flex-1 text-[15px] font-semibold text-[var(--text)]">{incident.title}</h2>
+                  <h2 className="min-w-0 flex-1 text-[length:var(--type-section)] font-semibold text-[var(--text)]">{incident.title}</h2>
                   <StatusBadge status={incident.status} />
                 </div>
                 <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

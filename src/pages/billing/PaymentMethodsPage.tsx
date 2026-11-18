@@ -121,7 +121,7 @@ export default function PaymentMethodsPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Payments"
         title="Payment methods"
@@ -133,7 +133,7 @@ export default function PaymentMethodsPage() {
 
       {isLoading ? (
         <Panel title="Stored methods" icon={CreditCard}>
-          <div className="flex flex-col gap-3">
+          <div className="min-w-0 flex flex-col gap-3">
             {SKELETON_ROWS.map((row) => (
               <Skeleton key={row} className="h-14 w-full rounded-[9px]" />
             ))}

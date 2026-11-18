@@ -130,9 +130,9 @@ function LatencyHistogramView({
   const activeBucket = hoveredIdx !== null ? buckets[hoveredIdx] : null;
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between text-[12px] text-[var(--text3)]">
-        <div className="flex items-center gap-3">
+    <div className="min-w-0 flex flex-col gap-3">
+      <div className="min-w-0 flex items-center justify-between text-[12px] text-[var(--text3)]">
+        <div className="min-w-0 flex items-center gap-3">
           <span className="flex items-center gap-1.5">
             <span className="size-2 rounded-[2px] bg-[var(--text3)]" />
             Normal (&lt; 1s)
@@ -150,7 +150,7 @@ function LatencyHistogramView({
       </div>
 
       <div
-        className="flex h-[180px] items-end gap-1.5 pt-6"
+        className="min-w-0 flex h-[180px] items-end gap-1.5 pt-6"
         role="img"
         aria-label={`Latency distribution histogram over ${totalRequests} requests`}
         onMouseLeave={() => setHoveredIdx(null)}
@@ -163,7 +163,7 @@ function LatencyHistogramView({
           return (
             <div
               key={`${b.fromMs}-${b.toMs}`}
-              className="group relative flex h-full flex-1 flex-col justify-end"
+              className="min-w-0 group relative flex h-full flex-1 flex-col justify-end"
               onMouseEnter={() => setHoveredIdx(idx)}
             >
               {tags.length > 0 && (
@@ -189,7 +189,7 @@ function LatencyHistogramView({
         })}
       </div>
 
-      <div className="flex gap-1.5 font-[family-name:var(--mono)] text-[10px] tabular-nums text-[var(--text3)]">
+      <div className="min-w-0 flex gap-1.5 font-[family-name:var(--mono)] text-[10px] tabular-nums text-[var(--text3)]">
         {buckets.map((b) => (
           <span key={b.label} className="flex-1 truncate text-center" title={b.label}>
             {b.label}
@@ -221,17 +221,17 @@ function HttpStatusBreakdownCard({
   const pct5xx = total > 0 ? (status5xx / safeTotal) * 100 : 0;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="min-w-0 flex flex-col gap-4">
       {/* Proportion bar */}
-      <div className="flex flex-col gap-1.5">
-        <div className="flex items-center justify-between text-[12px] text-[var(--text3)]">
+      <div className="min-w-0 flex flex-col gap-1.5">
+        <div className="min-w-0 flex items-center justify-between text-[12px] text-[var(--text3)]">
           <span>Status code distribution</span>
           <span className="font-[family-name:var(--mono)] text-[11px] tabular-nums text-[var(--text2)]">
             {total.toLocaleString()} total
           </span>
         </div>
         <div
-          className="flex h-3 w-full overflow-hidden rounded-[var(--radius)] bg-[var(--bg3)]"
+          className="min-w-0 flex h-3 w-full overflow-hidden rounded-[var(--radius)] bg-[var(--bg3)]"
           role="progressbar"
           aria-label="HTTP Status Code distribution"
         >
@@ -267,9 +267,9 @@ function HttpStatusBreakdownCard({
       </div>
 
       {/* Breakdown stat tiles */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <div className="flex flex-col gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--green)]">
+      <div className="min-w-0 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="min-w-0 flex flex-col gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-2.5">
+          <div className="min-w-0 flex items-center gap-1.5 text-[11px] font-medium text-[var(--green)]">
             <span className="size-1.5 rounded-full bg-[var(--green)]" />
             2xx Success
           </div>
@@ -281,8 +281,8 @@ function HttpStatusBreakdownCard({
           </div>
         </div>
 
-        <div className="flex flex-col gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--blue)]">
+        <div className="min-w-0 flex flex-col gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-2.5">
+          <div className="min-w-0 flex items-center gap-1.5 text-[11px] font-medium text-[var(--blue)]">
             <span className="size-1.5 rounded-full bg-[var(--blue)]" />
             3xx Redirect
           </div>
@@ -294,8 +294,8 @@ function HttpStatusBreakdownCard({
           </div>
         </div>
 
-        <div className="flex flex-col gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--amber)]">
+        <div className="min-w-0 flex flex-col gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-2.5">
+          <div className="min-w-0 flex items-center gap-1.5 text-[11px] font-medium text-[var(--amber)]">
             <span className="size-1.5 rounded-full bg-[var(--amber)]" />
             4xx Client Err
           </div>
@@ -307,8 +307,8 @@ function HttpStatusBreakdownCard({
           </div>
         </div>
 
-        <div className="flex flex-col gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--red)]">
+        <div className="min-w-0 flex flex-col gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-2.5">
+          <div className="min-w-0 flex items-center gap-1.5 text-[11px] font-medium text-[var(--red)]">
             <span className="size-1.5 rounded-full bg-[var(--red)]" />
             5xx Server Err
           </div>
@@ -497,16 +497,16 @@ export default function LatencyPage() {
   const distributionBuckets = distributionQuery.data?.buckets ?? [];
 
   return (
-    <div className="flex flex-col gap-5 pb-16">
+    <div className="min-w-0 flex flex-col gap-5 pb-16">
       {/* Page Header */}
       <PageHeader
         title="Latency"
         description="High-resolution tail latency distribution, endpoint percentiles, and request degradation metrics."
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0 flex flex-wrap items-center gap-2">
             {overview?.dataQuality && (
               <div
-                className="hidden items-center gap-1.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 px-2.5 py-1 text-[11px] text-[var(--text2)] sm:inline-flex"
+                className="min-w-0 hidden items-center gap-1.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 px-2.5 py-1 text-[11px] text-[var(--text2)] sm:inline-flex"
                 title={`${overview.dataQuality.sampleCount.toLocaleString()} events analyzed · Exact percentiles (PostgreSQL)`}
               >
                 <CheckCircle2 className="size-3 text-[var(--green)]" />
@@ -531,7 +531,7 @@ export default function LatencyPage() {
       />
 
       {/* Global Filter Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-3">
+      <div className="min-w-0 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-3">
         {/* Search Input */}
         <div className="relative min-w-[220px] max-w-[340px] flex-1">
           <Search className="pointer-events-none absolute left-2.5 top-2.5 size-3.5 text-[var(--text3)]" />
@@ -543,7 +543,7 @@ export default function LatencyPage() {
               setPage(1);
             }}
             placeholder="Filter endpoint route…"
-            className="h-8 w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 pl-8 pr-7 text-[12px] text-[var(--text)] outline-none transition-all placeholder:text-[var(--text3)] focus:border-[var(--border2)] focus:bg-[var(--bg2)]"
+            className="h-11 w-full rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg2)]/50 pl-8 pr-7 text-[12px] text-[var(--text)] outline-none transition-all placeholder:text-[var(--text3)] focus:border-[var(--border2)] focus:bg-[var(--bg2)]"
           />
           {search && (
             <button
@@ -561,7 +561,7 @@ export default function LatencyPage() {
         </div>
 
         {/* Method filter pills */}
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="min-w-0 flex flex-wrap items-center gap-1">
           <span className="mr-1 text-[11px] text-[var(--text3)]">Method:</span>
           {HTTP_METHODS.map((m) => (
             <button
@@ -584,7 +584,7 @@ export default function LatencyPage() {
         </div>
 
         {/* Status class filter */}
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="min-w-0 flex flex-wrap items-center gap-1">
           <span className="mr-1 text-[11px] text-[var(--text3)]">Status:</span>
           {STATUS_CLASSES.map((sc) => (
             <button
@@ -607,12 +607,12 @@ export default function LatencyPage() {
         </div>
 
         {/* Interval dropdown & comparison toggle */}
-        <div className="flex items-center gap-2">
+        <div className="min-w-0 flex items-center gap-2">
           <select
             value={interval}
             onChange={(e) => setInterval(e.target.value)}
             aria-label="Aggregation interval"
-            className="h-8 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 px-2.5 text-[12px] text-[var(--text)] outline-none transition-all hover:border-[var(--border2)]"
+            className="h-11 rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg2)]/50 px-2.5 text-[12px] text-[var(--text)] outline-none transition-all hover:border-[var(--border2)]"
           >
             {INTERVAL_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value} className="bg-[var(--bg1)] text-[var(--text)]">
@@ -658,7 +658,7 @@ export default function LatencyPage() {
       </Panel>
 
       {/* Dual Deep Dive: Distribution & HTTP Status Series */}
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="min-w-0 grid gap-4 xl:grid-cols-2">
         {/* Latency Distribution Histogram */}
         <Panel
           title="Latency Distribution"
@@ -712,7 +712,7 @@ export default function LatencyPage() {
         flush
       >
         {endpointsQuery.isLoading ? (
-          <div className="flex flex-col gap-2 p-5">
+          <div className="min-w-0 flex flex-col gap-2 p-5">
             {Array.from({ length: 6 }, (_, i) => (
               <div key={i} className="h-9 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />
             ))}
@@ -727,7 +727,7 @@ export default function LatencyPage() {
           <div className="overflow-x-auto">
             <div className="min-w-[840px]">
               {/* Table Header */}
-              <div className="grid grid-cols-[minmax(0,1fr)_80px_80px_80px_220px_80px_70px] gap-4 border-b border-[var(--border)] px-5 py-2.5 text-[12px] font-medium text-[var(--text3)]">
+              <div className="min-w-0 grid grid-cols-[minmax(0,1fr)_80px_80px_80px_220px_80px_70px] gap-4 border-b border-[var(--border)] px-5 py-2.5 text-[12px] font-medium text-[var(--text3)]">
                 <span>Endpoint Route</span>
                 <button
                   type="button"
@@ -839,7 +839,7 @@ export default function LatencyPage() {
                       </span>
 
                       {/* p99 relative bar */}
-                      <div className="flex items-center gap-2">
+                      <div className="min-w-0 flex items-center gap-2">
                         <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--bg3)]" aria-hidden="true">
                           <span
                             className={cn(
@@ -893,11 +893,11 @@ export default function LatencyPage() {
 
               {/* Pagination controls */}
               {endpointsQuery.data?.pagination && endpointsQuery.data.pagination.totalPages > 1 && (
-                <div className="flex items-center justify-between border-t border-[var(--border)] px-5 py-3 text-[12px] text-[var(--text3)]">
+                <div className="min-w-0 flex items-center justify-between border-t border-[var(--border)] px-5 py-3 text-[12px] text-[var(--text3)]">
                   <span>
                     Showing {endpointRows.length} of {endpointsQuery.data.pagination.total} endpoints
                   </span>
-                  <div className="flex items-center gap-2">
+                  <div className="min-w-0 flex items-center gap-2">
                     <button
                       type="button"
                       disabled={page <= 1}
@@ -941,7 +941,7 @@ export default function LatencyPage() {
         flush
       >
         {slowRequestsQuery.isLoading ? (
-          <div className="flex flex-col gap-2 p-5">
+          <div className="min-w-0 flex flex-col gap-2 p-5">
             {Array.from({ length: 4 }, (_, i) => (
               <div key={i} className="h-8 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />
             ))}
@@ -988,7 +988,7 @@ export default function LatencyPage() {
       <Sheet open={Boolean(selectedEndpointId)} onOpenChange={(open) => !open && setSelectedEndpointId(null)}>
         <SheetContent side="right" className="w-full sm:max-w-xl overflow-y-auto bg-[var(--bg1)] border-[var(--border)] p-6">
           <SheetHeader className="p-0 pb-4 border-b border-[var(--border)]">
-            <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0 flex items-center justify-between gap-3">
               <SheetTitle className="flex items-center gap-2 text-[16px] font-semibold text-[var(--text)]">
                 <Layers className="size-4 text-[var(--violet)]" />
                 Endpoint Drill-Down
@@ -1003,7 +1003,7 @@ export default function LatencyPage() {
           </SheetHeader>
 
           {endpointDetailQuery.isLoading ? (
-            <div className="flex flex-col gap-4 py-8">
+            <div className="min-w-0 flex flex-col gap-4 py-8">
               <div className="h-20 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />
               <div className="h-40 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />
               <div className="h-32 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />
@@ -1013,40 +1013,40 @@ export default function LatencyPage() {
               <EmptyNote>No granular telemetry available for this endpoint in this window.</EmptyNote>
             </div>
           ) : (
-            <div className="flex flex-col gap-6 py-4">
+            <div className="min-w-0 flex flex-col gap-6 py-4">
               {/* Endpoint Overview Readout Cells */}
-              <div className="grid grid-cols-3 gap-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg2)]/50 p-3">
-                <div className="flex flex-col gap-0.5">
+              <div className="min-w-0 grid grid-cols-3 gap-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg2)]/50 p-3">
+                <div className="min-w-0 flex flex-col gap-0.5">
                   <span className="text-[11px] text-[var(--text3)]">Requests</span>
                   <span className="font-[family-name:var(--mono)] text-[16px] font-semibold text-[var(--text)]">
                     {formatCompact(endpointDetailQuery.data.overview.totalRequests)}
                   </span>
                 </div>
-                <div className="flex flex-col gap-0.5">
+                <div className="min-w-0 flex flex-col gap-0.5">
                   <span className="text-[11px] text-[var(--text3)]">p50</span>
                   <span className="font-[family-name:var(--mono)] text-[16px] font-semibold text-[var(--text)]">
                     {formatLatency(endpointDetailQuery.data.overview.p50Ms)}
                   </span>
                 </div>
-                <div className="flex flex-col gap-0.5">
+                <div className="min-w-0 flex flex-col gap-0.5">
                   <span className="text-[11px] text-[var(--text3)]">p95</span>
                   <span className="font-[family-name:var(--mono)] text-[16px] font-semibold text-[var(--red)]">
                     {formatLatency(endpointDetailQuery.data.overview.p95Ms)}
                   </span>
                 </div>
-                <div className="flex flex-col gap-0.5">
+                <div className="min-w-0 flex flex-col gap-0.5">
                   <span className="text-[11px] text-[var(--text3)]">p99</span>
                   <span className="font-[family-name:var(--mono)] text-[16px] font-semibold text-[var(--text2)]">
                     {formatLatency(endpointDetailQuery.data.overview.p99Ms)}
                   </span>
                 </div>
-                <div className="flex flex-col gap-0.5">
+                <div className="min-w-0 flex flex-col gap-0.5">
                   <span className="text-[11px] text-[var(--text3)]">Avg</span>
                   <span className="font-[family-name:var(--mono)] text-[16px] font-semibold text-[var(--blue)]">
                     {formatLatency(endpointDetailQuery.data.overview.avgLatencyMs)}
                   </span>
                 </div>
-                <div className="flex flex-col gap-0.5">
+                <div className="min-w-0 flex flex-col gap-0.5">
                   <span className="text-[11px] text-[var(--text3)]">5xx Rate</span>
                   <span className="font-[family-name:var(--mono)] text-[16px] font-semibold text-[var(--amber)]">
                     {endpointDetailQuery.data.overview.errorRate5xxPct.toFixed(1)}%
@@ -1055,7 +1055,7 @@ export default function LatencyPage() {
               </div>
 
               {/* Endpoint Timeseries */}
-              <div className="flex flex-col gap-2">
+              <div className="min-w-0 flex flex-col gap-2">
                 <span className="text-[13px] font-medium text-[var(--text)]">Latency Over Time</span>
                 <TimeSeriesChart
                   window={window}
@@ -1068,7 +1068,7 @@ export default function LatencyPage() {
 
               {/* Endpoint Latency Distribution */}
               {endpointDetailQuery.data.distribution.length > 0 && (
-                <div className="flex flex-col gap-2">
+                <div className="min-w-0 flex flex-col gap-2">
                   <span className="text-[13px] font-medium text-[var(--text)]">Route Latency Distribution</span>
                   <LatencyHistogramView
                     buckets={endpointDetailQuery.data.distribution}
@@ -1081,7 +1081,7 @@ export default function LatencyPage() {
               )}
 
               {/* Endpoint Slow Requests */}
-              <div className="flex flex-col gap-2">
+              <div className="min-w-0 flex flex-col gap-2">
                 <span className="text-[13px] font-medium text-[var(--text)]">Route Slowest Executions</span>
                 {endpointDetailQuery.data.recentSlowRequests.length === 0 ? (
                   <EmptyNote>No slow requests recorded for this specific route.</EmptyNote>
@@ -1093,7 +1093,7 @@ export default function LatencyPage() {
                           to={`/observability/requests/${encodeURIComponent(req.publicId || req.id)}`}
                           className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-[12px] hover:bg-[var(--bg2)]"
                         >
-                          <div className="flex items-center gap-2">
+                          <div className="min-w-0 flex items-center gap-2">
                             <StatusCodeBadge code={req.statusCode} />
                             <span className="font-[family-name:var(--mono)] text-[var(--red)] font-semibold tabular-nums">
                               {formatLatency(req.durationMs)}

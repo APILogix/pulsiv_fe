@@ -22,7 +22,7 @@ export default function PipelinePage() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHeader
         title="Dead-letter queue"
         description="Review failed alert deliveries and send them again after fixing the destination."
@@ -45,7 +45,7 @@ export default function PipelinePage() {
             {isLoading ? (
               <p className="p-5 text-[13px] text-[var(--text3)]">Loading failed deliveries…</p>
             ) : error ? (
-              <div className="flex items-center justify-between gap-4 p-5">
+              <div className="min-w-0 flex items-center justify-between gap-4 p-5">
                 <p role="alert" className="text-[13px] text-[var(--red)]">{apiErrorMessage(error, "Could not load failed deliveries.")}</p>
                 <Button variant="secondary" onClick={() => void refetch()}>Retry</Button>
               </div>
@@ -63,7 +63,7 @@ export default function PipelinePage() {
                       <Td className="font-[family-name:var(--mono)] text-[12px] text-[var(--text2)]">{letter.payloadSize}</Td>
                       <Td><Timestamp value={letter.timestamp} /></Td>
                       <Td>
-                        <div className="flex justify-end" onClick={(event) => event.stopPropagation()}>
+                        <div className="min-w-0 flex justify-end" onClick={(event) => event.stopPropagation()}>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button variant="ghost" className="h-8 w-8 p-0" aria-label={`Actions for ${letter.routeName}`}>
@@ -90,7 +90,7 @@ export default function PipelinePage() {
               </Table>
             )}
           </SectionCard>
-          <div className="flex justify-end">
+          <div className="min-w-0 flex justify-end">
             <Button variant="ghost" className="text-[var(--red)]" disabled={!deadLetters.length || busy} onClick={() => setPurgeOpen(true)}>
               Discard queue
             </Button>

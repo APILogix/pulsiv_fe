@@ -22,7 +22,7 @@ import {
 function DiscoveryResult({ discovery }: { discovery: SsoDiscoveryResult }) {
   if (discovery.providers.length === 0) return null;
   return (
-    <div className="flex flex-col gap-2">
+    <div className="min-w-0 flex flex-col gap-2">
       <p className="text-[12px] text-[var(--text3)]">
         Identity providers for <span className="font-mono text-[var(--text2)]">{discovery.domain}</span>
       </p>

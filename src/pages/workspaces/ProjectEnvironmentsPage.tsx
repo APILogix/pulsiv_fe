@@ -139,7 +139,7 @@ function EnvironmentFields({ environment, allowDefault }: { environment?: Projec
         </select>
       </DialogField>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <DialogField label="Name" name="name" required>
           <input
             id="name"
@@ -170,7 +170,7 @@ function EnvironmentFields({ environment, allowDefault }: { environment?: Projec
       </div>
 
       <DialogField label="Color" name="color" required hint="Six-digit hex color, such as #2563EB.">
-        <div className="flex items-center gap-2">
+        <div className="min-w-0 flex items-center gap-2">
           <input
             type="color"
             value={/^#[0-9A-Fa-f]{6}$/.test(color) ? color : "#64748B"}
@@ -293,7 +293,7 @@ function EnvironmentRow({
         <Timestamp value={environment.updatedAt} />
       </SheetCell>
       <SheetCell align="right">
-        <div className="flex items-center justify-end gap-1.5">
+        <div className="min-w-0 flex items-center justify-end gap-1.5">
           {deleted ? (
             <>
               <UiButton variant="outline" size="sm" onClick={onRestore} aria-label={`Restore ${environment.name}`}>

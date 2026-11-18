@@ -63,7 +63,7 @@ export default function RuntimeMetricsPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="min-w-0 flex flex-col gap-4">
       <PageHeader
         title="Runtime metrics"
         actions={<TimeRangePicker />}
@@ -92,7 +92,7 @@ export default function RuntimeMetricsPage() {
             />
           </Panel>
 
-          <div className="grid gap-4 xl:grid-cols-2">
+          <div className="min-w-0 grid gap-4 xl:grid-cols-2">
             <Panel title="Process memory" description="Resident set size and memory held outside the V8 heap.">
               <TimeSeriesChart
                 window={window}

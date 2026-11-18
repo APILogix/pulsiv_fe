@@ -23,7 +23,7 @@ export default function SlackErrorPage() {
 
   return (
     <div className={RESULT_SHELL}>
-      <div className="pulse-grid pulse-aurora pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="min-w-0 pulse-grid pulse-aurora pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pulse-rise relative z-10 w-full max-w-[460px]">
         <AuthCard>
           <AuthResult
@@ -43,7 +43,7 @@ export default function SlackErrorPage() {
               </>
             }
           >
-            <div className="flex flex-col gap-4 text-left">
+            <div className="min-w-0 flex flex-col gap-4 text-left">
               {reason && (
                 <Notice tone="red" title="Reported reason">
                   <MonospaceText value={reason} />

@@ -99,12 +99,12 @@ export function InfiniteTable<T>({
 
   const gridTemplate = useMemo(() => {
     const colWidths = columns.map((c) => c.width ?? "1fr").join(" ");
-    return selectable ? `32px ${colWidths}` : colWidths;
+    return selectable ? `44px ${colWidths}` : colWidths;
   }, [columns, selectable]);
 
   // Sticky pagination footer — always visible, never scrolled away
   const paginationFooter = (onPreviousPage || onNextPage) ? (
-    <div className="flex h-11 shrink-0 items-center justify-between border-t border-[var(--border)] bg-[var(--bg1)] px-4 text-[12px] text-[var(--text3)]">
+    <div className="flex min-h-14 flex-wrap gap-2 shrink-0 items-center justify-between border-t border-[var(--border)] bg-[var(--bg1)] px-4 text-[12px] text-[var(--text3)]">
       <div>
         <span>Showing <span className="font-[family-name:var(--mono)] tabular-nums text-[var(--text2)]">{items.length}</span> rows</span>
         {pagination?.limit ? <span> · page size <span className="font-[family-name:var(--mono)] tabular-nums">{pagination.limit}</span></span> : null}
@@ -137,7 +137,9 @@ export function InfiniteTable<T>({
   ) : null;
 
   return (
-    <div className={cn("flex min-h-0 flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}>
+    <div className={cn("infinite-table flex min-h-[320px] min-w-0 flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}>
+      <div tabIndex={0} role="region" aria-label="Results table, scroll for more columns" className="min-w-0 overflow-x-auto">
+      <div className="flex h-[min(60dvh,560px)] min-w-[720px] flex-col">
       {/* Sticky column header row */}
       <div
         className="grid shrink-0 items-center gap-3 border-b border-[var(--border)] bg-[var(--bg1)] px-4 py-2.5 text-[12px] font-medium text-[var(--text3)] select-none"
@@ -149,9 +151,9 @@ export function InfiniteTable<T>({
             onClick={() => onSelectAllToggle?.(visibleKeys)}
             aria-label="Select all rows"
             className={cn(
-              "flex size-4 items-center justify-center rounded border transition-colors cursor-pointer",
+              "flex size-11 items-center justify-center rounded border transition-colors cursor-pointer",
               isAllSelected
-                ? "border-[var(--brand)] bg-[var(--brand)] text-[var(--bg)]"
+                ? "border-[var(--brand)] bg-[var(--brand)] text-[var(--brand-fg)]"
                 : "border-[var(--border2)] bg-[var(--bg1)] hover:border-[var(--text2)]"
             )}
           >
@@ -170,7 +172,7 @@ export function InfiniteTable<T>({
             {Array.from({ length: 10 }).map((_, i) => (
               <div
                 key={i}
-                className="grid items-center gap-3 border-b border-[var(--border)] px-4 h-[44px] last:border-0"
+                className="grid items-center gap-3 border-b border-[var(--border)] px-4 h-[52px] last:border-0"
                 style={{ gridTemplateColumns: gridTemplate }}
               >
                 {selectable && <Skeleton className="size-4 rounded" />}
@@ -201,7 +203,7 @@ export function InfiniteTable<T>({
           )}
           height="fill"
           items={visibleItems}
-          rowHeight={44}
+          rowHeight={52}
           getKey={getKey}
           onEndReached={handleEndReached}
           renderRow={(item) => {
@@ -238,7 +240,7 @@ export function InfiniteTable<T>({
                     }}
                     aria-label={`Select row ${key}`}
                     className={cn(
-                      "flex size-4 items-center justify-center rounded border transition-colors cursor-pointer",
+                      "flex size-11 items-center justify-center rounded border transition-colors cursor-pointer",
                       selected
                         ? "border-[var(--brand)] bg-[var(--brand)] text-[var(--bg)]"
                         : "border-[var(--border2)] bg-[var(--bg1)] hover:border-[var(--text2)]"
@@ -256,6 +258,7 @@ export function InfiniteTable<T>({
         />
       )}
 
+      </div></div>
       {/* Always-visible pagination footer — never inside the scroll area */}
       {paginationFooter}
     </div>

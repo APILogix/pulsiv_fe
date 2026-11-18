@@ -34,7 +34,7 @@ export function AuthLayout() {
         data-auth-shell=""
         className={cn(
           "relative h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-[var(--bg)] font-sans text-[var(--text)] antialiased caret-[var(--text)] selection:bg-[var(--text)] selection:text-[var(--bg)] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]",
-          split && "lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(460px,1fr)]"
+          split && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(460px,1.05fr)]"
         )}
       >
         <div className="absolute right-5 top-5 z-20 sm:right-8 sm:top-8"><ThemeSwitcher /></div>
@@ -53,7 +53,7 @@ export function AuthLayout() {
           {/* Symmetric clearance keeps the column on the true centre, not the
               centre of whatever the header leaves over. */}
           <div className={cn("flex flex-1 items-center justify-center px-6 py-24 sm:px-10", split && "lg:py-12")}>
-            <div className="pulse-rise w-full max-w-[400px]">
+            <div className="pulse-rise w-full max-w-[400px] auth-form-column">
               {/* Lazy pages resolve inside the shell so the panel never flashes away. */}
               <Suspense fallback={<AuthCardSkeleton />}>
                 <Outlet />

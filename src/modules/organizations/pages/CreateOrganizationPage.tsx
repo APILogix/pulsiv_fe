@@ -87,7 +87,7 @@ function WorkspaceUrl({
         </span>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5">
+      <div className="min-w-0 flex shrink-0 items-center gap-1.5">
         {status === 'checking' && (
           <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--text3)]">
             <Loader2 className="size-3 animate-spin text-emerald-400" aria-hidden="true" />
@@ -130,7 +130,7 @@ function OwnerLimitReached({ owned }: { owned: BootstrapOwnedOrganization | null
   const archived = owned?.status === 'archived';
 
   return (
-    <div className="flex flex-col">
+    <div className="min-w-0 flex flex-col">
       <AuthHeading
         title="You already own an organization"
         description={
@@ -159,7 +159,7 @@ function OwnerLimitReached({ owned }: { owned: BootstrapOwnedOrganization | null
       </p>
 
       {owned && (
-        <div className="mt-6 flex flex-col gap-3">
+        <div className="min-w-0 mt-6 flex flex-col gap-3">
           <AuthLinkButton to={`/${owned.slug}/dashboard`}>Open {owned.name}</AuthLinkButton>
           <AuthNote>
             Or go to <AuthLink to={`/${owned.slug}/admin/settings`}>organization settings</AuthLink> to transfer ownership.
@@ -296,7 +296,7 @@ export default function CreateOrganizationPage() {
   const ownerLimitReached = !creation.allowed && !creating;
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[var(--bg)] font-sans text-[var(--text)] antialiased caret-[var(--text)] selection:bg-[var(--text)] selection:text-[var(--bg)]">
+    <div className="min-w-0 flex min-h-[100dvh] flex-col bg-[var(--bg)] font-sans text-[var(--text)] antialiased caret-[var(--text)] selection:bg-[var(--text)] selection:text-[var(--bg)]">
       <header className="flex items-center justify-between gap-4 px-6 pt-6 sm:px-10 sm:pt-8">
         <Wordmark />
         {backTo ? (
@@ -325,7 +325,7 @@ export default function CreateOrganizationPage() {
             <fieldset disabled={creating} className="m-0 flex min-w-0 flex-col gap-5 border-0 p-0">
               <legend className="sr-only">Organization details</legend>
 
-              <div className="flex flex-col gap-2">
+              <div className="min-w-0 flex flex-col gap-2">
                 <AuthField label="Organization name" htmlFor={ids.name} error={nameError ?? undefined}>
                   <input
                     id={ids.name}
@@ -354,7 +354,7 @@ export default function CreateOrganizationPage() {
               <AuthCallout icon={AlertTriangle} tone="danger" role="alert" title={formError} />
             )}
 
-            <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-5">
+            <div className="min-w-0 flex flex-col gap-3 border-t border-[var(--border)] pt-5">
               <AuthButton type="submit" disabled={!canSubmit} pending={creating}>
                 {submitLabel}
               </AuthButton>

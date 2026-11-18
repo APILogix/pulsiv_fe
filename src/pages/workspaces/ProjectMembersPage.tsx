@@ -210,10 +210,10 @@ export default function ProjectMembersPage() {
             <SheetRow key={member.id} muted={member.status === "removed" || member.status === "inactive"}>
               {/* Member identity with avatar initials */}
               <SheetCell className="w-[24%] min-w-[200px]">
-                <div className="flex items-center gap-3">
+                <div className="min-w-0 flex items-center gap-3">
                   <div
                     aria-hidden="true"
-                    className="flex size-8 shrink-0 select-none items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg2)] text-[11.5px] font-semibold tracking-wide text-[var(--text2)] ring-1 ring-inset ring-[var(--border)]"
+                    className="min-w-0 flex size-8 shrink-0 select-none items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg2)] text-[11.5px] font-semibold tracking-wide text-[var(--text2)] ring-1 ring-inset ring-[var(--border)]"
                   >
                     {initials}
                   </div>
@@ -270,7 +270,7 @@ export default function ProjectMembersPage() {
 
               {/* Formatted Date joined */}
               <SheetCell className={`w-[16%] min-w-[140px] ${HIDE_BELOW_MD}`}>
-                <div className="flex flex-col">
+                <div className="min-w-0 flex flex-col">
                   <span className="text-[12.5px] font-medium tabular-nums text-[var(--text)]">
                     {formatDate(joinedDate)}
                   </span>

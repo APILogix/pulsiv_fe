@@ -375,7 +375,7 @@ export default function SsoPage() {
                 </UiButton>
               }
             >
-              <div className="flex flex-col gap-4">
+              <div className="min-w-0 flex flex-col gap-4">
                 <EndpointField label="Entity ID" value={entityId} />
                 <EndpointField label="Assertion consumer service URL" value={acsUrl} />
                 <EndpointField label="Single logout URL" value={sloUrl} />

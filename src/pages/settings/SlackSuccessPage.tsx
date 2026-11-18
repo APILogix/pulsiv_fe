@@ -33,7 +33,7 @@ const INITIAL_CHANNEL_STATE: ChannelState = { error: null };
 function ResultShell({ children }: { children: React.ReactNode }) {
   return (
     <div className={RESULT_SHELL}>
-      <div className="pulse-grid pulse-aurora pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="min-w-0 pulse-grid pulse-aurora pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pulse-rise relative z-10 w-full max-w-[460px]">{children}</div>
     </div>
   );
@@ -108,7 +108,7 @@ export default function SlackSuccessPage() {
           }
         >
           {loading ? (
-            <div className="flex flex-col gap-3">
+            <div className="min-w-0 flex flex-col gap-3">
               <Skeleton className="h-4 w-32" />
               <Skeleton className="h-10 w-full rounded-[9px]" />
               <Skeleton className="h-3 w-3/4" />
@@ -146,7 +146,7 @@ export default function SlackSuccessPage() {
                 </select>
               </AuthField>
 
-              <div className="flex flex-col gap-2.5">
+              <div className="min-w-0 flex flex-col gap-2.5">
                 <AuthSubmit pendingLabel="Saving…">Save and continue</AuthSubmit>
                 <AuthButton
                   type="button"

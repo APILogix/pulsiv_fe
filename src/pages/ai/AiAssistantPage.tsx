@@ -52,12 +52,12 @@ function ExecutionProgress() {
   }, [steps.length]);
 
   return (
-    <div className="flex flex-col gap-1.5 py-1 font-[family-name:var(--mono)] text-[12px] text-[var(--text2)]">
-      <div className="flex items-center gap-2">
+    <div className="min-w-0 flex flex-col gap-1.5 py-1 font-[family-name:var(--mono)] text-[12px] text-[var(--text2)]">
+      <div className="min-w-0 flex items-center gap-2">
         <Loader2 className="size-3.5 animate-spin text-[var(--brand)]" />
         <span>{steps[stepIndex]}</span>
       </div>
-      <div className="flex items-center gap-2 text-[10.5px] text-[var(--text3)] pl-5">
+      <div className="min-w-0 flex items-center gap-2 text-[10.5px] text-[var(--text3)] pl-5">
         <span className={stepIndex >= 0 ? "text-[var(--green)] font-medium" : ""}>✓ Errors</span>
         <span className={stepIndex >= 1 ? "text-[var(--green)] font-medium" : ""}>✓ Traces</span>
         <span className={stepIndex >= 2 ? "text-[var(--green)] font-medium" : ""}>● Deployments</span>
@@ -255,7 +255,7 @@ export default function AiAssistantPage() {
   };
 
   return (
-    <div className="flex flex-col gap-4" style={{ height: "calc(100vh - var(--header-height) - 3rem)" }}>
+    <div className="min-w-0 flex flex-col gap-4" style={{ height: "calc(100vh - var(--header-height) - 3rem)" }}>
       <PageHero
         eyebrow="Artificial Intelligence"
         title="AI Assistant"
@@ -263,10 +263,10 @@ export default function AiAssistantPage() {
         icon={MessagesSquare}
       />
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <div className="min-w-0 grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
         {/* Conversation history */}
         <aside className="hidden min-h-0 flex-col rounded-[14px] border border-[var(--border)] bg-[var(--bg1)] lg:flex">
-          <div className="flex items-center justify-between border-b border-[var(--border)] px-3 py-2.5">
+          <div className="min-w-0 flex items-center justify-between border-b border-[var(--border)] px-3 py-2.5">
             <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--text3)]">History</span>
             <button
               type="button"
@@ -276,7 +276,7 @@ export default function AiAssistantPage() {
               <Plus className="size-3.5" /> New
             </button>
           </div>
-          <div className="sidebar-scroll min-h-0 flex-1 overflow-y-auto p-2">
+          <div className="min-w-0 sidebar-scroll min-h-0 flex-1 overflow-y-auto p-2">
             {conversations.length === 0 ? (
               <p className="px-2 py-6 text-center text-[12.5px] text-[var(--text3)]">No conversations yet.</p>
             ) : (
@@ -323,17 +323,17 @@ export default function AiAssistantPage() {
 
         {/* Thread */}
         <section className="flex min-h-0 flex-col rounded-[14px] border border-[var(--border)] bg-[var(--bg)]">
-          <div ref={threadRef} className="sidebar-scroll min-h-0 flex-1 overflow-y-auto p-4">
+          <div ref={threadRef} className="min-w-0 sidebar-scroll min-h-0 flex-1 overflow-y-auto p-4">
             {messages.length === 0 ? (
-              <div className="flex h-full flex-col items-center justify-center gap-5 py-8 text-center">
+              <div className="min-w-0 flex h-full flex-col items-center justify-center gap-5 py-8 text-center">
                 <IconChip icon={Sparkles} tone="ai" size="lg" />
                 <div>
-                  <h3 className="text-[15px] font-semibold text-[var(--text)]">Ask about your monitoring data</h3>
+                  <h3 className="text-[length:var(--type-body)] font-semibold text-[var(--text)]">Ask about your monitoring data</h3>
                   <p className="mx-auto mt-1 max-w-[46ch] text-[13px] text-[var(--text2)]">
                     The Assistant only answers from your organization's telemetry and always cites its sources.
                   </p>
                 </div>
-                <div className="grid w-full max-w-xl grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="min-w-0 grid w-full max-w-xl grid-cols-1 gap-2 sm:grid-cols-2">
                   {SUGGESTED_PROMPTS.map((p) => (
                     <button
                       key={p}
@@ -347,7 +347,7 @@ export default function AiAssistantPage() {
                 </div>
               </div>
             ) : (
-              <div className="flex flex-col gap-4">
+              <div className="min-w-0 flex flex-col gap-4">
                 {messages.map((m) => (
                   <MessageBubble key={m.id} message={m} />
                 ))}
@@ -357,7 +357,7 @@ export default function AiAssistantPage() {
 
           {/* Follow-ups */}
           {followUps.length > 0 && !chat.isPending && (
-            <div className="flex flex-wrap gap-2 border-t border-[var(--border)] px-4 py-2.5">
+            <div className="min-w-0 flex flex-wrap gap-2 border-t border-[var(--border)] px-4 py-2.5">
               {followUps.map((f) => (
                 <button
                   key={f}
@@ -374,8 +374,8 @@ export default function AiAssistantPage() {
           {/* Composer */}
           <form onSubmit={handleSubmit} className="border-t border-[var(--border)] p-3 space-y-2">
             {activeContext && (
-              <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--brand)]/30 bg-[var(--brand-bg)] px-3 py-1.5 text-[12px]">
-                <div className="flex items-center gap-2 text-[var(--brand)]">
+              <div className="min-w-0 flex items-center justify-between gap-2 rounded-lg border border-[var(--brand)]/30 bg-[var(--brand-bg)] px-3 py-1.5 text-[12px]">
+                <div className="min-w-0 flex items-center gap-2 text-[var(--brand)]">
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-wider">Context</span>
                   <span className="font-semibold">{activeContext.type}:</span>
                   <span className="font-mono font-medium">{activeContext.id}</span>
@@ -390,7 +390,7 @@ export default function AiAssistantPage() {
                 </button>
               </div>
             )}
-            <div className="flex items-end gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg1)] p-2 focus-within:border-[var(--ai)]">
+            <div className="min-w-0 flex items-end gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg1)] p-2 focus-within:border-[var(--ai)]">
               <textarea
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}

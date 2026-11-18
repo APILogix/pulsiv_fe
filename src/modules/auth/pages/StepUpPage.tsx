@@ -107,7 +107,7 @@ export default function StepUpPage() {
       {isLoading ? (
         <AuthPending>Starting verification…</AuthPending>
       ) : !challenge ? (
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           <AuthCallout icon={ShieldAlert} tone="danger" role="alert" title="Verification couldn't start">
             {loadError || 'The verification challenge could not be started.'}
           </AuthCallout>
@@ -116,7 +116,7 @@ export default function StepUpPage() {
           </AuthButton>
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           <ActiveMethodFact type={challenge.device_type} />
 
           {passkeyError && (

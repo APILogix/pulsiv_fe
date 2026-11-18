@@ -28,7 +28,7 @@ export default function CreateReportPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6 pb-10 max-w-2xl">
+    <div className="min-w-0 flex flex-col gap-6 pb-10 max-w-2xl">
       <PageHeader 
         title="Create Scheduled Report" 
         description="Build a new customized email report to automatically send updates to members."
@@ -50,7 +50,7 @@ export default function CreateReportPage() {
 
           <div>
             <label htmlFor="report-recipient-email" className="text-[12px] font-semibold text-[var(--text2)] uppercase tracking-wider block mb-2">Recipients</label>
-            <div className="flex gap-2">
+            <div className="min-w-0 flex gap-2">
               <input 
                 id="report-recipient-email"
                 type="email" 
@@ -62,9 +62,9 @@ export default function CreateReportPage() {
               <Button variant="secondary" type="button" onClick={() => addEmail()}><Plus className="size-4 mr-1" /> Add</Button>
             </div>
             
-            <div className="flex flex-wrap gap-2 mt-3">
+            <div className="min-w-0 flex flex-wrap gap-2 mt-3">
               {emails.map((email, idx) => (
-                <div key={email} className="flex items-center gap-1.5 bg-[var(--bg3)] px-2.5 py-1 rounded-full text-xs text-[var(--text2)] border border-[var(--border)]">
+                <div key={email} className="min-w-0 flex items-center gap-1.5 bg-[var(--bg3)] px-2.5 py-1 rounded-full text-xs text-[var(--text2)] border border-[var(--border)]">
                   <span>{email}</span>
                   <button type="button" aria-label={`Remove ${email}`} onClick={() => removeEmail(idx)} className="text-[var(--text3)] hover:text-[var(--text)]">
                     <X className="size-3" />
@@ -77,7 +77,7 @@ export default function CreateReportPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 mt-4 pt-4 border-t border-[var(--border)]">
+          <div className="min-w-0 flex items-center justify-end gap-3 mt-4 pt-4 border-t border-[var(--border)]">
             <Button variant="ghost" type="button" onClick={() => navigate("/dashboards/reports")}>Cancel</Button>
             <SubmitButton><Mail className="size-4 mr-2" /> Schedule report</SubmitButton>
           </div>

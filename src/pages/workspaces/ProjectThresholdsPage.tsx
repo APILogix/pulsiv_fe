@@ -555,7 +555,7 @@ export default function ProjectThresholdsPage() {
               </SheetCell>
 
               <SheetCell className={HIDE_BELOW_LG}>
-                <div className="flex flex-col gap-0.5 leading-[1.35]">
+                <div className="min-w-0 flex flex-col gap-0.5 leading-[1.35]">
                   <span className="font-[family-name:var(--mono)] text-[12px] tabular-nums text-[var(--text)]">
                     {formatDuration(effectiveWindow)}
                   </span>
@@ -607,7 +607,7 @@ export default function ProjectThresholdsPage() {
                 </>
               ) : (
                 <SheetCell colSpan={2} align="right">
-                  <div className="flex items-center justify-end">
+                  <div className="min-w-0 flex items-center justify-end">
                     <UiButton
                       variant="outline"
                       size="sm"
@@ -691,7 +691,7 @@ export default function ProjectThresholdsPage() {
                 {policiesPage ? `Page ${page + 1} of ${pageCount}.` : `Page ${page + 1}.`} Search and filters apply to the
                 rules on this page.
               </span>
-              <div className="flex items-center gap-2">
+              <div className="min-w-0 flex items-center gap-2">
                 <UiButton
                   variant="outline"
                   size="sm"

@@ -127,7 +127,7 @@ export function RemoteConfigNav({
           if (items.length === 0) return null;
 
           return (
-            <div key={groupId} className="flex flex-col gap-px">
+            <div key={groupId} className="min-w-0 flex flex-col gap-px">
               <p className="px-2.5 pb-1 text-[12px] text-[var(--text3)]">{title}</p>
 
               {items.map((item) => {

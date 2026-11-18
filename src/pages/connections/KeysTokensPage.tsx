@@ -73,14 +73,14 @@ export default function KeysTokensPage() {
         </p>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+          <div className="min-w-0 grid grid-cols-2 gap-4 lg:grid-cols-3">
             <KpiCard label="Keys" value={keys.length} />
             <KpiCard label="Active" value={keys.filter((key) => key.status === "active").length} />
             <KpiCard label="Revoked or inactive" value={keys.filter((key) => key.status !== "active").length} />
           </div>
 
           {error ? (
-            <div className="flex items-center justify-between gap-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)] p-4">
+            <div className="min-w-0 flex items-center justify-between gap-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)] p-4">
               <p role="alert" className="text-[13px] text-[var(--red)]">{apiErrorMessage(error, "Could not load API keys.")}</p>
               <Button variant="secondary" onClick={() => void refetch()}>Retry</Button>
             </div>

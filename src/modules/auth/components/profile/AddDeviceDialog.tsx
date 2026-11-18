@@ -157,7 +157,7 @@ export function AddDeviceDialog({ open, onOpenChange, onComplete }: Props) {
                     onClick={() => pick(m)}
                     className="w-full flex items-center gap-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)] px-4 py-3.5 text-left hover:border-[var(--brand)]/40 hover:bg-[var(--bg3)] transition-colors"
                   >
-                    <div className="size-10 rounded-[var(--radius)] bg-[var(--bg1)] border border-[var(--border2)] flex items-center justify-center text-[var(--text)] shrink-0">
+                    <div className="min-w-0 size-10 rounded-[var(--radius)] bg-[var(--bg1)] border border-[var(--border2)] flex items-center justify-center text-[var(--text)] shrink-0">
                       <Icon size={18} className="stroke-[1.5]" />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -189,7 +189,7 @@ export function AddDeviceDialog({ open, onOpenChange, onComplete }: Props) {
                 className="border-[var(--border2)] bg-[var(--bg2)] text-[var(--text)] focus-visible:ring-1 focus-visible:ring-[var(--brand)]"
               />
             </div>
-            <div className="flex justify-end gap-2 pt-4">
+            <div className="min-w-0 flex justify-end gap-2 pt-4">
               <Button variant="outline" onClick={() => setStep('choose')} className="border-[var(--border2)] bg-[var(--bg2)] text-[var(--text)] hover:bg-[var(--bg3)]">Back</Button>
               <Button onClick={startEnrollment} disabled={busy} className="bg-[var(--brand)] text-[var(--brand-fg)] font-semibold hover:opacity-90">
                 {busy && <Loader2 className="mr-2 size-3.5 animate-spin" />}
@@ -205,7 +205,7 @@ export function AddDeviceDialog({ open, onOpenChange, onComplete }: Props) {
               <DialogTitle>Scan the QR code</DialogTitle>
               <DialogDescription className="text-[var(--text3)]">Scan with your authenticator app, then enter the 6-digit code.</DialogDescription>
             </DialogHeader>
-            <div className="flex flex-col items-center gap-4 pt-2">
+            <div className="min-w-0 flex flex-col items-center gap-4 pt-2">
               {totpQrCodeUrl ? (
                 <div className="bg-white p-3.5 rounded-[var(--radius-lg)] shadow-sm">
                   <img
@@ -240,7 +240,7 @@ export function AddDeviceDialog({ open, onOpenChange, onComplete }: Props) {
                 />
               </div>
             </div>
-            <div className="flex justify-end gap-2 pt-4">
+            <div className="min-w-0 flex justify-end gap-2 pt-4">
               <Button variant="outline" onClick={() => setStep('configure')} className="border-[var(--border2)] bg-[var(--bg2)] text-[var(--text)] hover:bg-[var(--bg3)]">
                 Back
               </Button>
@@ -270,7 +270,7 @@ export function AddDeviceDialog({ open, onOpenChange, onComplete }: Props) {
               />
               <button type="button" onClick={resendEmail} className="text-[12px] text-[var(--text)] hover:underline transition-colors">Resend code</button>
             </div>
-            <div className="flex justify-end gap-2 pt-4">
+            <div className="min-w-0 flex justify-end gap-2 pt-4">
               <Button onClick={verifyCode} disabled={busy || code.length !== 6} className="bg-[var(--brand)] text-[var(--brand-fg)] font-semibold hover:opacity-90">
                 {busy && <Loader2 className="mr-2 size-3.5 animate-spin" />} Verify
               </Button>
@@ -286,16 +286,16 @@ export function AddDeviceDialog({ open, onOpenChange, onComplete }: Props) {
                 Store these in a safe place. Each code works once and they won't be shown again.
               </DialogDescription>
             </DialogHeader>
-            <div className="grid grid-cols-2 gap-2 pt-2">
+            <div className="min-w-0 grid grid-cols-2 gap-2 pt-2">
               {backupCodes.map((c) => (
                 <code key={c} className="text-[13px] font-mono text-[var(--text)] bg-[var(--bg2)] border border-[var(--border2)] rounded px-2 py-1.5 text-center">{c}</code>
               ))}
             </div>
-            <div className="flex gap-2 pt-3">
+            <div className="min-w-0 flex gap-2 pt-3">
               <Button variant="outline" onClick={copyCodes} className="flex-1 border-[var(--border2)] bg-[var(--bg2)] text-[var(--text)] hover:bg-[var(--bg3)]"><Copy size={14} className="mr-1.5" /> Copy</Button>
               <Button variant="outline" onClick={downloadCodes} className="flex-1 border-[var(--border2)] bg-[var(--bg2)] text-[var(--text)] hover:bg-[var(--bg3)]"><Download size={14} className="mr-1.5" /> Download</Button>
             </div>
-            <div className="flex justify-end pt-3">
+            <div className="min-w-0 flex justify-end pt-3">
               <Button onClick={close} className="bg-[var(--brand)] text-[var(--brand-fg)] font-semibold hover:opacity-90">Done</Button>
             </div>
           </>

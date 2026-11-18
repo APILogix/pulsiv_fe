@@ -1,0 +1,5 @@
+
+> lynktrace_fe@0.0.0 typecheck
+> tsc -b --pretty false
+
+src/shared/ui/pulse/controls.tsx(59,13): error TS1005: '}' expected.

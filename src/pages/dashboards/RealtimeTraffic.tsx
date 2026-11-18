@@ -173,7 +173,7 @@ export default function RealtimeTraffic() {
         />
       </Panel>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Panel title="Status mix" meta="Share of responses, now">
           <SplitBar
             label="Responses by status class right now"

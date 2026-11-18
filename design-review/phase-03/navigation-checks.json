@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "name": "Mobile content has full viewport width",
+      "passed": true,
+      "actual": 360
+    },
+    {
+      "name": "Drawer names and primary navigation are available",
+      "passed": true
+    },
+    {
+      "name": "Keyboard Tab stays inside the modal drawer",
+      "passed": true,
+      "actual": [
+        "<button type=\"button\" aria-label=\"Open Observe\" aria-expanded=\"true\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)] bg-[var",
+        "<button type=\"button\" aria-label=\"Open Workspaces\" aria-expanded=\"false\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)] tex",
+        "<button type=\"button\" aria-label=\"Open Alerts &amp; Incidents\" aria-expanded=\"false\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--b",
+        "<button type=\"button\" aria-label=\"Open AI Intelligence\" aria-expanded=\"false\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)",
+        "<button type=\"button\" aria-label=\"Open Organization\" aria-expanded=\"false\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)] t",
+        "<button type=\"button\" aria-label=\"Open Billing\" aria-expanded=\"false\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)] text-[",
+        "<button type=\"button\" class=\"group/nav-heading flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius)] px-2.5 text-[12px] font-medium tracking-[-0.005em] transition-colors duration-150 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring",
+        "<a aria-current=\"page\" title=\"High-level service overview backed by analytics dashboard endpoints.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-vi",
+        "<button type=\"button\" class=\"group/nav-heading flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius)] px-2.5 text-[12px] font-medium tracking-[-0.005em] transition-colors duration-150 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring",
+        "<a title=\"Traffic and request-overview surfaces.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)] t",
+        "<a title=\"Triage grouped errors and resolution state.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border",
+        "<a title=\"Fingerprint-grouped error issue triage and resolution.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[v",
+        "<a title=\"Distributed traces across services and spans.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bord",
+        "<a title=\"Searchable, tailing log stream across services.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bo",
+        "<button type=\"button\" class=\"group/nav-heading flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius)] px-2.5 text-[12px] font-medium tracking-[-0.005em] transition-colors duration-150 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring",
+        "<a title=\"Latency percentiles, distribution, and the endpoints that own the tail.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focu",
+        "<a title=\"Custom counters, gauges, and histograms.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)]",
+        "<a title=\"V8 / Node.js internals: heap usage and active handles.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[v",
+        "<a title=\"CPU and memory profiles captured from running processes.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-",
+        "<a title=\"Event loop lag and utilization for Node.js services.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var",
+        "<a title=\"Garbage collection pauses and long collection events.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[va",
+        "<button type=\"button\" class=\"group/nav-heading flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius)] px-2.5 text-[12px] font-medium tracking-[-0.005em] transition-colors duration-150 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring",
+        "<a title=\"Scheduled job check-ins and missed-execution monitoring.\" class=\"group/nav-row relative flex min-h-11 items-center gap-2.5 rounded-[var(--radius)] px-2.5 no-underline text-[13px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-",
+        "<button type=\"button\" title=\"Refresh Quota Summary\" class=\"p-1 text-[var(--text3)] hover:text-[var(--text)] rounded transition-colors cursor-pointer\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"",
+        "<button data-slot=\"sheet-close\" data-variant=\"ghost\" data-size=\"icon-sm\" class=\"group/button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius)] border border-transparent bg-clip-padding text-[13px] font-medium whitespace-nowrap transition-[color,background-color,border-",
+        "<a aria-label=\"Go to dashboard\" class=\"flex h-[var(--header-height)] w-full shrink-0 items-center justify-center border-b border-[var(--border)] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--border2)]\" href=\"/acme/dashboard\" data-d",
+        "<a aria-label=\"Home\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)] text-[var(--text3)] hover:bg-[var(--bg2)] hover:text-[v",
+        "<button type=\"button\" aria-label=\"Open Dashboards\" aria-expanded=\"false\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)] tex",
+        "<button type=\"button\" aria-label=\"Open Observe\" aria-expanded=\"true\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)] bg-[var",
+        "<button type=\"button\" aria-label=\"Open Workspaces\" aria-expanded=\"false\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)] tex",
+        "<button type=\"button\" aria-label=\"Open Alerts &amp; Incidents\" aria-expanded=\"false\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--b",
+        "<button type=\"button\" aria-label=\"Open AI Intelligence\" aria-expanded=\"false\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)",
+        "<button type=\"button\" aria-label=\"Open Organization\" aria-expanded=\"false\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)] t",
+        "<button type=\"button\" aria-label=\"Open Billing\" aria-expanded=\"false\" class=\"rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)] text-[",
+        "<button type=\"button\" class=\"group/nav-heading flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius)] px-2.5 text-[12px] font-medium tracking-[-0.005em] transition-colors duration-150 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring"
+      ]
+    },
+    {
+      "name": "Escape restores focus to the menu trigger",
+      "passed": true
+    },
+    {
+      "name": "Selecting a page closes the drawer and preserves the destination",
+      "passed": true
+    },
+    {
+      "name": "Desktop navigation returns after resize",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

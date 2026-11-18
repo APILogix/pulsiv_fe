@@ -129,7 +129,7 @@ export default function EffectiveAuthPolicyPage() {
   const facts = entries.length > 0 ? heroFacts(record) : null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Account security"
         title="Authentication policy"
@@ -140,7 +140,7 @@ export default function EffectiveAuthPolicyPage() {
       </PageHero>
 
       {isLoading ? (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="min-w-0 grid gap-4 sm:grid-cols-2">
           {SKELETON_SLOTS.map((slot) => (
             <CardSkeleton key={slot} />
           ))}
@@ -177,7 +177,7 @@ export default function EffectiveAuthPolicyPage() {
             icon={Braces}
             tone="ai"
           >
-            <div className="flex flex-col gap-3">
+            <div className="min-w-0 flex flex-col gap-3">
               <Notice tone="blue">
                 Values here mirror the rows above. Share this payload when reporting a policy issue.
               </Notice>

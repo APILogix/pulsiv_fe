@@ -100,7 +100,7 @@ function summarizeMonitors(rows: CronRow[]): MonitorSummary[] {
 function MonitorBoard({ monitors, loading, onPick }: { monitors: MonitorSummary[]; loading: boolean; onPick: (slug: string) => void }) {
   if (loading) {
     return (
-      <div className="flex flex-col gap-2 p-5">
+      <div className="min-w-0 flex flex-col gap-2 p-5">
         {Array.from({ length: 3 }, (_, i) => <div key={i} className="h-8 animate-pulse rounded-[var(--radius)] bg-[var(--bg2)]" />)}
       </div>
     );
@@ -237,7 +237,7 @@ export default function CronsPage() {
     : [...baseColumns, { key: "env", header: "Environment", width: "118px", cell: (c: CronRow) => <EnvironmentBadge environment={c.environment} /> }];
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="min-w-0 flex flex-col gap-4">
       <PageHeader
         title="Cron check-ins"
         actions={<TimeRangePicker />}

@@ -120,9 +120,9 @@ export function SpanDetailDrawer({
       {/* Slide-out Drawer */}
       <aside className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[640px] flex-col border-l border-[var(--border)] bg-[var(--bg1)] animate-in slide-in-from-right duration-200">
         {/* Drawer Header */}
-        <div className="flex shrink-0 items-start justify-between border-b border-[var(--border)] p-5">
+        <div className="min-w-0 flex shrink-0 items-start justify-between border-b border-[var(--border)] p-5">
           <div className="flex min-w-0 flex-col gap-1.5">
-            <div className="flex items-center gap-2">
+            <div className="min-w-0 flex items-center gap-2">
               <span
                 className={cn(
                   "rounded-[4px] border px-2 py-0.5 font-[family-name:var(--mono)] text-[10px] font-semibold  ",
@@ -150,12 +150,12 @@ export function SpanDetailDrawer({
               )}
             </div>
             <h2
-              className="truncate font-[family-name:var(--mono)] text-[16px] font-semibold text-[var(--text)]"
+              className="truncate font-[family-name:var(--mono)] text-[length:var(--type-section)] font-semibold text-[var(--text)]"
               title={span.name}
             >
               {span.name}
             </h2>
-            <div className="flex items-center gap-2 text-[12px] text-[var(--text3)]">
+            <div className="min-w-0 flex items-center gap-2 text-[12px] text-[var(--text3)]">
               <span>{rawSpan.service || "default-service"}</span>
               <span>·</span>
               <span className="font-[family-name:var(--mono)] text-[11px] text-[var(--text2)]">
@@ -168,7 +168,7 @@ export function SpanDetailDrawer({
             </div>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="min-w-0 flex items-center gap-1">
             <CopyButton value={span.spanId} label="Copy ID" className="h-8 px-2.5 text-[11px]" />
             <Button
               variant="ghost"
@@ -182,7 +182,7 @@ export function SpanDetailDrawer({
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex shrink-0 border-b border-[var(--border)] bg-[var(--bg2)]/40 px-5 text-[12px]">
+        <div className="min-w-0 flex shrink-0 border-b border-[var(--border)] bg-[var(--bg2)]/40 px-5 text-[12px]">
           {[
             { id: "overview", label: "Overview" },
             ...(isDb ? [{ id: "database", label: "Database 🍃" }] : []),
@@ -208,13 +208,13 @@ export function SpanDetailDrawer({
         </div>
 
         {/* Drawer Body Scroll Area */}
-        <div className="sidebar-scroll flex-1 overflow-y-auto p-5 text-[13px]">
+        <div className="min-w-0 sidebar-scroll flex-1 overflow-y-auto p-5 text-[13px]">
           {/* TAB 1: OVERVIEW */}
           {activeTab === "overview" && (
-            <div className="flex flex-col gap-5">
+            <div className="min-w-0 flex flex-col gap-5">
               {/* Database quick banner if DB span */}
               {isDb && (
-                <div className="flex items-center justify-between rounded-[var(--radius)] border border-[var(--amber)]/30 bg-[var(--amber-bg)]/40 p-3.5">
+                <div className="min-w-0 flex items-center justify-between rounded-[var(--radius)] border border-[var(--amber)]/30 bg-[var(--amber-bg)]/40 p-3.5">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Database className="size-4 shrink-0 text-[var(--amber)]" />
                     <div className="min-w-0">
@@ -237,7 +237,7 @@ export function SpanDetailDrawer({
               )}
 
               {/* Timing KPI grid */}
-              <div className="grid grid-cols-3 gap-3">
+              <div className="min-w-0 grid grid-cols-3 gap-3">
                 <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 p-3">
                   <div className="text-[12px] font-medium text-[var(--text3)]">
                     Total Duration
@@ -278,13 +278,13 @@ export function SpanDetailDrawer({
               {/* Execution Attribution Card for Parent Spans */}
               {span.children.length > 0 && (
                 <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/40 p-4">
-                  <div className="flex items-center justify-between text-[11px] mb-2 font-medium">
+                  <div className="min-w-0 flex items-center justify-between text-[11px] mb-2 font-medium">
                     <span className="text-[var(--text3)]">Span Execution Breakdown</span>
                     <span className="font-[family-name:var(--mono)] text-[var(--text)]">
                       {formatDurationMs(span.durationMs)} Total
                     </span>
                   </div>
-                  <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg3)] flex">
+                  <div className="min-w-0 relative h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg3)] flex">
                     <div
                       style={{ width: `${Math.max(1, (span.selfDurationMs / Math.max(1, span.durationMs)) * 100)}%` }}
                       className="h-full bg-[var(--violet)]"
@@ -296,12 +296,12 @@ export function SpanDetailDrawer({
                       title={`Child I/O Operations: ${formatDurationMs(Math.max(0, span.durationMs - span.selfDurationMs))}`}
                     />
                   </div>
-                  <div className="flex items-center justify-between mt-2 text-[11px]">
-                    <div className="flex items-center gap-1.5 text-[var(--violet)]">
+                  <div className="min-w-0 flex items-center justify-between mt-2 text-[11px]">
+                    <div className="min-w-0 flex items-center gap-1.5 text-[var(--violet)]">
                       <span className="size-2 rounded-full bg-[var(--violet)]" />
                       <span>Internal Calculation: {formatDurationMs(span.selfDurationMs)} ({formatPercent((span.selfDurationMs / Math.max(1, span.durationMs)) * 100)})</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[var(--amber)]">
+                    <div className="min-w-0 flex items-center gap-1.5 text-[var(--amber)]">
                       <span className="size-2 rounded-full bg-[var(--amber)]" />
                       <span>Child Calls: {formatDurationMs(Math.max(0, span.durationMs - span.selfDurationMs))} ({formatPercent(((span.durationMs - span.selfDurationMs) / Math.max(1, span.durationMs)) * 100)})</span>
                     </div>
@@ -311,9 +311,9 @@ export function SpanDetailDrawer({
 
               {/* High Internal Calculation Notice */}
               {span.selfDurationMs > 100 && (span.selfDurationMs / span.durationMs) > 0.6 && (
-                <div className="flex items-start gap-2.5 rounded-[var(--radius)] border border-[var(--violet)]/35 bg-[var(--violet-bg)]/25 p-3.5 text-[12px]">
+                <div className="min-w-0 flex items-start gap-2.5 rounded-[var(--radius)] border border-[var(--violet)]/35 bg-[var(--violet-bg)]/25 p-3.5 text-[12px]">
                   <Cpu className="size-4 shrink-0 text-[var(--violet)] mt-0.5" />
-                  <div className="flex flex-col gap-0.5 text-[var(--text2)]">
+                  <div className="min-w-0 flex flex-col gap-0.5 text-[var(--text2)]">
                     <strong className="text-[var(--text)]">
                       High Internal Calculation Time ({formatPercent((span.selfDurationMs / span.durationMs) * 100)} of span):
                     </strong>
@@ -330,14 +330,14 @@ export function SpanDetailDrawer({
                   Span Identity & Execution Context
                 </div>
                 <div className="divide-y divide-[var(--border)]">
-                  <div className="grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
+                  <div className="min-w-0 grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
                     <span className="font-medium text-[12px] text-[var(--text3)]">Operation Name</span>
                     <span className="font-[family-name:var(--mono)] font-semibold text-[12px] text-[var(--text)] truncate">
                       {span.name}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
+                  <div className="min-w-0 grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
                     <span className="font-medium text-[12px] text-[var(--text3)]">Span ID</span>
                     <div className="flex items-center justify-between min-w-0">
                       <code className="font-[family-name:var(--mono)] text-[11.5px] text-[var(--text2)] truncate">
@@ -347,7 +347,7 @@ export function SpanDetailDrawer({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
+                  <div className="min-w-0 grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
                     <span className="font-medium text-[12px] text-[var(--text3)]">Trace ID</span>
                     <div className="flex items-center justify-between min-w-0">
                       <code className="font-[family-name:var(--mono)] text-[11.5px] text-[var(--text2)] truncate">
@@ -358,7 +358,7 @@ export function SpanDetailDrawer({
                   </div>
 
                   {span.parentSpanId && (
-                    <div className="grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
+                    <div className="min-w-0 grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
                       <span className="font-medium text-[12px] text-[var(--text3)]">Parent Span</span>
                       <div className="flex items-center justify-between min-w-0">
                         <code className="font-[family-name:var(--mono)] text-[11.5px] text-[var(--text2)] truncate">
@@ -377,21 +377,21 @@ export function SpanDetailDrawer({
                     </div>
                   )}
 
-                  <div className="grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
+                  <div className="min-w-0 grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
                     <span className="font-medium text-[12px] text-[var(--text3)]">Service</span>
                     <span className="font-[family-name:var(--mono)] text-[12px] text-[var(--text)]">
                       {rawSpan.service || "default-service"}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
+                  <div className="min-w-0 grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
                     <span className="font-medium text-[12px] text-[var(--text3)]">Environment</span>
                     <span className="font-[family-name:var(--mono)] text-[12px] text-[var(--text)]">
                       {rawSpan.environment || environment || "production"}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
+                  <div className="min-w-0 grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
                     <span className="font-medium text-[12px] text-[var(--text3)]">Start Timestamp</span>
                     <span className="font-[family-name:var(--mono)] text-[11.5px] text-[var(--text2)]">
                       {rawSpan.startTime || rawSpan.occurredAt}
@@ -399,7 +399,7 @@ export function SpanDetailDrawer({
                   </div>
 
                   {rawSpan.endTime && (
-                    <div className="grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
+                    <div className="min-w-0 grid grid-cols-[140px_1fr] items-center px-4 py-2.5">
                       <span className="font-medium text-[12px] text-[var(--text3)]">End Timestamp</span>
                       <span className="font-[family-name:var(--mono)] text-[11.5px] text-[var(--text2)]">
                         {rawSpan.endTime}
@@ -413,10 +413,10 @@ export function SpanDetailDrawer({
 
           {/* TAB 2: DATABASE INTELLIGENCE */}
           {activeTab === "database" && isDb && (
-            <div className="flex flex-col gap-4">
+            <div className="min-w-0 flex flex-col gap-4">
               <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 p-4">
-                <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0 flex items-center justify-between border-b border-[var(--border)] pb-3">
+                  <div className="min-w-0 flex items-center gap-2">
                     <Database className="size-4 text-[var(--amber)]" />
                     <span className="font-[family-name:var(--mono)] text-[12px] font-semibold text-[var(--text)]">
                       {rawSpan.dbSystem || "Database"} Intelligence
@@ -429,7 +429,7 @@ export function SpanDetailDrawer({
                   )}
                 </div>
 
-                <div className="mt-3 grid grid-cols-2 gap-3 text-[12px]">
+                <div className="min-w-0 mt-3 grid grid-cols-2 gap-3 text-[12px]">
                   <div>
                     <span className="text-[var(--text3)]">Target Collection / Table:</span>
                     <div className="mt-0.5 font-[family-name:var(--mono)] font-semibold text-[var(--text)]">
@@ -447,8 +447,8 @@ export function SpanDetailDrawer({
 
               {/* Formatted Query Text Card */}
               <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] overflow-hidden">
-                <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg2)] px-4 py-2 text-[11px]">
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0 flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg2)] px-4 py-2 text-[11px]">
+                  <div className="min-w-0 flex items-center gap-2">
                     <Code2 className="size-3.5 text-[var(--brand)]" />
                     <span className="font-[family-name:var(--mono)] font-semibold text-[var(--text)]">
                       Executed Query Statement
@@ -474,16 +474,16 @@ export function SpanDetailDrawer({
 
           {/* TAB 3: ATTRIBUTES */}
           {activeTab === "attributes" && (
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-2">
-                <div className="relative flex-1">
+            <div className="min-w-0 flex flex-col gap-4">
+              <div className="min-w-0 flex items-center gap-2">
+                <div className="min-w-0 relative flex-1">
                   <Search className="absolute left-3 top-2.5 size-3.5 text-[var(--text3)]" />
                   <input
                     type="text"
                     placeholder="Search attributes by key or value…"
                     value={attrSearch}
                     onChange={(e) => setAttrSearch(e.target.value)}
-                    className="h-8 w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] pl-8 pr-3 font-[family-name:var(--mono)] text-[11.5px] text-[var(--text)] placeholder-[var(--text3)] outline-none focus:border-[var(--brand)]"
+                    className="h-11 w-full rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg)] pl-8 pr-3 font-[family-name:var(--mono)] text-[11.5px] text-[var(--text)] placeholder-[var(--text3)] outline-none focus:border-[var(--brand)]"
                   />
                 </div>
                 <button
@@ -507,8 +507,8 @@ export function SpanDetailDrawer({
                     const displayValue = isObj ? JSON.stringify(value, null, 2) : String(value);
 
                     return (
-                      <div key={key} className="flex flex-col gap-1 p-3 transition-colors hover:bg-[var(--bg2)]/40">
-                        <div className="flex items-center justify-between">
+                      <div key={key} className="min-w-0 flex flex-col gap-1 p-3 transition-colors hover:bg-[var(--bg2)]/40">
+                        <div className="min-w-0 flex items-center justify-between">
                           <span className="font-[family-name:var(--mono)] text-[11.5px] font-semibold text-[var(--text2)]">
                             {key}
                           </span>
@@ -537,10 +537,10 @@ export function SpanDetailDrawer({
 
           {/* TAB 4: EVENTS & ERRORS */}
           {activeTab === "events" && (
-            <div className="flex flex-col gap-4">
+            <div className="min-w-0 flex flex-col gap-4">
               {span.hasError && (
                 <div className="rounded-[var(--radius)] border border-[var(--red)]/40 bg-[var(--red-bg)]/30 p-4">
-                  <div className="flex items-center gap-2 text-[var(--red)] font-semibold text-[13px]">
+                  <div className="min-w-0 flex items-center gap-2 text-[var(--red)] font-semibold text-[13px]">
                     <AlertCircle className="size-4 shrink-0" />
                     <span>Error Encountered in Span</span>
                   </div>
@@ -557,14 +557,14 @@ export function SpanDetailDrawer({
 
               {/* Timestamped events list */}
               {rawSpan.events && rawSpan.events.length > 0 ? (
-                <div className="flex flex-col gap-3">
+                <div className="min-w-0 flex flex-col gap-3">
                   <span className="text-[12px] font-medium text-[var(--text3)]">
                     Recorded Span Events ({rawSpan.events.length})
                   </span>
                   <div className="divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/20 overflow-hidden">
                     {rawSpan.events.map((evt, idx) => (
                       <div key={idx} className="p-3">
-                        <div className="flex items-center justify-between">
+                        <div className="min-w-0 flex items-center justify-between">
                           <span className="font-[family-name:var(--mono)] text-[12px] font-semibold text-[var(--text)]">
                             {String(evt.name || "Event")}
                           </span>
@@ -591,7 +591,7 @@ export function SpanDetailDrawer({
 
           {/* TAB 5: CORRELATIONS */}
           {activeTab === "correlations" && (
-            <div className="flex flex-col gap-4">
+            <div className="min-w-0 flex flex-col gap-4">
               <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/30 p-4">
                 <div className="font-semibold text-[13px] text-[var(--text)]">
                   Cross-Telemetry Navigation
@@ -600,13 +600,13 @@ export function SpanDetailDrawer({
                   Jump directly to related signals correlated by trace ID and span context.
                 </p>
 
-                <div className="mt-4 flex flex-col gap-2.5">
+                <div className="min-w-0 mt-4 flex flex-col gap-2.5">
                   {/* Related Logs */}
                   <Link
                     to={`/observability/logs?traceId=${encodeURIComponent(rawSpan.traceId || traceId || "")}`}
                     className="flex items-center justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-3 text-[12.5px] font-medium text-[var(--text)] hover:border-[var(--brand)] transition-colors"
                   >
-                    <div className="flex items-center gap-2.5">
+                    <div className="min-w-0 flex items-center gap-2.5">
                       <FileText className="size-4 text-[var(--text2)]" />
                       <span>View Correlated Logs for Trace</span>
                     </div>
@@ -620,7 +620,7 @@ export function SpanDetailDrawer({
                       onClick={() => onSelectSpanId(span.parentSpanId!)}
                       className="flex items-center justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-3 text-[12.5px] font-medium text-[var(--text)] hover:border-[var(--brand)] transition-colors cursor-pointer"
                     >
-                      <div className="flex items-center gap-2.5">
+                      <div className="min-w-0 flex items-center gap-2.5">
                         <ArrowUpRight className="size-4 text-[var(--violet)]" />
                         <span>Navigate to Parent Span ({span.parentSpanId.slice(0, 8)}…)</span>
                       </div>
@@ -630,7 +630,7 @@ export function SpanDetailDrawer({
 
                   {/* Child Spans */}
                   {span.children.length > 0 && (
-                    <div className="mt-2 flex flex-col gap-1.5">
+                    <div className="min-w-0 mt-2 flex flex-col gap-1.5">
                       <span className="font-[family-name:var(--mono)] text-[10.5px] font-semibold text-[var(--text3)]">
                         Child Spans ({span.children.length})
                       </span>
@@ -641,7 +641,7 @@ export function SpanDetailDrawer({
                           onClick={() => onSelectSpanId?.(child.spanId)}
                           className="flex items-center justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-[12px] font-medium text-[var(--text)] hover:border-[var(--brand)] transition-colors cursor-pointer"
                         >
-                          <div className="flex items-center gap-2 truncate">
+                          <div className="min-w-0 flex items-center gap-2 truncate">
                             <CornerDownRight className="size-3 text-[var(--text3)] shrink-0" />
                             <span className="truncate font-[family-name:var(--mono)]">{child.name}</span>
                           </div>
@@ -659,8 +659,8 @@ export function SpanDetailDrawer({
 
           {/* TAB 6: RAW JSON */}
           {activeTab === "raw" && (
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center justify-between">
+            <div className="min-w-0 flex flex-col gap-3">
+              <div className="min-w-0 flex items-center justify-between">
                 <span className="font-[family-name:var(--mono)] text-[11px] text-[var(--text3)]">
                   Raw OpenTelemetry Span Object
                 </span>

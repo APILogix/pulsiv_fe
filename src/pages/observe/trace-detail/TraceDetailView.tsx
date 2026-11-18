@@ -62,7 +62,7 @@ export function TraceDetailView({ traceId }: { traceId: string }) {
       <SectionNavigation activeId={activeId} onSelect={scrollTo} trailing={<span className="flex max-w-[360px] items-center gap-2 text-[12px]"><StatusBadge status={String(data.entity?.rootSpanStatus || data.entity?.status || "ok").toLowerCase()} /><span className="truncate font-[family-name:var(--mono)] text-[var(--text2)]">{data.entity?.rootSpanName || data.entity?.name}</span><span className="font-[family-name:var(--mono)] tabular-nums text-[var(--text3)]">{formatDurationMs(totalDurationMs)}</span></span>} />
 
       {/* Section Content */}
-      <div className="flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         {/* Overview Section */}
         <SectionShell
           id={sectionDomId("overview")}

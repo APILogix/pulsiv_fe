@@ -116,7 +116,7 @@ export default function AcceptInviteLandingPage() {
           title="This invitation can't be used"
           description="Ask the person who invited you to send a new one."
         />
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           <AuthCallout icon={ShieldAlert} tone="danger" role="alert" title="Invitation not valid">
             {error ?? 'This invitation is invalid or has expired.'}
           </AuthCallout>
@@ -138,7 +138,7 @@ export default function AcceptInviteLandingPage() {
         description={`You've been invited to this LynkTrace workspace with the ${formatRole(invitation.role)} role.`}
       />
 
-      <div className="flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         <AuthFact label="Invitation for" value={invitation.email} />
         <AuthFact
           label="Role"

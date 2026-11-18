@@ -60,7 +60,7 @@ export function Gauge({
   const dash = arc * pct;
   const tone = color ?? toneForThreshold(pct * 100, 90, 70);
   return (
-    <div className="flex flex-col items-center">
+    <div className="min-w-0 flex flex-col items-center">
       <div className="relative" style={{ width: size, height: size }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-[135deg]">
           <circle
@@ -75,7 +75,7 @@ export function Gauge({
             style={{ transition: "stroke-dasharray 600ms ease" }}
           />
         </svg>
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="min-w-0 absolute inset-0 flex items-center justify-center">
           <span className="font-[family-name:var(--mono)] text-[28px] font-medium tabular-nums tracking-[-0.02em] text-[var(--text)]">{label ?? Math.round(value)}</span>
         </div>
       </div>
@@ -106,7 +106,7 @@ export function Donut({ segments, centerLabel, centerSub, size = 160 }: {
     return acc;
   }, []);
   return (
-    <div className="flex items-center gap-5">
+    <div className="min-w-0 flex items-center gap-5">
       <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
           {arcs.map(({ seg, len, offset }) => (
@@ -121,15 +121,15 @@ export function Donut({ segments, centerLabel, centerSub, size = 160 }: {
           ))}
         </svg>
         {centerLabel && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <div className="min-w-0 absolute inset-0 flex flex-col items-center justify-center">
             <span className="font-[family-name:var(--mono)] text-[19px] font-medium tabular-nums text-[var(--text)]">{centerLabel}</span>
             {centerSub && <span className="text-[11px] text-[var(--text3)]">{centerSub}</span>}
           </div>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-1.5">
+      <div className="min-w-0 flex flex-1 flex-col gap-1.5">
         {segments.map((seg) => (
-          <div key={seg.label} className="flex items-center gap-2 text-[12px]">
+          <div key={seg.label} className="min-w-0 flex items-center gap-2 text-[12px]">
             <span className="size-2 rounded-[2px]" style={{ background: seg.color }} />
             <span className="flex-1 truncate text-[var(--text2)]">{seg.label}</span>
             <span className="font-[family-name:var(--mono)] tabular-nums font-medium text-[var(--text)]">{seg.value.toLocaleString()}</span>
@@ -146,7 +146,7 @@ export interface BarListItem { label: string; value: number; sub?: string; color
 export function BarList({ items, valueFormat }: { items: BarListItem[]; valueFormat?: (v: number) => string }) {
   const max = Math.max(...items.map((i) => i.value), 1);
   return (
-    <div className="flex flex-col">
+    <div className="min-w-0 flex flex-col">
       {items.map((item) => {
         const Row = item.onClick ? "button" : "div";
         return (
@@ -158,7 +158,7 @@ export function BarList({ items, valueFormat }: { items: BarListItem[]; valueFor
               item.onClick && "cursor-pointer transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text)]"
             )}
           >
-            <div className="flex w-full items-baseline justify-between gap-3">
+            <div className="min-w-0 flex w-full items-baseline justify-between gap-3">
               <span className="min-w-0 flex-1 truncate font-[family-name:var(--mono)] text-[12px] text-[var(--text)]">{item.label}</span>
               {item.sub && <span className="shrink-0 text-[11px] text-[var(--text3)]">{item.sub}</span>}
               <span className="shrink-0 font-[family-name:var(--mono)] tabular-nums text-[12px] font-medium text-[var(--text)]">
@@ -208,7 +208,7 @@ export function MultiLineChart({ series, height = 200, logScale = false }: {
           return <polyline key={s.label} points={pts} fill="none" stroke={s.color} strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />;
         })}
       </svg>
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
+      <div className="min-w-0 mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
         {series.map((s) => (
           <span key={s.label} className="flex items-center gap-1.5 text-[12px] text-[var(--text2)]">
             <span className="h-0.5 w-3 rounded-full" style={{ background: s.color }} />
@@ -288,11 +288,11 @@ export function StackedBars({ groups, horizontal = false }: { groups: StackGroup
   const max = Math.max(...totals, 1);
   if (horizontal) {
     return (
-      <div className="flex flex-col gap-2.5">
+      <div className="min-w-0 flex flex-col gap-2.5">
         {groups.map((g, gi) => (
-          <div key={g.label} className="flex items-center gap-3">
+          <div key={g.label} className="min-w-0 flex items-center gap-3">
             <span className="w-32 shrink-0 truncate text-[12px] text-[var(--text2)]">{g.label}</span>
-            <div className="flex h-2 flex-1 gap-px overflow-hidden rounded-full bg-[var(--bg3)]">
+            <div className="min-w-0 flex h-2 flex-1 gap-px overflow-hidden rounded-full bg-[var(--bg3)]">
               {g.segments.map((seg, si) => (
                 <div key={si} style={{ width: `${(seg.value / max) * 100}%`, background: seg.color }} />
               ))}
@@ -304,12 +304,12 @@ export function StackedBars({ groups, horizontal = false }: { groups: StackGroup
     );
   }
   return (
-    <div className="flex items-end gap-2" style={{ height: 200 }}>
+    <div className="min-w-0 flex items-end gap-2" style={{ height: 200 }}>
       {groups.map((g) => {
         const total = g.segments.reduce((s, x) => s + x.value, 0);
         return (
-          <div key={g.label} className="flex flex-1 flex-col items-center gap-1.5">
-            <div className="flex w-full max-w-[40px] flex-col-reverse gap-px overflow-hidden rounded-[3px]" style={{ height: `${(total / max) * 170}px` }}>
+          <div key={g.label} className="min-w-0 flex flex-1 flex-col items-center gap-1.5">
+            <div className="min-w-0 flex w-full max-w-[40px] flex-col-reverse gap-px overflow-hidden rounded-[3px]" style={{ height: `${(total / max) * 170}px` }}>
               {g.segments.map((seg, si) => (
                 <div key={si} style={{ height: `${(seg.value / total) * 100}%`, background: seg.color }} />
               ))}
@@ -327,11 +327,11 @@ export function Heatmap({ rows, columns }: { rows: { label: string; cells: numbe
   const max = Math.max(...rows.flatMap((r) => r.cells), 1);
   const cols = columns ?? Math.max(...rows.map((r) => r.cells.length), 1);
   return (
-    <div className="flex flex-col gap-1">
+    <div className="min-w-0 flex flex-col gap-1">
       {rows.map((row) => (
-        <div key={row.label} className="flex items-center gap-2">
+        <div key={row.label} className="min-w-0 flex items-center gap-2">
           <span className={cn("w-24 shrink-0 truncate text-right", AXIS_TEXT)}>{row.label}</span>
-          <div className="grid flex-1 gap-[3px]" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+          <div className="min-w-0 grid flex-1 gap-[3px]" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
             {row.cells.map((cell, i) => {
               const intensity = cell / max;
               return (
@@ -355,15 +355,15 @@ interface FunnelStage { label: string; value: number }
 export function Funnel({ stages }: { stages: FunnelStage[] }) {
   const max = Math.max(...stages.map((s) => s.value), 1);
   return (
-    <div className="flex flex-col gap-2">
+    <div className="min-w-0 flex flex-col gap-2">
       {stages.map((stage, i) => {
         const pct = (stage.value / max) * 100;
         const prev = i > 0 ? stages[i - 1].value : stage.value;
         const conv = prev ? Math.round((stage.value / prev) * 100) : 100;
         return (
-          <div key={stage.label} className="flex items-center gap-3">
+          <div key={stage.label} className="min-w-0 flex items-center gap-3">
             <span className="w-40 shrink-0 truncate text-[12px] text-[var(--text2)]">{stage.label}</span>
-            <div className="relative h-5 flex-1 overflow-hidden rounded-[3px] bg-[var(--bg2)]">
+            <div className="min-w-0 relative h-5 flex-1 overflow-hidden rounded-[3px] bg-[var(--bg2)]">
               {/* One hue, stepping down in weight: each stage is a subset of the last. */}
               <div
                 className="h-full rounded-[3px]"
@@ -415,21 +415,21 @@ export function ChartCard({ title, legend, headline, headlineLabel, action, chil
 }) {
   return (
     <section className={cn("flex min-w-0 flex-col rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}>
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-5 pt-4">
+      <div className="min-w-0 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-5 pt-4">
         <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--text)]">{title}</h3>
+          <div className="min-w-0 flex items-center gap-2">
+            <h3 className="text-[length:var(--type-body)] font-semibold tracking-[-0.02em] text-[var(--text)]">{title}</h3>
             {action}
           </div>
           {headline && (
-            <div className="mt-2 flex items-baseline gap-2">
+            <div className="min-w-0 mt-2 flex items-baseline gap-2">
               <span className="font-[family-name:var(--mono)] text-[24px] font-medium tabular-nums leading-none tracking-[-0.02em] text-[var(--text)]">{headline}</span>
               {headlineLabel && <span className="text-[12px] text-[var(--text3)]">{headlineLabel}</span>}
             </div>
           )}
         </div>
         {legend && legend.length > 0 && (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5">
+          <div className="min-w-0 flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5">
             {legend.map((l) => (
               <span key={l.label} className="flex items-center gap-1.5 text-[12px] text-[var(--text2)]">
                 <span className="h-0.5 w-3 rounded-full" style={{ background: l.color }} aria-hidden="true" />
@@ -440,7 +440,7 @@ export function ChartCard({ title, legend, headline, headlineLabel, action, chil
           </div>
         )}
       </div>
-      <div className="flex-1 px-5 pb-3 pt-4">{children}</div>
+      <div className="min-w-0 flex-1 px-5 pb-3 pt-4">{children}</div>
       {timeAxis && (
         <div className={cn("flex items-center justify-between border-t border-[var(--border)] px-5 py-2.5", AXIS_TEXT)}>
           <span>{timeAxis}</span>
@@ -467,11 +467,11 @@ const HERO_TREND: Record<string, string> = {
 };
 export function HeroBand({ metrics }: { metrics: HeroMetric[] }) {
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3 lg:grid-cols-none lg:auto-cols-fr lg:grid-flow-col">
+    <div className="min-w-0 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3 lg:grid-cols-none lg:auto-cols-fr lg:grid-flow-col">
       {metrics.map((m) => (
         <div key={m.label} className="flex min-w-0 flex-col gap-2.5 bg-[var(--bg1)] px-5 py-4">
           <span className="truncate text-[12px] text-[var(--text2)]">{m.label}</span>
-          <div className="flex items-end justify-between gap-3">
+          <div className="min-w-0 flex items-end justify-between gap-3">
             <span className="truncate font-[family-name:var(--mono)] text-[24px] font-medium tabular-nums leading-none tracking-[-0.02em] text-[var(--text)]">{m.value}</span>
             {/* Only real series are plotted; no decorative squiggles. */}
             {m.spark && m.spark.length > 1 && <MiniSpark data={m.spark} color={m.sparkColor ?? "var(--text3)"} />}
@@ -502,7 +502,7 @@ function MiniSpark({ data, color }: { data: number[]; color: string }) {
 // ── Zone heading: a real section heading between dashboard zones ──
 export function ZoneLabel({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="pt-3 text-[15px] font-semibold tracking-[-0.015em] text-[var(--text)]">{children}</h2>
+    <h2 className="pt-3 text-[length:var(--type-section)] font-semibold tracking-[-0.02em] text-[var(--text)]">{children}</h2>
   );
 }
 

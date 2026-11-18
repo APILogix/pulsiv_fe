@@ -27,7 +27,7 @@ export default function AiUsagePage() {
   const credit = usage.data;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Artificial Intelligence"
         title="AI Usage"
@@ -42,7 +42,7 @@ export default function AiUsagePage() {
         <AiErrorState error={usage.error} onRetry={() => usage.refetch()} />
       ) : credit ? (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <StatCard label="Credits remaining" value={formatNumber(credit.remaining)} icon={CreditCard} tone="ai" />
             <StatCard label="Credits used" value={formatNumber(credit.used)} icon={Gauge} tone="brand" />
             <StatCard
@@ -73,13 +73,13 @@ export default function AiUsagePage() {
         description="Per-feature requests, tokens, cost, and cache performance."
       />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="min-w-0 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {UNAVAILABLE_METRICS.map((m) => (
           <div
             key={m.label}
-            className="flex flex-col gap-2 rounded-[14px] border border-dashed border-[var(--border)] bg-[var(--bg1)] p-4"
+            className="min-w-0 flex flex-col gap-2 rounded-[14px] border border-dashed border-[var(--border)] bg-[var(--bg1)] p-4"
           >
-            <div className="flex items-center justify-between">
+            <div className="min-w-0 flex items-center justify-between">
               <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text3)]">
                 {m.label}
               </span>
@@ -97,7 +97,7 @@ export default function AiUsagePage() {
         data.
       </Notice>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Panel title="Top features" icon={ListOrdered}>
           <EmptyPanel
             icon={ListOrdered}

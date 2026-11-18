@@ -51,7 +51,7 @@ export function RequestDetailView({ requestId }: { requestId: string }) {
         }
       />
 
-      <div className="flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         <OverviewSection header={data.header} http={data.http} />
         <HttpSection http={data.http} />
         <PerformanceSection

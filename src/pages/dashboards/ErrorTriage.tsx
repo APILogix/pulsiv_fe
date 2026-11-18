@@ -69,7 +69,7 @@ const hourLabel = (i: number) => `${String(i).padStart(2, "0")}:00`;
 function IssueDetail({ e }: { e: ErrorGroup }) {
   const cause = CAUSES[e.id];
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="min-w-0 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0">
         <Facts
           items={[
@@ -96,7 +96,7 @@ function IssueDetail({ e }: { e: ErrorGroup }) {
           />
         </div>
       </div>
-      <div className="flex flex-col gap-3">
+      <div className="min-w-0 flex flex-col gap-3">
         {cause && (
           <ModelNote
             title="Likely cause"
@@ -106,7 +106,7 @@ function IssueDetail({ e }: { e: ErrorGroup }) {
             {cause}
           </ModelNote>
         )}
-        <div className="flex flex-wrap gap-2">
+        <div className="min-w-0 flex flex-wrap gap-2">
           <BoardButton onClick={() => toast(`${e.id} assigned to you (sample)`)}>Assign to me</BoardButton>
           <BoardButton onClick={() => toast(`${e.id} marked resolved in next release (sample)`)}>Resolve in next release</BoardButton>
           <BoardButton onClick={() => toast(`${e.id} ignored for 24h (sample)`)}>Ignore for 24h</BoardButton>
@@ -170,7 +170,7 @@ export default function ErrorTriage() {
         detail={(e) => <IssueDetail e={e} />}
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="min-w-0 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Panel title="By mechanism" meta="Events, 24h">
           <SplitBar
             label="Error events by mechanism"

@@ -21,19 +21,19 @@ export function AppHeader({ onMenuClick }: AppHeaderProps) {
       <button 
         type="button"
         onClick={onMenuClick}
-        className="md:hidden p-1.5 -ml-1 text-[var(--text2)] hover:text-[var(--text)] rounded-[var(--radius)] hover:bg-[var(--bg2)] shrink-0"
+        className="mobile-menu md:hidden inline-flex size-11 items-center justify-center text-[var(--text2)] hover:text-[var(--text)] rounded-[var(--radius)] hover:bg-[var(--bg2)] shrink-0"
         aria-label="Open menu"
       >
         <Menu size={18} />
       </button>
 
       {/* Left Section */}
-      <div className="flex items-center gap-1 sm:gap-2 min-w-0 shrink">
+      <div className="header-context flex items-center gap-1 sm:gap-2 min-w-0 shrink">
         {hasInnerItems && (
           <button
             type="button"
             onClick={() => setIsFlyoutOpen(!isFlyoutOpen)}
-            className="hidden md:flex size-8 items-center justify-center text-[var(--text3)] hover:text-[var(--text)] rounded-[var(--radius)] hover:bg-[var(--bg2)] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)]"
+            className="hidden md:flex size-11 items-center justify-center text-[var(--text3)] hover:text-[var(--text)] rounded-[var(--radius)] hover:bg-[var(--bg2)] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)]"
             title={isFlyoutOpen ? "Close inner sidebar" : "Open inner sidebar"}
             aria-label={isFlyoutOpen ? "Close inner sidebar" : "Open inner sidebar"}
             aria-expanded={isFlyoutOpen}
@@ -54,12 +54,12 @@ export function AppHeader({ onMenuClick }: AppHeaderProps) {
       </div>
 
       {/* Center Section - Search */}
-      <div className="flex-1 flex justify-center px-1 sm:px-2 min-w-0 max-w-xs sm:max-w-md lg:max-w-lg">
+      <div className="header-search flex-1 flex justify-center px-1 sm:px-2 min-w-0 max-w-xs sm:max-w-md lg:max-w-lg">
         <GlobalSearch />
       </div>
 
       {/* Right Section */}
-      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 justify-end ml-auto">
+      <div className="header-actions flex items-center gap-0 sm:gap-1 shrink-0 justify-end ml-auto">
         <ThemeSwitcher />
         <NotificationCenter />
         <HelpMenu />

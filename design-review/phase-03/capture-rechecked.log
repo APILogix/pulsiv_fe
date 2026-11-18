@@ -1,0 +1,8 @@
+{"page":"login","theme":"light","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"login","theme":"light","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"login","theme":"dark","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"login","theme":"dark","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"dashboard","theme":"light","width":360,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"dashboard","theme":"light","width":1440,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"dashboard","theme":"dark","width":360,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"dashboard","theme":"dark","width":1440,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}

@@ -11,19 +11,19 @@ export default function RateLimitsPage() {
   const peakLimited = Math.max(0, ...(limitedSeries?.points.map((point) => point.v ?? 0) ?? []));
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHeader title="Rate-limited traffic" description="Observed request throttling for the selected organization or project and time range." />
 
       {error ? (
         <SectionCard title="Request throttling">
-          <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0 flex items-center justify-between gap-4">
             <p role="alert" className="text-[13px] text-[var(--red)]">Rate-limit metrics could not be loaded.</p>
             <button type="button" onClick={() => void refetch()} className="text-[13px] font-medium text-[var(--brand)]">Retry</button>
           </div>
         </SectionCard>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+          <div className="min-w-0 grid grid-cols-2 gap-4 lg:grid-cols-3">
             <KpiCard label="Requests" value={isLoading ? "—" : formatCompact(requests)} />
             <KpiCard label="Rate-limited requests" value={isLoading ? "—" : formatCompact(rateLimited)} />
             <KpiCard label="Peak in a bucket" value={isLoading ? "—" : formatCompact(peakLimited)} />

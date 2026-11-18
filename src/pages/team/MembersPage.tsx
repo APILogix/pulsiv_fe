@@ -55,8 +55,8 @@ export default function MembersPage() {
     {
       key: "member", header: "Member", width: "1fr",
       cell: (m) => (
-        <div className="flex items-center gap-2.5">
-          <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--brand-bg)] text-[12px] font-semibold text-[var(--brand)]">
+        <div className="min-w-0 flex items-center gap-2.5">
+          <div className="min-w-0 flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--brand-bg)] text-[12px] font-semibold text-[var(--brand)]">
             {(m.fullName || m.email || "?").charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
@@ -106,7 +106,7 @@ export default function MembersPage() {
         actions={<Button variant="primary" onClick={() => navigate("/admin/invitations")}><UserPlus className="size-4 mr-2" /> Invite</Button>}
       />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="min-w-0 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <KpiCard label="Members" value={members.length} />
         <KpiCard label="Active" value={members.filter((m) => m.status === "active").length} />
         <KpiCard label="Suspended" value={members.filter((m) => m.status === "suspended").length} />

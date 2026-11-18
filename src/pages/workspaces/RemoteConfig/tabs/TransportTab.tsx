@@ -89,7 +89,7 @@ function CellNumber({
 }) {
   const id = useId();
   return (
-    <div className="flex flex-col gap-1">
+    <div className="min-w-0 flex flex-col gap-1">
       <div className="relative">
         <input
           id={id}
@@ -166,7 +166,7 @@ function SwitchRow({
   onChange: (next: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-6 px-5 py-3.5">
+    <div className="min-w-0 flex items-center justify-between gap-6 px-5 py-3.5">
       <div className="min-w-0">
         <p className="text-[13px] font-medium text-[var(--text)]">{label}</p>
         <p className="mt-0.5 text-[12px] leading-[1.5] text-[var(--text2)]">{description}</p>
@@ -196,7 +196,7 @@ export function TransportTab({
   );
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <SectionBanner
         title="Transport"
         definition="Batching, timeouts, keep-alive connection pools, and delivery priority for every telemetry route."
@@ -303,7 +303,7 @@ export function TransportTab({
       </Sheet>
 
       {/* Forms stay in the reading column; only the route table runs wide. */}
-      <div className="flex max-w-[800px] flex-col gap-6">
+      <div className="min-w-0 flex max-w-[800px] flex-col gap-6">
         <Panel title="Connection pool" description="Shared HTTP connections to the ingestion endpoints." bodyClassName="p-0">
           <RowStack>
             <SwitchRow
@@ -312,7 +312,7 @@ export function TransportTab({
               checked={transport.keepAlive}
               onChange={(next) => onChange('keepAlive', next)}
             />
-            <div className="grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
+            <div className="min-w-0 grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
               <NumberField
                 label="Max total connections"
                 value={transport.connections.maxTotalConnections}
@@ -340,7 +340,7 @@ export function TransportTab({
               checked={transport.retry.enabled}
               onChange={(next) => onChangeRetry('enabled', next)}
             />
-            <div className="grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
+            <div className="min-w-0 grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
               <NumberField
                 label="Max retry attempts"
                 value={transport.retry.maxRetries}
@@ -380,7 +380,7 @@ export function TransportTab({
           bodyClassName="p-0"
         >
           <RowStack>
-            <div className="grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
+            <div className="min-w-0 grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
               <NumberField
                 label="Config TTL"
                 value={runtime.configTtlSeconds}

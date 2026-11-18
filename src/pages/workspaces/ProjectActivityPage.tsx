@@ -55,7 +55,7 @@ function ActivityRow({ item }: { item: AuditLog }) {
 
   return (
     <li>
-      <div className="flex items-start gap-4 px-5 py-3.5">
+      <div className="min-w-0 flex items-start gap-4 px-5 py-3.5">
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <code className="min-w-0 break-all font-[family-name:var(--mono)] text-[12.5px] font-medium text-[var(--text)]">
@@ -74,7 +74,7 @@ function ActivityRow({ item }: { item: AuditLog }) {
             {item.actorEmail && <span className="text-[var(--text3)]"> · by {item.actorEmail}</span>}
           </p>
           {changedFields.length > 0 && (
-            <div className="mt-2 flex flex-wrap items-center gap-1" aria-label="Changed fields">
+            <div className="min-w-0 mt-2 flex flex-wrap items-center gap-1" aria-label="Changed fields">
               {changedFields.map((field) => (
                 <code
                   key={field}
@@ -86,7 +86,7 @@ function ActivityRow({ item }: { item: AuditLog }) {
             </div>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
+        <div className="min-w-0 flex shrink-0 items-center gap-1.5 pt-0.5">
           <Timestamp value={item.createdAt} />
           {hasDetail ? (
             <UiButton

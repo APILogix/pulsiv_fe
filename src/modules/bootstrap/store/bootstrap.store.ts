@@ -8,8 +8,8 @@ import type {
   BootstrapUsage,
 } from '../types/bootstrap.types';
 
-const EMPTY_ARRAY: any[] = [];
-const EMPTY_OBJECT: Record<string, any> = {};
+const EMPTY_ARRAY: never[] = [];
+const EMPTY_OBJECT: Record<string, unknown> = {};
 
 export const STALE_THRESHOLD_MS = 5 * 60 * 1000; // 5 minutes
 

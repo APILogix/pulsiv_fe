@@ -244,17 +244,18 @@ export interface AppErrorFallbackProps {
   onReport?: (payload: ParsedErrorDetails) => void;
 }
 
-export function AppErrorFallback({
+export function AppErrorFallback(props: AppErrorFallbackProps) {
+  if (isMissingProjectShellError(props.error)) return <Navigate to="/projects" replace />;
+  return <AppErrorDetails {...props} />;
+}
+
+function AppErrorDetails({
   error,
   resetErrorBoundary,
   isRootRoute = false,
   title,
   onReport,
 }: AppErrorFallbackProps) {
-  if (isMissingProjectShellError(error)) {
-    return <Navigate to="/projects" replace />;
-  }
-
   const navigate = useNavigate();
   const [parsed] = useState(() => parseError(error));
   const aiDiagnosis = getAiDiagnosis(parsed);

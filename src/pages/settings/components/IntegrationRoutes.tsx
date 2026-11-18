@@ -1,3 +1,4 @@
+import type { ConnectorRoute, SlackChannelView } from "@/modules/organizations/types/connector-views";
 import { useActionState } from "react";
 import { Plus, Route, Trash2, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
@@ -42,7 +43,7 @@ const INITIAL_ROUTE_STATE: RouteFormState = { error: null };
 
 // ── local components ─────────────────────────────────────────
 
-function ConditionSummary({ route }: { route: any }) {
+function ConditionSummary({ route }: { route: ConnectorRoute }) {
   return (
     <span className="flex flex-wrap items-center gap-1.5 font-[family-name:var(--mono)] text-[12px] text-[var(--text2)]">
       <span className="text-[var(--text3)]">event</span>
@@ -69,7 +70,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
 
   const [formState, createAction] = useActionState(async (_prev: RouteFormState, form: FormData) => {
     try {
-      const payload: any = {
+      const payload: { eventType: string; enabled: boolean; severity?: string; environment?: string } = {
         eventType: String(form.get("eventType") || "").trim() || "*",
         enabled: true,
       };
@@ -81,8 +82,8 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
       await createRoute.mutateAsync({ id: integrationId, payload });
       toast.success("Route created successfully");
       return INITIAL_ROUTE_STATE;
-    } catch (err: any) {
-      return { error: apiErrorMessage(err) || err?.message || "Failed to create route." };
+    } catch (err) {
+      return { error: apiErrorMessage(err) || (err as Error | undefined)?.message || "Failed to create route." };
     }
   }, INITIAL_ROUTE_STATE);
 
@@ -90,7 +91,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
     try {
       await updateRoute.mutateAsync({ id: integrationId, routeId, payload: { enabled } });
       toast.success(enabled ? "Route enabled" : "Route disabled");
-    } catch (err: any) {
+    } catch (err) {
       toast.error(apiErrorMessage(err));
     }
   };
@@ -100,7 +101,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
     try {
       await deleteRoute.mutateAsync({ id: integrationId, routeId });
       toast.success("Route deleted");
-    } catch (err: any) {
+    } catch (err) {
       toast.error(apiErrorMessage(err));
     }
   };
@@ -151,7 +152,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
               <Field label="Slack channel" hint={loadingChannels ? "Loading channels…" : undefined}>
                 <select name="slackChannelId" className={fieldInputClass} defaultValue="">
                   <option value="">Default connector channel</option>
-                  {slackChannels?.channels?.map((channel: any) => (
+                  {slackChannels?.channels?.map((channel: SlackChannelView) => (
                     <option key={channel.id} value={channel.id}>
                       #{channel.name}
                     </option>
@@ -187,7 +188,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
           actions={<Pill tone="brand">{routes.length} rules</Pill>}
         >
           <RowStack>
-            {routes.map((route: any) => (
+            {routes.map((route) => (
               <Row key={route.id}>
                 <SettingRow
                   label={route.eventType === "*" ? "All events" : route.eventType}

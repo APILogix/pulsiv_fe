@@ -46,7 +46,7 @@ export default function SdkConfigPage() {
       toast.success('SDK configuration published');
       setIsCreating(false);
       setConfigKey('');
-    } catch (error: any) {
+    } catch (error) {
       toast.error(apiErrorMessage(error) ?? 'Unable to publish configuration');
     } finally {
       setIsSaving(false);

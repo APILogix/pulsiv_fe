@@ -1,87 +1,14 @@
-/**
- * Sentinel design-system tokens for JavaScript consumers.
- * sentinel-design.md is the source of truth; this file mirrors §12 exactly.
- *
- * RULE: components should consume `var(--token)` (see `cssVar`) so a theme flip
- * repaints them for free. Raw hex values below exist only for surfaces that
- * cannot read CSS custom properties (canvas 2D contexts, chart libraries that
- * parse colours). For those, prefer `readToken()` which resolves the *live*
- * value of the active theme.
- */
-
-export type SentinelThemeName = 'indigo' | 'mono';
-
-/** The three-channel law (§0): brand = product, green = truth, cyan = AI. */
+/** CSS references for JS consumers. Palettes are owned by design-tokens.css. */
+export type SentinelThemeName = 'light' | 'dark';
 export const CHANNELS = {
-  brand: 'the product — identity, actions, navigation',
-  truth: 'the system — health verdicts (green/red/amber)',
-  ai: 'the model — insights, predictions, confidence (cyan, theme-invariant)',
+  brand: 'the product - actions and navigation',
+  truth: 'measured health - success, warning and danger',
+  ai: 'model output - always distinct from measured telemetry',
 } as const;
-
-type TokenMap = Record<string, string>;
-
-/** Values that never change between themes: truth channel + AI channel (§2.2, §2.4). */
-const INVARIANT: TokenMap = {
-  ai: '#22d3ee',
-  aiD: '#06b6d4',
-  aiFg: '#032a33',
-  aiBg: 'rgba(34,211,238,0.10)',
-  green: '#34d399',
-  greenD: '#10b981',
-  greenBg: 'rgba(52,211,153,0.08)',
-  red: '#ef4444',
-  redD: '#dc2626',
-  redBg: 'rgba(239,68,68,0.08)',
-  amber: '#f59e0b',
-  amberBg: 'rgba(245,158,11,0.08)',
-  blue: '#60a5fa',
-  blueBg: 'rgba(96,165,250,0.10)',
-  violet: '#a78bfa',
-  violetBg: 'rgba(167,139,250,0.10)',
-};
-
-export const SENTINEL_TOKENS: Record<SentinelThemeName, TokenMap> = {
-  indigo: {
-    ...INVARIANT,
-    bg: '#0a0c12',
-    bg1: '#10131c',
-    bg2: '#161a26',
-    bg3: '#1e2331',
-    border: '#232939',
-    border2: '#303850',
-    text: '#e9ecf4',
-    text2: '#9aa3b8',
-    text3: '#6a7388',
-    brand: '#7c6cf5',
-    brandD: '#6554ec',
-    brandFg: '#ffffff',
-    brandBg: 'rgba(124,108,245,0.12)',
-    brandGlow: 'rgba(124,108,245,0.35)',
-    shadowModal: '0 24px 60px rgba(3,5,10,0.65)',
-    shadowToast: '0 8px 24px rgba(3,5,10,0.5)',
-    overlay: 'rgba(4,6,12,0.6)',
-  },
-  mono: {
-    ...INVARIANT,
-    bg: '#09090b',
-    bg1: '#111113',
-    bg2: '#18181b',
-    bg3: '#232326',
-    border: '#26262a',
-    border2: '#3f3f46',
-    text: '#fafafa',
-    text2: '#a1a1aa',
-    text3: '#8a8a94',
-    brand: '#fafafa',
-    brandD: '#e4e4e7',
-    brandFg: '#09090b',
-    brandBg: 'rgba(250,250,250,0.08)',
-    brandGlow: 'rgba(250,250,250,0.35)',
-    shadowModal: '0 24px 60px rgba(0,0,0,0.7)',
-    shadowToast: '0 8px 24px rgba(0,0,0,0.55)',
-    overlay: 'rgba(0,0,0,0.66)',
-  },
-};
+const tokenNames = ['bg', 'bg1', 'bg2', 'bg3', 'border', 'border2', 'text', 'text2', 'text3', 'brand', 'brandD', 'brandFg', 'brandBg', 'ai', 'aiD', 'aiFg', 'aiBg', 'green', 'greenD', 'greenBg', 'red', 'redD', 'redBg', 'amber', 'amberBg', 'blue', 'blueBg', 'violet', 'violetBg'];
+const tokenReferences = Object.fromEntries(tokenNames.map(name => [name, cssVar(name)]));
+/** Compatibility export. Resolve live values with readToken for canvas APIs. */
+export const SENTINEL_TOKENS: Record<SentinelThemeName, Record<string,string>> = { light: tokenReferences, dark: tokenReferences };
 
 /** `cssVar('brand') → 'var(--brand)'` — the preferred way to reference a token. */
 export function cssVar(token: string): string {
@@ -93,7 +20,7 @@ export function cssVar(token: string): string {
  * Resolve the live computed value of a token from the DOM. Use for canvas /
  * WebGL / libraries that cannot parse `var()`.
  */
-export function readToken(token: string, fallback = '#ffffff'): string {
+export function readToken(token: string, fallback = ''): string {
   if (typeof window === 'undefined' || typeof document === 'undefined') return fallback;
   const kebab = token.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
   const value = getComputedStyle(document.documentElement).getPropertyValue(`--${kebab}`).trim();
@@ -174,7 +101,7 @@ export const theme = {
 
     /* truth channel (§2.2) */
     destructive: 'var(--red)',
-    destructiveForeground: '#ffffff',
+    destructiveForeground: 'var(--danger-fg)',
     green: 'var(--green)',
     greenD: 'var(--green-d)',
     greenBg: 'var(--green-bg)',
@@ -222,15 +149,15 @@ export const theme = {
     size: {
       heroH1: 56,
       sectionTitle: 36,
-      pageTitle: 22,
+      pageTitle: 26,
       pageMetric: 26,
       cardTitle: 14,
       subHeading: 13,
-      body: 13,
+      body: 14,
       ui: 12,
       monoData: 12,
-      eyebrow: 10,
-      micro: 9,
+      eyebrow: 12,
+      micro: 11,
     },
   },
   /* §5 spacing — 4px base, surfaces breathe on multiples of 8 */
@@ -244,12 +171,12 @@ export const theme = {
     gridGap: 12,
   },
   layout: {
-    topbarHeight: 52,
+    topbarHeight: 60,
     sidebarWidth: 224,
     sidebarRail: 64,
     detailPanel: 400,
     rowHeight: 44,
-    navItemHeight: 34,
+    navItemHeight: 36,
   },
   radius: {
     sm: '4px',
@@ -264,7 +191,7 @@ export const theme = {
     card: 'var(--shadow-card)',
   },
   motion: {
-    fast: '100ms',
+    fast: '120ms',
     base: '160ms',
     slow: '250ms',
     ease: 'ease-out',

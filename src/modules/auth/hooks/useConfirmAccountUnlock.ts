@@ -15,7 +15,7 @@ export function useConfirmAccountUnlock() {
       toast.success('Account successfully unlocked!');
       navigate('/auth/login', { replace: true });
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Failed to unlock account';
       toast.error(message);
     }

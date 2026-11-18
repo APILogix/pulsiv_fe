@@ -29,6 +29,7 @@ import {
 } from "../api/alerting.api";
 import type {
   AcknowledgeEventBody,
+  AlertRule,
   CreateEscalationPolicyBody,
   CreateRoutingRuleBody,
   CreateRuleBindingBody,
@@ -55,6 +56,7 @@ import type {
 
 /** Live surfaces refresh on this cadence (rules.md: never poll under 5s). */
 const LIVE_REFETCH_MS = 15_000;
+type RuleListCache = AlertRule[] | { data?: AlertRule[]; [key: string]: unknown };
 
 export function useAlertingScope() {
   const activeOrgId = useOrgStore((state) => state.activeOrgId);
@@ -446,17 +448,17 @@ export function useAlertRuleMutations() {
 
         queryClient.setQueriesData(
           { queryKey: ["alerting", "rules"] },
-          (oldData: any) => {
+          (oldData: RuleListCache | undefined) => {
             if (!oldData) return oldData;
             if (Array.isArray(oldData)) {
-              return oldData.map((rule: any) =>
+              return oldData.map((rule) =>
                 rule.id === id ? { ...rule, enabled } : rule
               );
             }
             if (oldData.data && Array.isArray(oldData.data)) {
               return {
                 ...oldData,
-                data: oldData.data.map((rule: any) =>
+                data: oldData.data.map((rule) =>
                   rule.id === id ? { ...rule, enabled } : rule
                 ),
               };
@@ -467,7 +469,7 @@ export function useAlertRuleMutations() {
 
         queryClient.setQueriesData(
           { queryKey: ["alerting", "rule"] },
-          (oldData: any) => {
+          (oldData: AlertRule | undefined) => {
             if (!oldData) return oldData;
             if (oldData.id === id) {
               return { ...oldData, enabled };
@@ -494,17 +496,17 @@ export function useAlertRuleMutations() {
         if (updatedRule && updatedRule.id) {
           queryClient.setQueriesData(
             { queryKey: ["alerting", "rules"] },
-            (oldData: any) => {
+            (oldData: RuleListCache | undefined) => {
               if (!oldData) return oldData;
               if (Array.isArray(oldData)) {
-                return oldData.map((rule: any) =>
+                return oldData.map((rule) =>
                   rule.id === updatedRule.id ? updatedRule : rule
                 );
               }
               if (oldData.data && Array.isArray(oldData.data)) {
                 return {
                   ...oldData,
-                  data: oldData.data.map((rule: any) =>
+                  data: oldData.data.map((rule) =>
                     rule.id === updatedRule.id ? updatedRule : rule
                   ),
                 };

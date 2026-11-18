@@ -1,3 +1,4 @@
+import type { AccountOverview } from "@/modules/auth/api/account.api";
 import { useRef } from 'react';
 import { Outlet, useLocation, Link, NavLink } from 'react-router';
 import { CheckCircle2, ChevronRight, ShieldCheck, User } from 'lucide-react';
@@ -32,14 +33,14 @@ export default function SettingsLayout() {
     staleTime: 60_000,
   });
 
-  const overview = ((rawOverview as any)?.data && (rawOverview as any)?.user === undefined
-    ? (rawOverview as any).data
+  const overview = ((rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)?.data && (rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)?.user === undefined
+    ? (rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)!.data
     : rawOverview);
 
   const mfaEnabled = overview?.mfa_summary?.enabled ?? false;
   const sessionsCount = overview?.sessions?.active_count;
   const backupCodesRemaining = overview?.backup_codes?.remaining ?? overview?.security_health?.checks?.backup_codes_remaining;
-  const passkeyCount = overview?.passkeys?.count ?? overview?.mfa_summary?.methods?.filter((m: any) => m?.method === 'security_key')?.length;
+  const passkeyCount = overview?.passkeys?.count ?? overview?.mfa_summary?.methods?.filter((m) => m?.method === 'security_key')?.length;
 
   return (
     <div ref={scrollRef} className="scroll-region flex-1 overflow-y-auto">

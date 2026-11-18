@@ -16,6 +16,12 @@
 /favicon.svg
   Cache-Control: public, max-age=86400, stale-while-revalidate=86400
 
+/fonts/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/theme-init.js
+  Cache-Control: no-cache, must-revalidate
+
 # Cache-Control: never cache entry HTML (root and fallback paths)
 /
   Cache-Control: no-cache, no-store, must-revalidate

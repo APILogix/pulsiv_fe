@@ -35,7 +35,7 @@ export function MfaRecoveryPanel() {
       <section className="rounded-lg border border-border bg-card">
         <div className="border-b border-border px-6 py-5">
           <div className="flex items-start gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#3a2e16] bg-[#211a0f] text-[#eab308]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--amber)]/30 bg-[var(--amber-bg)] text-[var(--amber)]">
               <ShieldAlert size={18} />
             </div>
             <div>
@@ -49,7 +49,7 @@ export function MfaRecoveryPanel() {
 
         {submitted ? (
           <div className="p-6">
-            <div className="flex items-start gap-3 rounded-lg border border-[#10b981]/20 bg-[#10b981]/10 p-4 text-primary">
+            <div className="flex items-start gap-3 rounded-lg border border-[var(--green)]/30 bg-[var(--green-bg)] p-4 text-primary">
               <HelpCircle size={18} className="mt-0.5 shrink-0" />
               <p className="text-[14px] leading-relaxed">
                 Recovery request submitted. Watch your verified email for next steps.
@@ -84,7 +84,7 @@ export function MfaRecoveryPanel() {
               <Button
                 type="submit"
                 disabled={requestRecovery.isPending || reason.trim().length < 20}
-                className="bg-white text-black hover:bg-[#e8e8e8]"
+                className="bg-[var(--brand)] text-[var(--brand-fg)] hover:bg-[var(--brand-d)]"
               >
                 {requestRecovery.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Request recovery

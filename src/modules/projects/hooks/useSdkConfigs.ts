@@ -53,7 +53,7 @@ export const useSdkConfigMutations = () => {
 
   return {
     updateConfig: useMutation({
-      mutationFn: ({ orgId, configId, projectId, data }: { orgId: string; configId: string; projectId?: string; data: any }) => 
+      mutationFn: ({ orgId, configId, projectId, data }: { orgId: string; configId: string; projectId?: string; data: { editableConfig: Record<string, unknown>; changeSummary?: string } }) => 
         projectId ? sdkConfigsApi.updateProjectConfig(orgId, projectId, configId, data) : sdkConfigsApi.updateOrgConfig(orgId, configId, data),
       onSuccess: (_, { orgId, configId, projectId }) => {
       queryClient.invalidateQueries({ queryKey: ['auth'] });

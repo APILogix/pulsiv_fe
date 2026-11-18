@@ -45,7 +45,7 @@ export function IntegrationAudit({ integrationId }: IntegrationAuditProps) {
 
   const needle = query.trim().toLowerCase();
   const rows = logs.filter(
-    (log: any) =>
+    (log) =>
       needle.length === 0 ||
       String(log.action).toLowerCase().includes(needle) ||
       String(log.actorId ?? "").toLowerCase().includes(needle),
@@ -82,7 +82,7 @@ export function IntegrationAudit({ integrationId }: IntegrationAuditProps) {
       ) : (
         <>
           <Table headers={TABLE_HEADERS} maxHeight="32rem">
-            {rows.map((log: any) => {
+            {rows.map((log) => {
               const expanded = expandedId === log.id;
               const Chevron = expanded ? ChevronDown : ChevronRight;
               return (
@@ -127,7 +127,7 @@ export function IntegrationAudit({ integrationId }: IntegrationAuditProps) {
 
           {expandedId && (
             <Panel title="Event detail" description="Raw change summary recorded with this event." icon={ScrollText}>
-              <JsonViewer data={rows.find((log: any) => log.id === expandedId)?.changesSummary ?? null} />
+              <JsonViewer data={rows.find((log) => log.id === expandedId)?.changesSummary ?? null} />
             </Panel>
           )}
 

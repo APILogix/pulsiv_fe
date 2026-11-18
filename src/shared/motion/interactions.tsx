@@ -175,7 +175,7 @@ export function AnimatedCard({
           transition={{ duration: 4, ease: EASE.inOut, repeat: Infinity }}
         />
       )}
-      {children as any}
+      {children as ReactNode}
     </motion.div>
   );
 }

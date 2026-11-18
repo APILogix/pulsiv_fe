@@ -469,7 +469,7 @@ export function Skeleton({
   width?: string | number;
   height?: string | number;
   style?: CSSProperties;
-  [key: string]: any;
+  [key: string]: unknown;
 }) {
   const customStyle: CSSProperties = {
     ...(width !== undefined ? { width: typeof width === "number" ? `${width}px` : width } : {}),

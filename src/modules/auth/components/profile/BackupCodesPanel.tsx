@@ -1,3 +1,4 @@
+import printStyles from "@/styles/backup-codes-print.css?raw";
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -105,14 +106,7 @@ export function BackupCodesPanel() {
       <html>
         <head>
           <title>LynkTrace Recovery Codes</title>
-          <style>
-            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 40px; color: #111; }
-            h2 { margin-bottom: 4px; font-size: 20px; }
-            p { font-size: 13px; color: #555; margin-top: 0; }
-            .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
-            .code-box { font-family: monospace; font-size: 15px; letter-spacing: 2px; border: 1px solid #ccc; padding: 10px 14px; border-radius: 4px; background: #f9f9f9; }
-            .warning { font-size: 12px; color: #b45309; padding: 12px; border: 1px solid #fde68a; background: #fffbeb; border-radius: 4px; }
-          </style>
+          <style>${printStyles}</style>
         </head>
         <body>
           <h2>LynkTrace Emergency Recovery Codes</h2>
@@ -347,7 +341,7 @@ export function BackupCodesPanel() {
             <Button
               onClick={() => regenerate.mutate(mfaCode)}
               disabled={regenerate.isPending || mfaCode.length !== 6}
-              className="bg-[var(--brand)] text-[var(--brand-fg,#000)] hover:brightness-110 font-medium text-[12px] flex items-center gap-2"
+              className="bg-[var(--brand)] text-[var(--brand-fg)] hover:brightness-110 font-medium text-[12px] flex items-center gap-2"
             >
               {regenerate.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               Generate Codes

@@ -57,7 +57,7 @@ export function AIInvestigationSection({
   onRunAnalysis,
 }: {
   detail: TraceDetailData;
-  aiResult: any;
+  aiResult: { summary?: string; rootCause?: string; model?: string; findings?: string[]; recommendations?: string[] } | null;
   analyzing: boolean;
   onRunAnalysis: (intent: AIIntent, question?: string) => Promise<void>;
 }) {

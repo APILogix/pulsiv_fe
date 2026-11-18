@@ -15,11 +15,11 @@ export function setupInterceptors(client: AxiosInstance) {
 
   // Response unwrapping interceptor for canonical success envelopes + error toast
   client.interceptors.response.use(
-    (response: AxiosResponse) => {
+    (response: AxiosResponse<{ success?: boolean; data?: unknown; message?: unknown; meta?: unknown; requestId?: unknown; envelope?: { message?: unknown; meta?: unknown; requestId?: unknown } }>) => {
       // If response body is a canonical success envelope, attach data directly
       if (response.data && typeof response.data === 'object' && response.data.success === true && 'data' in response.data) {
         // Keep envelope accessible on response.data.envelope if meta or requestId needed
-        (response.data as any).envelope = {
+        response.data.envelope = {
           message: response.data.message,
           meta: response.data.meta,
           requestId: response.data.requestId,

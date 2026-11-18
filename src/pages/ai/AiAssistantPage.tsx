@@ -240,7 +240,6 @@ export default function AiAssistantPage() {
       send(prefill);
       window.history.replaceState({}, "");
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {

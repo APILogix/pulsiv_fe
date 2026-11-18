@@ -39,7 +39,7 @@ export default function MembersPage() {
       toast.success("Member suspended");
       queryClient.invalidateQueries({ queryKey: orgQueryKeys.members(activeOrgId!) });
     },
-    onError: (err: any) => toast.error(apiErrorMessage(err) || "Failed to suspend member")
+    onError: (err) => toast.error(apiErrorMessage(err) || "Failed to suspend member")
   });
 
   const reactivateMutation = useMutation({
@@ -48,7 +48,7 @@ export default function MembersPage() {
       toast.success("Member reactivated");
       queryClient.invalidateQueries({ queryKey: orgQueryKeys.members(activeOrgId!) });
     },
-    onError: (err: any) => toast.error(apiErrorMessage(err) || "Failed to reactivate member")
+    onError: (err) => toast.error(apiErrorMessage(err) || "Failed to reactivate member")
   });
 
   const columns: Column<Member>[] = [

@@ -29,8 +29,8 @@ export function ParticleLoadingCanvas() {
     context.scale(ratio, ratio);
 
     const styles = getComputedStyle(document.documentElement);
-    const background = styles.getPropertyValue("--bg").trim() || "#0a0c12";
-    const color = styles.getPropertyValue("--text").trim() || "#e9ecf4";
+    const background = styles.getPropertyValue("--bg").trim() || getComputedStyle(document.body).backgroundColor;
+    const color = styles.getPropertyValue("--text").trim() || getComputedStyle(document.body).color;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let particles: Particle[] = [];
     let animationFrame = 0;

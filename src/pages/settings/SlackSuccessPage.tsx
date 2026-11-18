@@ -1,3 +1,4 @@
+import type { SlackChannelView } from "@/modules/organizations/types/connector-views";
 import { useActionState, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { CircleCheck, Slack, TriangleAlert } from "lucide-react";
@@ -63,8 +64,8 @@ export default function SlackSuccessPage() {
       });
       navigate(`/connectors/integrations/${connectorId}`);
       return INITIAL_CHANNEL_STATE;
-    } catch (err: any) {
-      return { error: apiErrorMessage(err) || err?.message || "Could not save the default channel." };
+    } catch (err) {
+      return { error: apiErrorMessage(err) || (err as Error | undefined)?.message || "Could not save the default channel." };
     }
   }, INITIAL_CHANNEL_STATE);
 
@@ -136,7 +137,7 @@ export default function SlackSuccessPage() {
                   <option value="" disabled>
                     Select a channel…
                   </option>
-                  {channels.map((channel: any) => (
+                  {channels.map((channel: SlackChannelView) => (
                     <option key={channel.id} value={channel.id}>
                       #{channel.name}
                       {channel.isPrivate ? " (private)" : ""}

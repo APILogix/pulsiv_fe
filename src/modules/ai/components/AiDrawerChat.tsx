@@ -313,7 +313,7 @@ export function AiDrawerChat() {
           <button
             type="submit"
             disabled={!input.trim() || chatMutation.isPending}
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--radius)] bg-[var(--ai)] text-[#032a33] font-semibold transition-opacity hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--radius)] bg-[var(--ai)] text-[var(--ai-fg)] font-semibold transition-opacity hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed"
           >
             {chatMutation.isPending ? (
               <Loader2 className="size-4 animate-spin" />

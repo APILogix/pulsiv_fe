@@ -1,3 +1,4 @@
+import type { ConnectorInstance, ConnectorTypeView, ConnectorAuditEntry, ConnectorDelivery, ConnectorRoute, ConnectorTestRun, ConnectorListResponse } from "../types/connector-views";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "@/infrastructure/api-client/axios";
 import { useOrgStore } from "@/modules/organizations/store/org.store";
@@ -46,7 +47,7 @@ export const useConnectors = () => {
     queryKey: connectorKeys.lists(activeOrgId!),
     queryFn: async () => {
       const { data } = await apiClient.get(`/organizations/${activeOrgId}/connectors`);
-      return data.data ?? [];
+      return (data.data ?? []) as ConnectorInstance[];
     },
     enabled: !!activeOrgId,
   });
@@ -77,7 +78,7 @@ export const useConnectorTypes = () => {
     queryKey: connectorKeys.types(activeOrgId!),
     queryFn: async () => {
       const { data } = await apiClient.get(`/organizations/${activeOrgId}/connectors/types`);
-      return data.data ?? [];
+      return (data.data ?? []) as ConnectorTypeView[];
     },
     enabled: !!activeOrgId,
   });
@@ -98,7 +99,7 @@ export const useConnector = (id: string, withDetails = false) => {
   });
 };
 
-export const useConnectorHealthHistory = (id: string, params?: Record<string, any>) => {
+export const useConnectorHealthHistory = (id: string, params?: Record<string, unknown>) => {
   const activeOrgId = useOrgStore((state) => state.activeOrgId);
   return useQuery({
     queryKey: [...connectorKeys.healthHistory(activeOrgId!, id), params],
@@ -110,25 +111,25 @@ export const useConnectorHealthHistory = (id: string, params?: Record<string, an
   });
 };
 
-export const useConnectorTestRuns = (id: string, params?: Record<string, any>) => {
+export const useConnectorTestRuns = (id: string, params?: Record<string, unknown>) => {
   const activeOrgId = useOrgStore((state) => state.activeOrgId);
   return useQuery({
     queryKey: [...connectorKeys.testRuns(activeOrgId!, id), params],
     queryFn: async () => {
       const { data } = await apiClient.get(`/organizations/${activeOrgId}/connectors/${id}/test-runs`, { params });
-      return data;
+      return data as ConnectorListResponse<ConnectorTestRun>;
     },
     enabled: !!activeOrgId && !!id,
   });
 };
 
-export const useConnectorDeliveries = (id: string, params?: Record<string, any>) => {
+export const useConnectorDeliveries = (id: string, params?: Record<string, unknown>) => {
   const activeOrgId = useOrgStore((state) => state.activeOrgId);
   return useQuery({
     queryKey: [...connectorKeys.deliveries(activeOrgId!, id), params],
     queryFn: async () => {
       const { data } = await apiClient.get(`/organizations/${activeOrgId}/connectors/${id}/deliveries`, { params });
-      return data;
+      return data as ConnectorListResponse<ConnectorDelivery>;
     },
     enabled: !!activeOrgId && !!id,
   });
@@ -146,7 +147,7 @@ export const useDelivery = (deliveryId: string) => {
   });
 };
 
-export const useDeliveryAttempts = (id: string, deliveryId: string, params?: Record<string, any>) => {
+export const useDeliveryAttempts = (id: string, deliveryId: string, params?: Record<string, unknown>) => {
   const activeOrgId = useOrgStore((state) => state.activeOrgId);
   return useQuery({
     queryKey: [...connectorKeys.deliveryAttempts(activeOrgId!, id, deliveryId), params],
@@ -158,7 +159,7 @@ export const useDeliveryAttempts = (id: string, deliveryId: string, params?: Rec
   });
 };
 
-export const useConnectorAudit = (id?: string, params?: Record<string, any>) => {
+export const useConnectorAudit = (id?: string, params?: Record<string, unknown>) => {
   const activeOrgId = useOrgStore((state) => state.activeOrgId);
   return useQuery({
     queryKey: [...connectorKeys.audit(activeOrgId!, id), params],
@@ -167,19 +168,19 @@ export const useConnectorAudit = (id?: string, params?: Record<string, any>) => 
         ? `/organizations/${activeOrgId}/connectors/${id}/audit` 
         : `/organizations/${activeOrgId}/connectors/audit`;
       const { data } = await apiClient.get(path, { params });
-      return data;
+      return data as ConnectorListResponse<ConnectorAuditEntry>;
     },
     enabled: !!activeOrgId,
   });
 };
 
-export const useConnectorRoutes = (id: string, params?: Record<string, any>) => {
+export const useConnectorRoutes = (id: string, params?: Record<string, unknown>) => {
   const activeOrgId = useOrgStore((state) => state.activeOrgId);
   return useQuery({
     queryKey: [...connectorKeys.routes(activeOrgId!, id), params],
     queryFn: async () => {
       const { data } = await apiClient.get(`/organizations/${activeOrgId}/connectors/${id}/routes`, { params });
-      return data;
+      return data as ConnectorListResponse<ConnectorRoute>;
     },
     enabled: !!activeOrgId && !!id,
   });
@@ -203,11 +204,11 @@ export const useConnectorMutations = () => {
   return {
     // CRUD
     createConnector: useMutation({
-      mutationFn: (payload: any) => apiClient.post(`/organizations/${activeOrgId}/connectors`, payload),
+      mutationFn: (payload: unknown) => apiClient.post(`/organizations/${activeOrgId}/connectors`, payload),
       onSuccess: invalidateLists,
     }),
     updateConnector: useMutation({
-      mutationFn: ({ id, payload }: { id: string; payload: any }) => apiClient.patch(`/organizations/${activeOrgId}/connectors/${id}`, payload),
+      mutationFn: ({ id, payload }: { id: string; payload: unknown }) => apiClient.patch(`/organizations/${activeOrgId}/connectors/${id}`, payload),
       onSuccess: (_, { id }) => invalidateDetail(id),
     }),
     deleteConnector: useMutation({
@@ -225,7 +226,7 @@ export const useConnectorMutations = () => {
       onSuccess: (_, id) => invalidateDetail(id),
     }),
     rotateSecret: useMutation({
-      mutationFn: ({ id, payload }: { id: string; payload: any }) => apiClient.post(`/organizations/${activeOrgId}/connectors/${id}/rotate-secret`, payload),
+      mutationFn: ({ id, payload }: { id: string; payload: unknown }) => apiClient.post(`/organizations/${activeOrgId}/connectors/${id}/rotate-secret`, payload),
       onSuccess: (_, { id }) => invalidateDetail(id),
     }),
 
@@ -243,13 +244,13 @@ export const useConnectorMutations = () => {
       },
     }),
     sendTest: useMutation({
-      mutationFn: ({ id, payload }: { id: string; payload: any }) => apiClient.post(`/organizations/${activeOrgId}/connectors/${id}/send`, payload),
+      mutationFn: ({ id, payload }: { id: string; payload: unknown }) => apiClient.post(`/organizations/${activeOrgId}/connectors/${id}/send`, payload),
     }),
     previewNotification: useMutation({
-      mutationFn: (payload: any) => apiClient.post(`/organizations/${activeOrgId}/connectors/preview`, payload),
+      mutationFn: (payload: unknown) => apiClient.post(`/organizations/${activeOrgId}/connectors/preview`, payload),
     }),
     validateConfiguration: useMutation({
-      mutationFn: (payload: any) => apiClient.post(`/organizations/${activeOrgId}/connectors/validate-configuration`, payload),
+      mutationFn: (payload: unknown) => apiClient.post(`/organizations/${activeOrgId}/connectors/validate-configuration`, payload),
     }),
 
     // Deliveries
@@ -262,11 +263,11 @@ export const useConnectorMutations = () => {
 
     // Routes
     createRoute: useMutation({
-      mutationFn: ({ id, payload }: { id: string; payload: any }) => apiClient.post(`/organizations/${activeOrgId}/connectors/${id}/routes`, payload),
+      mutationFn: ({ id, payload }: { id: string; payload: unknown }) => apiClient.post(`/organizations/${activeOrgId}/connectors/${id}/routes`, payload),
       onSuccess: (_, { id }) => queryClient.invalidateQueries({ queryKey: connectorKeys.routes(activeOrgId!, id) }),
     }),
     updateRoute: useMutation({
-      mutationFn: ({ id, routeId, payload }: { id: string; routeId: string; payload: any }) => apiClient.patch(`/organizations/${activeOrgId}/connectors/${id}/routes/${routeId}`, payload),
+      mutationFn: ({ id, routeId, payload }: { id: string; routeId: string; payload: unknown }) => apiClient.patch(`/organizations/${activeOrgId}/connectors/${id}/routes/${routeId}`, payload),
       onSuccess: (_, { id }) => queryClient.invalidateQueries({ queryKey: connectorKeys.routes(activeOrgId!, id) }),
     }),
     deleteRoute: useMutation({
@@ -282,7 +283,7 @@ export const useConnectorMutations = () => {
       mutationFn: () => apiClient.post(`/organizations/${activeOrgId}/connectors/slack/oauth/start`),
     }),
     callbackOAuth: useMutation({
-      mutationFn: ({ id, payload }: { id: string; payload: any }) => apiClient.post(`/organizations/${activeOrgId}/connectors/${id}/oauth/callback`, payload),
+      mutationFn: ({ id, payload }: { id: string; payload: unknown }) => apiClient.post(`/organizations/${activeOrgId}/connectors/${id}/oauth/callback`, payload),
       onSuccess: (_, { id }) => invalidateDetail(id),
     }),
     refreshOAuth: useMutation({

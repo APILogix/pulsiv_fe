@@ -1,3 +1,4 @@
+type EffectivePolicyItem = Awaited<ReturnType<typeof effectivePolicyApi.getOrgEffective>>["items"][number];
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import {
@@ -20,12 +21,14 @@ import {
 } from "@/modules/alerting/hooks/useAlerting";
 import {
   projectSubscriptionsApi,
+  effectivePolicyApi,
 } from "@/modules/alerting/api/alerting.api";
 import {
   ALERT_SEVERITIES,
   type AlertSeverity,
   type OrganizationAlertPolicy,
   type ProjectSubscription,
+  type ProjectOverride,
 } from "@/modules/alerting/api/types";
 import { EnabledPill, labelize } from "@/modules/alerting/components/alerting-ui";
 import { ProjectOverrideModal } from "@/modules/alerting/components/ProjectOverrideModal";
@@ -215,7 +218,7 @@ export default function AlertRulesPage() {
 
   // Override Modal State
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedEffectiveItem, setSelectedEffectiveItem] = useState<any>(null);
+  const [selectedEffectiveItem, setSelectedEffectiveItem] = useState<EffectivePolicyItem | null>(null);
   const [isSavingOverride, setIsSavingOverride] = useState(false);
 
   // Subscribe Modal State
@@ -332,7 +335,7 @@ export default function AlertRulesPage() {
 
   // ── Actions on Effective Rules ──
 
-  const handleToggleOpt = async (item: any) => {
+  const handleToggleOpt = async (item: EffectivePolicyItem) => {
     if (!activeOrgId) return;
     try {
       if (item.status === "opted_out") {
@@ -358,7 +361,7 @@ export default function AlertRulesPage() {
     }
   };
 
-  const handleOpenTuneModal = (item: any) => {
+  const handleOpenTuneModal = (item: EffectivePolicyItem) => {
     setSelectedEffectiveItem(item);
     setModalOpen(true);
   };
@@ -390,7 +393,7 @@ export default function AlertRulesPage() {
           activeOrgId,
           selectedEffectiveItem.projectId,
           selectedEffectiveItem.catalogKey,
-          payload.override as any,
+          payload.override,
         );
       }
       toast.success("Project override saved");
@@ -484,7 +487,7 @@ export default function AlertRulesPage() {
             subscriptionId: selectedEffectiveItem.subscriptionId || "",
             projectId: selectedEffectiveItem.projectId,
             policyId: selectedEffectiveItem.catalogKey,
-            threshold: selectedEffectiveItem.effectiveThreshold,
+            threshold: selectedEffectiveItem.effectiveThreshold as unknown as ProjectOverride["threshold"],
             cooldownSeconds: selectedEffectiveItem.effectiveCooldownSeconds,
             evaluationWindowSeconds: selectedEffectiveItem.effectiveWindowSeconds,
             severity: selectedEffectiveItem.effectiveSeverity,
@@ -508,7 +511,7 @@ export default function AlertRulesPage() {
       slug: selectedEffectiveItem.catalogKey,
       name: selectedEffectiveItem.title,
       description: selectedEffectiveItem.title,
-      category: selectedEffectiveItem.category as any,
+      category: selectedEffectiveItem.category as OrganizationAlertPolicy["category"],
       severity: selectedEffectiveItem.effectiveSeverity,
       metricSource: selectedEffectiveItem.catalogKey,
       expression: `${selectedEffectiveItem.catalogKey} ${selectedEffectiveItem.effectiveOperator} threshold`,

@@ -538,8 +538,8 @@ export default function ProjectAlertChannelsPage() {
       } else {
         toast.error(`Test delivery failed: ${res?.error || "Unknown error"}`);
       }
-    } catch (err: any) {
-      if (err?.response?.status === 429 || err?.message?.includes("Rate limit")) {
+    } catch (err) {
+      if ((err as { response?: { status?: number }; message?: string })?.response?.status === 429 || (err as Error)?.message?.includes("Rate limit")) {
         toast.error("Test rate limit reached: Maximum 5 test notifications per minute. Please try again shortly.");
       } else {
         toast.error(apiErrorMessage(err, "Failed to send test notification"));

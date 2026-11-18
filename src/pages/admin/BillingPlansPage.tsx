@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Check, X, Zap, Shield, Sparkles, Rocket, ArrowRight } from "lucide-react";
@@ -14,7 +15,7 @@ interface DisplayPlan {
   description: string;
   monthlyPrice: number | null;
   annualPrice: number | null;
-  icon: any;
+  icon: LucideIcon;
   popular?: boolean;
   features: { name: string; included: boolean }[];
   highlightQuota: string;

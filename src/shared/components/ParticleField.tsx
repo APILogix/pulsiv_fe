@@ -32,7 +32,7 @@ export function ParticleField() {
     const config = {
       count: window.innerWidth > 1000 ? 150 : 75,
       speed: 0.3,
-      color: tokenColor || '#9aa3b8'
+      color: tokenColor || getComputedStyle(document.body).color
     };
 
     for(let i = 0; i < config.count; i++) {

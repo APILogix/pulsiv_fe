@@ -14,7 +14,7 @@ export function useVerifyEmail() {
       setSearchParams({ status: 'success' });
       toast.success('Email successfully verified!');
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Failed to verify email';
       toast.error(message);
       navigate('/auth/login');

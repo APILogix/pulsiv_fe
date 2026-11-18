@@ -204,7 +204,7 @@ export default function ProjectMembersPage() {
           const email = member.user?.email;
           const joinedDate = member.joinedAt ?? member.createdAt;
           const initials = memberInitials(member);
-          const orgRole = (member as any).role || orgMemberMap.get(member.userId)?.role || "member";
+          const orgRole = (member as typeof member & { role?: string }).role || orgMemberMap.get(member.userId)?.role || "member";
 
           return (
             <SheetRow key={member.id} muted={member.status === "removed" || member.status === "inactive"}>

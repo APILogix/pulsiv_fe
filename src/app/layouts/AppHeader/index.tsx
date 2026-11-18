@@ -6,6 +6,7 @@ import { NotificationCenter } from './NotificationCenter';
 import { HelpMenu } from './HelpMenu';
 import { UserAvatarMenu } from './UserAvatarMenu';
 import { useSidebarStore } from '@/stores/sidebarStore';
+import { ThemeSwitcher } from '@/theme/ThemeSwitcher';
 
 interface AppHeaderProps {
   onMenuClick?: () => void;
@@ -15,7 +16,7 @@ export function AppHeader({ onMenuClick }: AppHeaderProps) {
   const { isFlyoutOpen, setIsFlyoutOpen, hasInnerItems } = useSidebarStore();
 
   return (
-    <header className="h-[var(--header-height)] shrink-0 border-b border-[var(--border)] bg-[var(--bg1)] flex items-center px-2.5 sm:px-4 sticky top-0 z-10 w-full gap-1.5 sm:gap-3">
+    <header className="app-header h-[var(--header-height)] shrink-0 border-b border-[var(--border)] bg-[var(--bg1)] flex items-center px-2.5 sm:px-5 sticky top-0 z-10 w-full gap-1.5 sm:gap-3">
       {/* Mobile Menu Button */}
       <button 
         type="button"
@@ -59,6 +60,7 @@ export function AppHeader({ onMenuClick }: AppHeaderProps) {
 
       {/* Right Section */}
       <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 justify-end ml-auto">
+        <ThemeSwitcher />
         <NotificationCenter />
         <HelpMenu />
         <UserAvatarMenu />

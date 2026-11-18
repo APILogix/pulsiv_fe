@@ -1,131 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "../styles/design-tokens.css";
+@import "../styles/fonts.css";
 @import "../styles/toast.css";
+@import "../styles/product-design.css";
 
-/* ══════════════════════════════════════════════════════════════
-   SENTINEL DESIGN SYSTEM — sentinel-design.md is the source of truth.
-   Two dark developer themes of one identity: Indigo (default) + Mono.
-   There is NO light theme. `prefers-contrast: more` replaces it (§1).
-
-   Three-channel law (§0):
-     brand  = the product   (indigo → white in Mono)
-     green  = the truth     (system health, never chrome)
-     cyan   = the AI        (model output only, identical in both themes)
-   ══════════════════════════════════════════════════════════════ */
-
-/* Both themes are dark, so the `dark:` variant is always on. Any element
-   inside the themed root resolves dark: utilities. */
-@custom-variant dark (&:is([data-theme] *));
-
-/* ============ MONO (default theme — purist developer theme) ============ */
-:root,
-[data-theme="mono"],
-[data-theme="indigo"] {
-  /* neutrals — pure cool zinc (§11.1) */
-  --bg:#09090b; --bg1:#111113; --bg2:#18181b; --bg3:#232326;
-  --border:#26262a; --border2:#3f3f46;
-  --text:#fafafa; --text2:#a1a1aa; --text3:#8a8a94;
-
-  /* brand — identity channel is white (§2.3) */
-  --brand:#fafafa; --brand-d:#e4e4e7; --brand-fg:#09090b;
-  --brand-bg:rgba(250,250,250,0.08); --brand-glow:rgba(250,250,250,0.35);
-
-  /* ai — model channel (§2.4) */
-  --ai:#22d3ee; --ai-d:#06b6d4; --ai-fg:#032a33;
-  --ai-bg:rgba(34,211,238,0.10);
-
-  /* semantic — truth channel (§2.2) */
-  --green:#34d399; --green-d:#10b981; --green-bg:rgba(52,211,153,0.08);
-  --red:#ef4444; --red-d:#dc2626; --red-bg:rgba(239,68,68,0.08);
-  --amber:#f59e0b; --amber-bg:rgba(245,158,11,0.08);
-  --blue:#60a5fa; --blue-bg:rgba(96,165,250,0.10);
-  --violet:#a78bfa; --violet-bg:rgba(167,139,250,0.10);
-
-  /* legacy alias — GET method colour is the info/blue channel (§2.6). */
-  --get: var(--blue);
-
-  /* shadows (§6) */
-  --shadow-modal:0 24px 60px rgba(0,0,0,0.7);
-  --shadow-toast:0 8px 24px rgba(0,0,0,0.55);
-  --shadow-card:0 1px 2px rgba(0,0,0,0.45);
-  --overlay:rgba(0,0,0,0.66);
-
-  /* type & radii (§4, §6) */
-  --display:'Space Grotesk',sans-serif;
-  /* Inter first; the platform UI face renders instantly while it loads. */
-  --sans:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
-  --radius:6px; --radius-lg:10px;
-
-  /* bridge: shadcn */
-  --background: var(--bg);
-  --foreground: var(--text);
-  --card: var(--bg1);
-  --card-foreground: var(--text);
-  --popover: var(--bg1);
-  --popover-foreground: var(--text);
-  --secondary: var(--bg2);
-  --secondary-foreground: var(--text);
-  --muted: var(--bg2);
-  --muted-foreground: var(--text2);
-  --accent: var(--bg3);
-  --accent-foreground: var(--text);
-  --primary: var(--brand);
-  --primary-foreground: var(--brand-fg);
-  --destructive: var(--red);
-  --destructive-foreground: #ffffff;
-  --input: var(--border2);
-  --ring: var(--brand);
-
-  /* bridge: sidebar */
-  --sidebar: var(--bg1);
-  --sidebar-foreground: var(--text);
-  --sidebar-primary: var(--brand);
-  --sidebar-primary-foreground: var(--brand-fg);
-  --sidebar-accent: var(--bg2);
-  --sidebar-accent-foreground: var(--text);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--brand);
-
-  /* shell metrics (§5.2) */
-  --rail-width: 64px;
-  --flyout-width: 272px;
-  --sidebar-width: 272px;
-  --sidebar-rail: 64px;
-  --header-height: 52px;
-  --focus-rail: min(100% - 48px, 720px);
-  --data-rail: 1400px;
-  --row-height: 44px;
-  --nav-item-height: 34px;
-
-  /* project shell — the in-project sidebar is the only project nav */
-  --project-nav-width: 272px;
-  --project-nav-rail: 60px;
-
-  /* chart series order (§2.7) */
-  --chart-1: var(--brand);
-  --chart-2: var(--ai);
-  --chart-3: var(--green);
-  --chart-4: var(--amber);
-  --chart-5: var(--violet);
-  --chart-6: var(--blue);
-}
-
-/* ============ Contrast accessibility (replaces the light theme, §1) ====== */
-@media (prefers-contrast: more) {
-  :root, [data-theme="indigo"] { --text2:#e9ecf4; --text3:#9aa3b8; }
-  [data-theme="mono"]          { --text2:#fafafa; --text3:#a1a1aa; }
-}
-
-/* ============ Theme flip = hard cut (§9) ============
-   The provider sets data-theme-flip for one frame while swapping tokens so a
-   mid-swap colour fade can never read as a glitch. */
-[data-theme-flip] *,
-[data-theme-flip] *::before,
-[data-theme-flip] *::after {
-  transition: none !important;
-  animation-duration: 0s !important;
-}
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @layer base {
   * {
@@ -139,7 +19,6 @@
   }
   html {
     @apply font-sans;
-    color-scheme: dark;
   }
   button {
     cursor: pointer;

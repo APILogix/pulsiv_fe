@@ -12,11 +12,11 @@ export function normalizeAxiosError(error: unknown): ApiError {
     
     // Parse canonical error envelope if present
     if (responseData && typeof responseData === 'object' && 'error' in responseData) {
-      const backendErr = (responseData as any).error;
+      const backendErr = (responseData as { error?: { code?: string; message?: string; details?: unknown } }).error;
       const code = backendErr?.code || (status === 404 ? 'NOT_FOUND' : 'INTERNAL_ERROR');
       const message = backendErr?.message || error.message || 'Request failed';
       const details = backendErr?.details || null;
-      const requestId = (responseData as any).requestId || (error.response?.headers?.['x-request-id'] as string);
+      const requestId = (responseData as { requestId?: string }).requestId || (error.response?.headers?.['x-request-id'] as string);
 
       return new ApiError(status, code, message, details, requestId);
     }

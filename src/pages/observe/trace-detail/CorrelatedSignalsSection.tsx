@@ -22,8 +22,8 @@ export function CorrelatedSignalsSection({ detail }: { detail: TraceDetailData }
   const userId = entity.userId || correlations?.userId;
   const sessionId = entity.sessionId || correlations?.sessionId;
 
-  const relatedErrors = detail.relatedErrors ?? [];
-  const relatedLogs = detail.logs ?? [];
+  const relatedErrors = (detail.relatedErrors ?? []) as { message?: string; name?: string; publicId?: string }[];
+  const relatedLogs = (detail.logs ?? []) as { message?: string; name?: string; level?: string; timestamp?: string; publicId?: string }[];
   const relatedRequests = detail.relatedRequests ?? [];
 
   return (
@@ -95,7 +95,7 @@ export function CorrelatedSignalsSection({ detail }: { detail: TraceDetailData }
               <p className="mt-4 text-[12.5px] text-[var(--text3)]">No error events occurred during this trace.</p>
             ) : (
               <div className="mt-3 divide-y divide-[var(--border)]">
-                {relatedErrors.map((err: any, idx: number) => (
+                {relatedErrors.map((err, idx: number) => (
                   <div key={idx} className="flex items-center justify-between py-2.5 text-[12.5px]">
                     <div className="truncate font-[family-name:var(--mono)] font-medium text-[var(--text)] pr-3" title={err.message || err.name}>
                       {err.message || err.name || "Error Event"}
@@ -127,7 +127,7 @@ export function CorrelatedSignalsSection({ detail }: { detail: TraceDetailData }
               <p className="mt-4 text-[12.5px] text-[var(--text3)]">No log messages attached to this trace.</p>
             ) : (
               <div className="mt-3 divide-y divide-[var(--border)] max-h-60 overflow-y-auto">
-                {relatedLogs.slice(0, 15).map((log: any, idx: number) => (
+                {relatedLogs.slice(0, 15).map((log, idx: number) => (
                   <div key={idx} className="flex items-center justify-between py-2 text-[12px]">
                     <span className="truncate font-[family-name:var(--mono)] text-[var(--text2)] pr-3" title={log.message || log.name}>
                       {log.message || log.name}

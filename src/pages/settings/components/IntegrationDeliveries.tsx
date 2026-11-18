@@ -60,14 +60,14 @@ export function IntegrationDeliveries({ integrationId }: IntegrationDeliveriesPr
     try {
       await retryDelivery.mutateAsync(deliveryId);
       toast.success("Delivery queued for retry");
-    } catch (err: any) {
+    } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not retry the delivery.");
     } finally {
       setRetryingId(null);
     }
   };
 
-  const failed = deliveries.filter((delivery: any) => delivery.status === "failed").length;
+  const failed = deliveries.filter((delivery) => delivery.status === "failed").length;
   const rangeStart = total === 0 ? 0 : page * limit + 1;
   const rangeEnd = Math.min((page + 1) * limit, total);
 
@@ -97,7 +97,7 @@ export function IntegrationDeliveries({ integrationId }: IntegrationDeliveriesPr
       ) : (
         <>
           <Table headers={TABLE_HEADERS} maxHeight="32rem">
-            {deliveries.map((delivery: any) => {
+            {deliveries.map((delivery) => {
               const isFailed = delivery.status === "failed" || delivery.status === "dead_letter";
               return (
                 <Tr key={delivery.id} className={isFailed ? "bg-[var(--red-bg)]" : undefined}>

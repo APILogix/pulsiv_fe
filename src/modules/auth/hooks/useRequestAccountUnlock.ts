@@ -11,7 +11,7 @@ export function useRequestAccountUnlock() {
       queryClient.invalidateQueries({ queryKey: ['auth'] });
       toast.success('Unlock link sent! Check your email.');
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Failed to send unlock link';
       toast.error(message);
     }

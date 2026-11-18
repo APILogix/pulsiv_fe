@@ -15,7 +15,7 @@ export interface QuietHoursPickerProps {
 }
 
 const HOURS = Array.from({ length: 24 }).map((_, i) => `${i.toString().padStart(2, "0")}:00`);
-const TIMEZONES = (Intl as any).supportedValuesOf("timeZone");
+const TIMEZONES = (Intl as typeof Intl & { supportedValuesOf: (key: string) => string[] }).supportedValuesOf("timeZone");
 
 export function QuietHoursPicker({ value, onChange }: QuietHoursPickerProps) {
   const switchId = "quiet-hours-enabled";

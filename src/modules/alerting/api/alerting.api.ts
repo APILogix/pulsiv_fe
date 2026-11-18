@@ -1,3 +1,8 @@
+type OverrideWire = Partial<ProjectOverride> & { thresholdValue?: ProjectOverride['threshold']; value?: ProjectOverride['threshold']; operator?: string; lookbackMinutes?: number };
+type SubscriptionWire = Partial<ProjectSubscription> & { environment?: string | null; catalog_key?: string; key?: string; slug?: string; project_id?: string; org_id?: string; created_at?: string; updated_at?: string; configOverrides?: OverrideWire; config_overrides?: OverrideWire; override?: OverrideWire };
+type CatalogReply = AlertCatalogItem[] | { data?: AlertCatalogItem[] | { catalog?: AlertCatalogItem[] }; catalog?: AlertCatalogItem[] };
+type SubscriptionReply = SubscriptionWire & { subscription?: SubscriptionWire; subscriptions?: SubscriptionWire[]; data?: SubscriptionWire | SubscriptionWire[] | { subscription?: SubscriptionWire; subscriptions?: SubscriptionWire[] } };
+
 /**
  * Alerting API client — covers every route exposed by
  * `pulse/src/modules/alerting/routes.ts`, mounted at
@@ -453,8 +458,8 @@ export function mapCatalogItemToPolicy(item: AlertCatalogItem, orgId: string): O
   };
 }
 
-export function mapProjectSubscription(raw: any, orgId?: string, projectId?: string): ProjectSubscription {
-  if (!raw) return raw;
+export function mapProjectSubscription(raw: SubscriptionWire, orgId?: string, projectId?: string): ProjectSubscription {
+  if (!raw) return raw as ProjectSubscription;
   const item = camelizeDeep(raw);
   const catalogKey = String(item.catalogKey || item.catalog_key || item.key || item.policyId || item.slug || "");
   const subId = String(item.id || catalogKey);
@@ -517,23 +522,23 @@ export function mapProjectSubscription(raw: any, orgId?: string, projectId?: str
     channels,
     createdAt: item.createdAt || item.created_at || new Date().toISOString(),
     updatedAt: item.updatedAt || item.updated_at || new Date().toISOString(),
-  };
+  } as ProjectSubscription;
 }
 
 export const alertCatalogApi = {
   list: async (orgId: string): Promise<AlertCatalogItem[]> => {
-    let payload: any;
+    let payload: CatalogReply;
     try {
-      const res = await apiClient.get<any>(`${alertingBase(orgId)}/catalog`);
+      const res = await apiClient.get<CatalogReply>(`${alertingBase(orgId)}/catalog`);
       payload = res.data;
     } catch {
       // Fallback to org-level alias
       try {
-        const res = await apiClient.get<any>(`/organizations/${orgId}/catalog`);
+        const res = await apiClient.get<CatalogReply>(`/organizations/${orgId}/catalog`);
         payload = res.data;
       } catch {
         // Last-resort fallback to root catalog if available
-        const res = await apiClient.get<any>(`/catalog`);
+        const res = await apiClient.get<CatalogReply>(`/catalog`);
         payload = res.data;
       }
     }
@@ -544,7 +549,7 @@ export const alertCatalogApi = {
         ? payload.data
         : Array.isArray(payload?.catalog)
           ? payload.catalog
-          : (payload?.data?.catalog ?? []);
+          : ((payload?.data as { catalog?: AlertCatalogItem[] })?.catalog ?? []);
 
     return camelizeDeep(list);
   },
@@ -633,15 +638,15 @@ export const orgPoliciesApi = {
 
 export const projectSubscriptionsApi = {
   list: async (orgId: string, projectId: string): Promise<ProjectSubscription[]> => {
-    const { data } = await apiClient.get<any>(`${alertingBase(orgId)}/projects/${projectId}/subscriptions`);
+    const { data } = await apiClient.get<SubscriptionReply>(`${alertingBase(orgId)}/projects/${projectId}/subscriptions`);
     const rawList = Array.isArray(data)
       ? data
       : Array.isArray(data?.data)
         ? data.data
         : Array.isArray(data?.subscriptions)
           ? data.subscriptions
-          : (data?.data?.subscriptions ?? []);
-    return rawList.map((item: any) => mapProjectSubscription(item, orgId, projectId));
+          : ((data?.data as { subscriptions?: SubscriptionWire[] })?.subscriptions ?? []);
+    return rawList.map((item: SubscriptionWire) => mapProjectSubscription(item, orgId, projectId));
   },
 
   subscribe: async (
@@ -650,15 +655,15 @@ export const projectSubscriptionsApi = {
     policyId: string,
     configOverrides?: Record<string, unknown>,
   ): Promise<ProjectSubscription> => {
-    const { data } = await apiClient.post<any>(
+    const { data } = await apiClient.post<SubscriptionReply>(
       `${alertingBase(orgId)}/projects/${projectId}/subscriptions`,
       {
         catalogKey: policyId,
         configOverrides,
       },
     );
-    const sub = data?.subscription ?? data?.data?.subscription ?? data?.data ?? data;
-    return mapProjectSubscription(sub, orgId, projectId);
+    const sub = data?.subscription ?? (data?.data as { subscription?: SubscriptionWire })?.subscription ?? data?.data ?? data;
+    return mapProjectSubscription(sub as SubscriptionWire, orgId, projectId);
   },
 
   updateState: async (
@@ -683,11 +688,11 @@ export const projectSubscriptionsApi = {
   ): Promise<ProjectOverride> => {
     const formattedOverrides: Record<string, unknown> = {};
     if (override) {
-      const o = override as any;
+      const o = override as OverrideWire;
       if (o.threshold != null) {
-        if (typeof o.threshold === "object" && o.threshold.value != null) {
+        if (typeof o.threshold === "object" && (o.threshold as { value?: unknown }).value != null) {
           formattedOverrides.thresholdValue = o.threshold.value;
-          if (o.threshold.operator) formattedOverrides.operator = o.threshold.operator;
+          if ((o.threshold as { operator?: unknown }).operator) formattedOverrides.operator = o.threshold.operator;
         } else if (typeof o.threshold === "number" || typeof o.threshold === "string") {
           formattedOverrides.thresholdValue = Number(o.threshold);
         }
@@ -717,7 +722,7 @@ export const projectSubscriptionsApi = {
         subscriptionId,
         projectId,
         policyId: mapped.catalogKey,
-        threshold: (formattedOverrides.thresholdValue as any) ?? null,
+        threshold: (formattedOverrides.thresholdValue as ProjectOverride["threshold"]) ?? null,
         cooldownSeconds: (formattedOverrides.cooldownSeconds as number) ?? null,
         evaluationWindowSeconds: formattedOverrides.lookbackMinutes
           ? (formattedOverrides.lookbackMinutes as number) * 60
@@ -755,7 +760,7 @@ export const effectivePolicyApi = {
     return {
       policyId,
       projectId,
-      effectiveThreshold: (override?.threshold as any)?.value ?? override?.threshold ?? (basePolicy.defaultThreshold as any)?.value ?? "0",
+      effectiveThreshold: ((override?.threshold as { value?: number | string } | null)?.value ?? override?.threshold ?? (basePolicy.defaultThreshold as { value?: number | string })?.value ?? "0") as EffectivePolicy["effectiveThreshold"],
       effectiveCooldown: String(override?.cooldownSeconds ?? basePolicy.cooldownSeconds),
       effectiveSeverity: override?.severity ?? basePolicy.severity,
       effectiveChannels: override?.channels ?? [],
@@ -777,7 +782,7 @@ export const effectivePolicyApi = {
       return {
         policyId: basePolicy.id,
         projectId,
-        effectiveThreshold: (override?.threshold as any)?.value ?? override?.threshold ?? (basePolicy.defaultThreshold as any)?.value ?? "0",
+        effectiveThreshold: ((override?.threshold as { value?: number | string } | null)?.value ?? override?.threshold ?? (basePolicy.defaultThreshold as { value?: number | string })?.value ?? "0") as EffectivePolicy["effectiveThreshold"],
         effectiveCooldown: String(override?.cooldownSeconds ?? basePolicy.cooldownSeconds),
         effectiveSeverity: override?.severity ?? basePolicy.severity,
         effectiveChannels: override?.channels ?? [],

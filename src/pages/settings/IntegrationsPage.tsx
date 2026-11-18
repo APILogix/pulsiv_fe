@@ -1,3 +1,4 @@
+import type { ConnectorInstance, ConnectorTypeView } from "@/modules/organizations/types/connector-views";
 import { useActionState, useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
@@ -82,7 +83,7 @@ function ConnectedConnectorCard({
   connector,
   onConfigure,
 }: {
-  connector: any;
+  connector: ConnectorInstance;
   onConfigure: (id: string) => void;
 }) {
   return (
@@ -131,9 +132,9 @@ function CatalogConnectorCard({
   pending,
   onConnect,
 }: {
-  connectorType: any;
+  connectorType: ConnectorTypeView;
   pending: boolean;
-  onConnect: (connectorType: any) => void;
+  onConnect: (connectorType: ConnectorTypeView) => void;
 }) {
   return (
     <ConnectorCardShell>
@@ -168,7 +169,7 @@ export default function IntegrationsPage() {
   const { data: types, isLoading: loadingTypes } = useConnectorTypes();
   const { createConnector, startSlackOAuth } = useConnectorMutations();
 
-  const [selectedType, setSelectedType] = useState<any | null>(null);
+  const [selectedType, setSelectedType] = useState<ConnectorTypeView | null>(null);
 
   const [createState, createAction] = useActionState(async (_prev: CreateState, form: FormData) => {
     if (!selectedType) return { error: "Select a connector first." };
@@ -189,17 +190,17 @@ export default function IntegrationsPage() {
       toast.success(`${selectedType.displayName} integration created`);
       setSelectedType(null);
       return INITIAL_CREATE_STATE;
-    } catch (err: any) {
-      return { error: apiErrorMessage(err) || err?.message || "Failed to create the integration." };
+    } catch (err) {
+      return { error: apiErrorMessage(err) || (err as Error | undefined)?.message || "Failed to create the integration." };
     }
   }, INITIAL_CREATE_STATE);
 
   // Compute available integrations by filtering out those already installed
-  const installedTypes = new Set((integrations || []).map((i: any) => i.type));
-  const availableTypes = (types || []).filter((t: any) => !installedTypes.has(t.type));
+  const installedTypes = new Set((integrations || []).map((i) => i.type));
+  const availableTypes = (types || []).filter((t) => !installedTypes.has(t.type));
 
   const installed = integrations ?? [];
-  const connectedCount = installed.filter((i: any) => i.status === HEALTHY_STATUS).length;
+  const connectedCount = installed.filter((i) => i.status === HEALTHY_STATUS).length;
   const attentionCount = installed.length - connectedCount;
 
   const facts: HeroFact[] = [
@@ -208,11 +209,11 @@ export default function IntegrationsPage() {
     { label: "Available", value: availableTypes.length, tone: "brand" },
   ];
 
-  const handleConnect = async (connectorType: any) => {
+  const handleConnect = async (connectorType: ConnectorTypeView) => {
     if (connectorType.type === "slack") {
       try {
         const res = await startSlackOAuth.mutateAsync();
-        window.location.href = res.data.data.url;
+        window.location.assign(res.data.data.url);
       } catch (err) {
         toast.error(apiErrorMessage(err));
       }
@@ -265,7 +266,7 @@ export default function IntegrationsPage() {
                 />
               </Field>
 
-              {(selectedType.configFields ?? []).map((field: any) => (
+              {(selectedType.configFields ?? []).map((field) => (
                 <Field key={field.key} label={field.label}>
                   <input
                     name={field.key}
@@ -324,7 +325,7 @@ export default function IntegrationsPage() {
           />
         ) : (
           <CardGrid>
-            {installed.map((connector: any) => (
+            {installed.map((connector) => (
               <ConnectedConnectorCard
                 key={connector.id}
                 connector={connector}
@@ -347,7 +348,7 @@ export default function IntegrationsPage() {
           />
         ) : (
           <CardGrid>
-            {availableTypes.map((connectorType: any) => (
+            {availableTypes.map((connectorType: ConnectorTypeView) => (
               <CatalogConnectorCard
                 key={connectorType.type}
                 connectorType={connectorType}

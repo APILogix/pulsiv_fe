@@ -13,7 +13,7 @@ export function useRevokeSession() {
       queryClient.invalidateQueries({ queryKey: authQueryKeys.sessions });
       queryClient.invalidateQueries({ queryKey: authQueryKeys.securitySummary });
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Failed to revoke session';
       toast.error(message);
     }
@@ -29,7 +29,7 @@ export function useRevokeAllSessions() {
       queryClient.invalidateQueries({ queryKey: authQueryKeys.sessions });
       queryClient.invalidateQueries({ queryKey: authQueryKeys.securitySummary });
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Failed to revoke sessions';
       toast.error(message);
     }
@@ -45,7 +45,7 @@ export function useRevokeOtherSessions() {
       queryClient.invalidateQueries({ queryKey: authQueryKeys.sessions });
       queryClient.invalidateQueries({ queryKey: authQueryKeys.securitySummary });
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Failed to revoke other sessions';
       toast.error(message);
     }

@@ -305,7 +305,7 @@ export default function IntegrationDetailPage() {
           </p>
         ) : (
           <RowStack>
-            {testRuns.map((run: any) => (
+            {testRuns.map((run) => (
               <Row key={run.id} className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <Pill tone={HEALTHY_TEST_STATUSES.has(run.status) ? "green" : "red"} dot>

@@ -39,7 +39,7 @@ const buttonVariants = cva(
           "border-[rgba(239,68,68,0.35)] bg-[var(--red-bg)] text-[var(--red)] hover:bg-[rgba(239,68,68,0.16)] focus-visible:ring-[var(--red-bg)] focus-visible:border-[var(--red)]",
         /** Destructive confirm inside modals — solid red. */
         "destructive-solid":
-          "bg-[var(--red)] text-white font-semibold hover:bg-[var(--red-d)]",
+          "bg-[var(--danger-fill)] text-[var(--danger-fg)] font-semibold hover:bg-[var(--danger-hover)]",
         /** AI channel action. Reserved for model-suggested actions only (§7). */
         ai: "border-[var(--ai-d)] bg-[var(--ai-bg)] text-[var(--ai)] hover:bg-[var(--ai)] hover:text-[var(--ai-fg)] focus-visible:ring-[var(--ai-bg)] focus-visible:border-[var(--ai)]",
         link: "text-[var(--brand)] underline-offset-4 hover:underline",

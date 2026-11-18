@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 export function SubmitButton({ children, variant = "primary", className }: { children?: React.ReactNode; variant?: "primary" | "danger"; className?: string }) {
   const { pending } = useFormStatus();
   const tone = variant === "danger"
-    ? "bg-[var(--red)] text-white hover:bg-[var(--red-d)]"
+    ? "bg-[var(--danger-fill)] text-[var(--danger-fg)] hover:bg-[var(--danger-hover)]"
     : "bg-[var(--brand)] text-[var(--brand-fg)] hover:bg-[var(--brand-d)]";
   return (
     <button

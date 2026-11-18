@@ -43,20 +43,20 @@ export function LynkTraceLogo({
       <defs>
         {/* Mono theme metallic zinc gradient for the Lynk brackets */}
         <linearGradient id={`lt-mono-bracket-${size}`} x1="8" y1="7" x2="25" y2="25" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="50%" stopColor="#E4E4E7" />
-          <stop offset="100%" stopColor="#A1A1AA" />
+          <stop offset="0%" stopColor="var(--logo-white)" />
+          <stop offset="50%" stopColor="var(--logo-ink)" />
+          <stop offset="100%" stopColor="var(--logo-muted)" />
         </linearGradient>
         {/* Mono theme telemetry trace pulse gradient */}
         <linearGradient id={`lt-mono-pulse-${size}`} x1="5" y1="16" x2="27" y2="16" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#71717A" />
-          <stop offset="30%" stopColor="#FFFFFF" />
-          <stop offset="70%" stopColor="#FFFFFF" />
-          <stop offset="100%" stopColor="#71717A" />
+          <stop offset="0%" stopColor="var(--logo-edge)" />
+          <stop offset="30%" stopColor="var(--logo-white)" />
+          <stop offset="70%" stopColor="var(--logo-white)" />
+          <stop offset="100%" stopColor="var(--logo-edge)" />
         </linearGradient>
         {/* Subtle dark-mode glow filter for the telemetry pulse */}
         <filter id={`lt-glow-${size}`} x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="0" stdDeviation="0.6" floodColor="#FFFFFF" floodOpacity="0.4" />
+          <feDropShadow dx="0" dy="0" stdDeviation="0.6" floodColor="var(--logo-white)" floodOpacity="0.4" />
         </filter>
       </defs>
 
@@ -67,8 +67,8 @@ export function LynkTraceLogo({
             width="32"
             height="32"
             rx="7.5"
-            fill="#09090B"
-            stroke="#27272A"
+            fill="var(--logo-bg)"
+            stroke="var(--logo-border)"
             strokeWidth="1"
           />
           <rect
@@ -120,10 +120,10 @@ export function LynkTraceLogo({
       {/* Telemetry Nodes in mono theme */}
       {!isMono && (
         <>
-          <circle cx="8.5" cy="7.5" r="1.5" fill="#FAFAFA" />
-          <circle cx="23.5" cy="24.5" r="1.5" fill="#A1A1AA" />
-          <circle cx="13.5" cy="10.5" r="1.25" fill="#FFFFFF" />
-          <circle cx="17.5" cy="21.5" r="1.25" fill="#E4E4E7" />
+          <circle cx="8.5" cy="7.5" r="1.5" fill="var(--logo-white)" />
+          <circle cx="23.5" cy="24.5" r="1.5" fill="var(--logo-muted)" />
+          <circle cx="13.5" cy="10.5" r="1.25" fill="var(--logo-white)" />
+          <circle cx="17.5" cy="21.5" r="1.25" fill="var(--logo-ink)" />
         </>
       )}
     </svg>

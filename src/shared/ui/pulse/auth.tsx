@@ -250,7 +250,7 @@ function authButtonClass(variant: AuthButtonVariant) {
     variant === "ghost"
       ? "border border-[var(--border2)] bg-transparent text-[var(--text)] hover:border-[var(--text3)] hover:bg-[var(--bg2)]"
       : variant === "danger"
-        ? "bg-[var(--red)] text-white hover:bg-[var(--red-d)]"
+        ? "bg-[var(--danger-fill)] text-[var(--danger-fg)] hover:bg-[var(--danger-hover)]"
         : "bg-[var(--brand)] text-[var(--brand-fg)] hover:bg-[var(--brand-d)]";
   return cn(
     "inline-flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius)] text-[13px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:cursor-not-allowed disabled:opacity-55",

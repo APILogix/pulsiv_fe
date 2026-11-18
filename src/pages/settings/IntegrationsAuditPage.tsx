@@ -86,7 +86,7 @@ export default function IntegrationsAuditPage() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const needle = query.trim().toLowerCase();
-  const rows = logs.filter((log: any) => {
+  const rows = logs.filter((log) => {
     const matchesScope =
       scope === "all" || (scope === "connector" ? Boolean(log.connectorId) : !log.connectorId);
     const matchesQuery =
@@ -100,8 +100,8 @@ export default function IntegrationsAuditPage() {
   const facts: HeroFact[] = [
     { label: "Total events", value: formatNumber(total), tone: "brand", icon: ScrollText },
     { label: "On this page", value: formatNumber(logs.length), tone: "neutral" },
-    { label: "Connector scoped", value: formatNumber(logs.filter((log: any) => log.connectorId).length), tone: "ai", icon: Cable },
-    { label: "System actors", value: formatNumber(logs.filter((log: any) => !log.actorId).length), tone: "blue", icon: User },
+    { label: "Connector scoped", value: formatNumber(logs.filter((log) => log.connectorId).length), tone: "ai", icon: Cable },
+    { label: "System actors", value: formatNumber(logs.filter((log) => !log.actorId).length), tone: "blue", icon: User },
   ];
 
   const rangeStart = total === 0 ? 0 : page * limit + 1;
@@ -156,7 +156,7 @@ export default function IntegrationsAuditPage() {
       ) : (
         <div className="flex flex-col gap-3">
           <Table headers={TABLE_HEADERS} maxHeight="38rem">
-            {rows.map((log: any) => {
+            {rows.map((log) => {
               const expanded = expandedId === log.id;
               const Chevron = expanded ? ChevronDown : ChevronRight;
               return (
@@ -195,7 +195,7 @@ export default function IntegrationsAuditPage() {
 
           {expandedId && (
             <Panel title="Event detail" description="Raw change summary recorded with this event." icon={ScrollText}>
-              <JsonViewer data={rows.find((log: any) => log.id === expandedId)?.changesSummary ?? null} />
+              <JsonViewer data={rows.find((log) => log.id === expandedId)?.changesSummary ?? null} />
             </Panel>
           )}
 

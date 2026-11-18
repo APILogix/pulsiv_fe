@@ -211,7 +211,7 @@ export function PasskeysPanel() {
             setAddOpen(true);
           }}
           disabled={!isWebAuthnSupported}
-          className="shrink-0 h-9 px-4 rounded-[var(--radius-md)] bg-[var(--brand)] text-[var(--brand-fg,#000)] hover:brightness-110 font-medium text-[13px] shadow-sm flex items-center gap-2"
+          className="shrink-0 h-9 px-4 rounded-[var(--radius-md)] bg-[var(--brand)] text-[var(--brand-fg)] hover:brightness-110 font-medium text-[13px] shadow-sm flex items-center gap-2"
         >
           <Plus size={15} /> Add Passkey
         </Button>
@@ -432,7 +432,7 @@ export function PasskeysPanel() {
                     setAddOpen(false);
                     setNewBackupCodes(null);
                   }}
-                  className="w-full bg-[var(--brand)] text-[var(--brand-fg,#000)] hover:brightness-110 font-medium text-[13px]"
+                  className="w-full bg-[var(--brand)] text-[var(--brand-fg)] hover:brightness-110 font-medium text-[13px]"
                 >
                   Copy Codes &amp; Finish
                 </Button>
@@ -478,7 +478,7 @@ export function PasskeysPanel() {
                 <Button
                   onClick={handleRegisterPasskey}
                   disabled={registering || !deviceName.trim()}
-                  className="bg-[var(--brand)] text-[var(--brand-fg,#000)] hover:brightness-110 font-medium text-[12px] flex items-center gap-2"
+                  className="bg-[var(--brand)] text-[var(--brand-fg)] hover:brightness-110 font-medium text-[12px] flex items-center gap-2"
                 >
                   {registering && <Loader2 size={13} className="animate-spin" />}
                   {registering ? 'Waiting for Authenticator…' : 'Start Registration'}
@@ -534,7 +534,7 @@ export function PasskeysPanel() {
                 }
               }}
               disabled={rename.isPending || !renameValue.trim()}
-              className="bg-[var(--brand)] text-[var(--brand-fg,#000)] hover:brightness-110 font-medium text-[12px]"
+              className="bg-[var(--brand)] text-[var(--brand-fg)] hover:brightness-110 font-medium text-[12px]"
             >
               {rename.isPending && <Loader2 size={13} className="mr-1.5 animate-spin" />}
               Save

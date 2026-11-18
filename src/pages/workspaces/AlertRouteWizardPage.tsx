@@ -51,7 +51,7 @@ export default function AlertRouteWizardPage() {
   const routeData = data as AlertRouteDetail | undefined;
   const mutations = useAlertRouteMutations(projectId);
   const { data: rawConnectors, isLoading: connectorsLoading, error: connectorsError } = useConnectors();
-  const connectors: Connector[] = (rawConnectors ?? []).map((c: any) => ({
+  const connectors: Connector[] = (rawConnectors ?? []).map((c) => ({
           id: c.id,
           name: c.name || c.type,
           type: c.type || "webhook",

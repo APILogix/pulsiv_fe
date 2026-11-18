@@ -55,8 +55,8 @@ export interface UpdateAccountProfileInput {
   product_updates: boolean;
 }
 
-function unwrap<T>(res: any): T {
-  const body = res?.data;
+function unwrap<T>(res: unknown): T {
+  const body = (res as { data?: unknown })?.data;
   if (body && typeof body === 'object' && 'success' in body && 'data' in body) {
     return body.data as T;
   }

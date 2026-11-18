@@ -1,0 +1,24 @@
+
+> lynktrace_fe@0.0.0 typecheck
+> tsc -b --pretty false
+
+src/app/layouts/AppHeader/AvatarDropdown/DropdownMenu.tsx(58,7): error TS2532: Object is possibly 'undefined'.
+src/app/layouts/SettingsLayout.tsx(37,7): error TS2532: Object is possibly 'undefined'.
+src/infrastructure/api-client/refresh.interceptor.ts(49,17): error TS2345: Argument of type 'Promise<AxiosResponse<any, any, {}>>' is not assignable to parameter of type 'AxiosResponse<any, any, {}>'.
+  Type 'Promise<AxiosResponse<any, any, {}>>' is missing the following properties from type 'AxiosResponse<any, any, {}>': data, status, statusText, headers, config
+src/infrastructure/api-client/refresh.interceptor.ts(51,17): error TS2345: Argument of type 'InternalAxiosRequestConfig<any>' is not assignable to parameter of type 'AxiosResponse<any, any, {}>'.
+  Type 'InternalAxiosRequestConfig<any>' is missing the following properties from type 'AxiosResponse<any, any, {}>': status, statusText, config
+src/modules/alerting/api/alerting.api.ts(477,54): error TS2339: Property 'environment' does not exist on type 'SubscriptionWire'.
+src/modules/alerting/hooks/useAlerting.ts(474,25): error TS2339: Property 'id' does not exist on type 'RuleListCache'.
+  Property 'id' does not exist on type 'AlertRule[]'.
+src/modules/bootstrap/services/bootstrap.service.ts(88,52): error TS2339: Property 'data' does not exist on type 'BootstrapData | { success: boolean; data: BootstrapData; }'.
+  Property 'data' does not exist on type 'BootstrapData'.
+src/modules/organizations/api/org.api.ts(26,9): error TS2532: Object is possibly 'undefined'.
+src/pages/act/AlertRulesPage.tsx(474,9): error TS2322: Type '{ id: string; organizationId: string; projectId: string; policyId: string; catalogKey: string; state: "subscribed" | "disabled"; override: { id: string; subscriptionId: string; projectId: string; ... 8 more ...; updatedAt: string; } | null; createdAt: string; updatedAt: string; } | null' is not assignable to type 'ProjectSubscription | null'.
+  Type '{ id: string; organizationId: string; projectId: string; policyId: string; catalogKey: string; state: "subscribed" | "disabled"; override: { id: string; subscriptionId: string; projectId: string; ... 8 more ...; updatedAt: string; } | null; createdAt: string; updatedAt: string; }' is not assignable to type 'ProjectSubscription'.
+    Types of property 'override' are incompatible.
+      Type '{ id: string; subscriptionId: string; projectId: string; policyId: string; threshold: number | null; cooldownSeconds: number; evaluationWindowSeconds: number; severity: "warning" | "error" | "critical" | "info"; channels: string[]; environment: null; createdAt: string; updatedAt: string; } | null' is not assignable to type 'ProjectOverride | null | undefined'.
+        Type '{ id: string; subscriptionId: string; projectId: string; policyId: string; threshold: number | null; cooldownSeconds: number; evaluationWindowSeconds: number; severity: "warning" | "error" | "critical" | "info"; channels: string[]; environment: null; createdAt: string; updatedAt: string; }' is not assignable to type 'ProjectOverride'.
+          Types of property 'threshold' are incompatible.
+            Type 'number | null' is not assignable to type 'Json | null | undefined'.
+              Type 'number' is not assignable to type 'Json'.

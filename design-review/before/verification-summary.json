@@ -1,0 +1,261 @@
+{
+  "baseline": "Fresh current-worktree production build, before the newly requested redesign; includes the earlier unfinished theme edits",
+  "checks": {
+    "typecheck": {
+      "command": "npx tsc -b --pretty false",
+      "exit": 0
+    },
+    "build": {
+      "command": "npm run build -- --outDir design-review/before/build",
+      "exit": 0
+    },
+    "lint": {
+      "command": "npm run lint -- --format json --output-file design-review/before/lint.json",
+      "exit": 1,
+      "all": {
+        "files": 747,
+        "errorFiles": 106,
+        "errors": 2096,
+        "warnings": 125
+      },
+      "src": {
+        "files": 555,
+        "errorFiles": 60,
+        "errors": 187,
+        "warnings": 122
+      }
+    },
+    "unitTests": "Not run: no test script or Vitest dependency is declared; two existing test files import vitest."
+  },
+  "bundle": {
+    "files": 277,
+    "bytes": 3682455,
+    "gzipBytes": 1249755,
+    "initialReferenced": {
+      "files": [
+        {
+          "file": "assets/auth-store-BD_IWK6H.js",
+          "bytes": 5071,
+          "gzipBytes": 1986
+        },
+        {
+          "file": "assets/icons-vendor-CofDSQX2.js",
+          "bytes": 44385,
+          "gzipBytes": 13616
+        },
+        {
+          "file": "assets/index-7OabQi5O.js",
+          "bytes": 83724,
+          "gzipBytes": 24663
+        },
+        {
+          "file": "assets/index-CWKDHYs6.css",
+          "bytes": 218841,
+          "gzipBytes": 34327
+        },
+        {
+          "file": "assets/query-vendor-CRgiwKCu.js",
+          "bytes": 35934,
+          "gzipBytes": 10633
+        },
+        {
+          "file": "assets/react-core-DcVtC1FV.js",
+          "bytes": 216280,
+          "gzipBytes": 69301
+        },
+        {
+          "file": "assets/router-vendor-D0K1n05U.js",
+          "bytes": 90515,
+          "gzipBytes": 30621
+        },
+        {
+          "file": "assets/skeletons-tvjnMzY8.js",
+          "bytes": 75928,
+          "gzipBytes": 18595
+        }
+      ],
+      "bytes": 770678,
+      "gzipBytes": 203742,
+      "jsBytes": 551837,
+      "jsGzipBytes": 169415
+    },
+    "largest": [
+      {
+        "file": "assets/index-CWKDHYs6.css",
+        "bytes": 218841,
+        "gzipBytes": 34327
+      },
+      {
+        "file": "assets/react-core-DcVtC1FV.js",
+        "bytes": 216280,
+        "gzipBytes": 69301
+      },
+      {
+        "file": "assets/motion-vendor-CDK1nRuk.js",
+        "bytes": 127494,
+        "gzipBytes": 41886
+      },
+      {
+        "file": "assets/map-vendor-aQck_uCj.js",
+        "bytes": 102487,
+        "gzipBytes": 35647
+      },
+      {
+        "file": "assets/AuthenticatedAppLayout-Cjg5K9GB.js",
+        "bytes": 91632,
+        "gzipBytes": 26601
+      },
+      {
+        "file": "assets/router-vendor-D0K1n05U.js",
+        "bytes": 90515,
+        "gzipBytes": 30621
+      },
+      {
+        "file": "assets/RemoteConfigPanel-Jn9s4rD_.js",
+        "bytes": 88880,
+        "gzipBytes": 28373
+      },
+      {
+        "file": "assets/index-7OabQi5O.js",
+        "bytes": 83724,
+        "gzipBytes": 24663
+      },
+      {
+        "file": "assets/radix-vendor-CB0KqCu0.js",
+        "bytes": 76653,
+        "gzipBytes": 23462
+      },
+      {
+        "file": "assets/skeletons-tvjnMzY8.js",
+        "bytes": 75928,
+        "gzipBytes": 18595
+      }
+    ],
+    "caveat": "Initial referenced assets = document scripts, stylesheets and modulepreload references. Not a network waterfall or all transitive imports. gzip is measured per file, not transfer size."
+  },
+  "contrast": {
+    "method": "WCAG relative luminance using solid CSS token colors. These pairs do not prove every rendered state; transparency, charts, overlays and focus remain to audit.",
+    "pairs": [
+      {
+        "theme": "light",
+        "foreground": "text",
+        "background": "bg",
+        "ratio": 15.07
+      },
+      {
+        "theme": "light",
+        "foreground": "text",
+        "background": "bg1",
+        "ratio": 16.15
+      },
+      {
+        "theme": "light",
+        "foreground": "text",
+        "background": "bg2",
+        "ratio": 14.4
+      },
+      {
+        "theme": "light",
+        "foreground": "text2",
+        "background": "bg",
+        "ratio": 5.97
+      },
+      {
+        "theme": "light",
+        "foreground": "text2",
+        "background": "bg1",
+        "ratio": 6.39
+      },
+      {
+        "theme": "light",
+        "foreground": "text2",
+        "background": "bg2",
+        "ratio": 5.7
+      },
+      {
+        "theme": "light",
+        "foreground": "text3",
+        "background": "bg",
+        "ratio": 4.61
+      },
+      {
+        "theme": "light",
+        "foreground": "text3",
+        "background": "bg1",
+        "ratio": 4.94
+      },
+      {
+        "theme": "light",
+        "foreground": "text3",
+        "background": "bg2",
+        "ratio": 4.4
+      },
+      {
+        "theme": "light",
+        "foreground": "#ffffff (destructive-solid text-white)",
+        "background": "--red",
+        "ratio": 5.38
+      },
+      {
+        "theme": "dark",
+        "foreground": "text",
+        "background": "bg",
+        "ratio": 16.42
+      },
+      {
+        "theme": "dark",
+        "foreground": "text",
+        "background": "bg1",
+        "ratio": 15.11
+      },
+      {
+        "theme": "dark",
+        "foreground": "text",
+        "background": "bg2",
+        "ratio": 13.63
+      },
+      {
+        "theme": "dark",
+        "foreground": "text2",
+        "background": "bg",
+        "ratio": 9.58
+      },
+      {
+        "theme": "dark",
+        "foreground": "text2",
+        "background": "bg1",
+        "ratio": 8.81
+      },
+      {
+        "theme": "dark",
+        "foreground": "text2",
+        "background": "bg2",
+        "ratio": 7.95
+      },
+      {
+        "theme": "dark",
+        "foreground": "text3",
+        "background": "bg",
+        "ratio": 6.99
+      },
+      {
+        "theme": "dark",
+        "foreground": "text3",
+        "background": "bg1",
+        "ratio": 6.43
+      },
+      {
+        "theme": "dark",
+        "foreground": "text3",
+        "background": "bg2",
+        "ratio": 5.8
+      },
+      {
+        "theme": "dark",
+        "foreground": "#ffffff (destructive-solid text-white)",
+        "background": "--red",
+        "ratio": 2.13
+      }
+    ]
+  }
+}

@@ -9,7 +9,7 @@ import { useBootstrapOrganizations, bootstrapService } from '@/modules/bootstrap
 export const orgQueryKeys = {
   all: ['organizations'] as const,
   lists: () => [...orgQueryKeys.all, 'list'] as const,
-  list: (params: any) => [...orgQueryKeys.lists(), params] as const,
+  list: (params: unknown) => [...orgQueryKeys.lists(), params] as const,
   details: () => [...orgQueryKeys.all, 'detail'] as const,
   detail: (id: string) => [...orgQueryKeys.details(), id] as const,
   members: (id: string) => [...orgQueryKeys.detail(id), 'members'] as const,
@@ -27,7 +27,7 @@ export const orgQueryKeys = {
   sdkConfigs: (id: string) => [...orgQueryKeys.detail(id), 'sdkConfigs'] as const,
 };
 
-const EMPTY_ORGS: any[] = [];
+const EMPTY_ORGS: never[] = [];
 
 export function useOrganizations() {
   const activeOrgId = useOrgStore((s) => s.activeOrgId);
@@ -53,7 +53,7 @@ export function useOrganizations() {
     if (!organizations.length) return;
 
     if (activeOrgId) {
-      const currentOrg = organizations.find((org: any) => org.id === activeOrgId);
+      const currentOrg = organizations.find((org) => org.id === activeOrgId);
       if (currentOrg && currentOrg.slug !== activeOrgSlug) {
         setActiveOrgSlug(currentOrg.slug);
       }
@@ -61,7 +61,7 @@ export function useOrganizations() {
     }
 
     const currentOrgId = tokenService.getCurrentOrgId();
-    const currentOrg = organizations.find((org: any) => org.id === currentOrgId);
+    const currentOrg = organizations.find((org) => org.id === currentOrgId);
     const nextOrg = currentOrg ?? organizations[0];
     if (nextOrg) {
       setActiveOrgId(nextOrg.id);

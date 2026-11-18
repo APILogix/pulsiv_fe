@@ -7,7 +7,11 @@ const withOrgHeaders = (orgId: string) => ({
   headers: { 'x-org-id': orgId },
 });
 
-function mapInvoice(invoice: any): t.Invoice {
+type InvoiceLineWire = { description?: string; total_amount?: number; amount?: number };
+type InvoiceWire = { id: string; status?: t.Invoice['status']; total_amount?: number | string; total?: number | string; amountDue?: number | string; invoice_number?: string; invoiceNumber?: string; created_at?: string; period_start?: string; invoiceDate?: string; due_at?: string; dueDate?: string; pdf_url?: string; pdfUrl?: string; line_items?: InvoiceLineWire[]; lineItems?: InvoiceLineWire[] };
+type PaymentMethodWire = { id: string; type?: string; brand?: string; cardBrand?: string; bankName?: string; last4?: string; cardLast4?: string; bankAccountLast4?: string; expiry_month?: number; cardExpMonth?: number; expiry_year?: number; cardExpYear?: number; is_default?: boolean; isDefault?: boolean };
+
+function mapInvoice(invoice: InvoiceWire): t.Invoice {
   const rawTotal = invoice?.total_amount ?? invoice?.total ?? invoice?.amountDue ?? 0;
   const amount = invoice?.total_amount !== undefined ? Number(rawTotal) / 100 : Number(rawTotal);
   return {
@@ -19,7 +23,7 @@ function mapInvoice(invoice: any): t.Invoice {
     dueDate: invoice?.due_at ?? invoice?.dueDate ?? invoice?.created_at ?? new Date().toISOString(),
     pdfUrl: invoice?.pdf_url ?? invoice?.pdfUrl ?? undefined,
     items: Array.isArray(invoice?.line_items ?? invoice?.lineItems)
-      ? (invoice.line_items ?? invoice.lineItems).map((item: any) => ({
+      ? (invoice.line_items ?? invoice.lineItems)!.map((item: InvoiceLineWire) => ({
           description: item.description ?? 'Charge',
           amount: Number(item.total_amount !== undefined ? item.total_amount / 100 : (item.amount ?? 0)),
         }))
@@ -27,7 +31,7 @@ function mapInvoice(invoice: any): t.Invoice {
   };
 }
 
-function mapPaymentMethod(pm: any): t.PaymentMethod {
+function mapPaymentMethod(pm: PaymentMethodWire): t.PaymentMethod {
   return {
     id: pm?.id,
     type: pm?.type ?? 'card',
@@ -44,7 +48,7 @@ function toNumber(value: unknown): number {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-function mapCurrentBillingUsage(usage: any): t.CurrentBillingUsage {
+function mapCurrentBillingUsage(usage: Record<string, unknown>): t.CurrentBillingUsage {
   return {
     eventsUsed: toNumber(usage?.eventsUsed),
     eventLimit: toNumber(usage?.eventLimit),
@@ -154,7 +158,7 @@ export const orgApi = {
   
   // Billing - Payment Methods
   listPaymentMethods: (orgId: string) => apiClient.get('/billing/payment-methods', withOrgHeaders(orgId)).then(r => (r.data.data ?? []).map(mapPaymentMethod) as t.PaymentMethod[]),
-  addPaymentMethod: (orgId: string, data: any) => apiClient.post('/billing/payment-methods', data, withOrgHeaders(orgId)).then(r => mapPaymentMethod(r.data.data)),
+  addPaymentMethod: (orgId: string, data: unknown) => apiClient.post('/billing/payment-methods', data, withOrgHeaders(orgId)).then(r => mapPaymentMethod(r.data.data)),
   removePaymentMethod: (orgId: string, paymentMethodId: string) => apiClient.delete(`/billing/payment-methods/${paymentMethodId}`, withOrgHeaders(orgId)),
   setDefaultPaymentMethod: (orgId: string, paymentMethodId: string) => apiClient.patch(`/billing/payment-methods/${paymentMethodId}/default`, {}, withOrgHeaders(orgId)),
 

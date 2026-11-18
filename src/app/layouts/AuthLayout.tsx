@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { AuthCardSkeleton } from "@/shared/skeletons/AuthCardSkeleton";
 import { AuthFocusContext, readAuthAside } from "./auth-shell";
 import { AUTH_ASIDES, Wordmark } from "./auth-panels";
+import { ThemeSwitcher } from '@/theme/ThemeSwitcher';
 
 /**
  * Auth shell. Two shapes, chosen per route (design/auth/DESIGN.md):
@@ -30,11 +31,13 @@ export function AuthLayout() {
     <AuthFocusContext.Provider value={setFocused}>
       <div
         id="sentinel-root"
+        data-auth-shell=""
         className={cn(
           "relative h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-[var(--bg)] font-sans text-[var(--text)] antialiased caret-[var(--text)] selection:bg-[var(--text)] selection:text-[var(--bg)] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]",
           split && "lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(460px,1fr)]"
         )}
       >
+        <div className="absolute right-5 top-5 z-20 sm:right-8 sm:top-8"><ThemeSwitcher /></div>
         {Aside && <Aside key={aside} />}
 
         <main className="relative flex min-h-[100dvh] flex-col">

@@ -15,7 +15,7 @@ export const CHART_COLORS = [
   "var(--blue)",
   "var(--violet)",
   "var(--text2)",
-  "#71717a",
+  "var(--text3)",
   "var(--amber)",
 ] as const;
 

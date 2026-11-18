@@ -55,7 +55,7 @@ export function TrustedDevicesPanel() {
         <Button
           onClick={() => trustCurrent.mutate()}
           disabled={trustCurrent.isPending}
-          className="shrink-0 bg-white text-black hover:bg-[#e8e8e8]"
+          className="shrink-0 bg-[var(--brand)] text-[var(--brand-fg)] hover:bg-[var(--brand-d)]"
         >
           {trustCurrent.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <ShieldCheck className="mr-2 h-4 w-4" />}
           Trust this device
@@ -92,7 +92,7 @@ export function TrustedDevicesPanel() {
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="truncate text-[14px] font-medium text-foreground">{device.device_name || 'Trusted device'}</p>
-                    <Badge className="bg-[#10b981]/10 text-primary">Trusted</Badge>
+                    <Badge className="bg-[var(--green-bg)] text-[var(--green)]">Trusted</Badge>
                   </div>
                   <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground">{device.id}</p>
                 </div>
@@ -105,7 +105,7 @@ export function TrustedDevicesPanel() {
                   size="sm"
                   onClick={() => revoke.mutate(device.id)}
                   disabled={revoke.isPending}
-                  className="border-border bg-[#1a1a1a] text-foreground hover:border-[#ef4444]/30 hover:text-[#ef4444]"
+                  className="border-border bg-[var(--bg2)] text-foreground hover:border-[var(--red)]/30 hover:text-[var(--red)]"
                 >
                   <Trash2 className="mr-1.5 h-3.5 w-3.5" />
                   Revoke

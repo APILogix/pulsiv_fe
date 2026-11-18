@@ -1,3 +1,4 @@
+import type { AxiosError } from "axios";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -217,8 +218,8 @@ export default function PlanPage() {
       queryClient.invalidateQueries({ queryKey: [...orgQueryKeys.billing(activeOrgId!), "addons"] });
       queryClient.invalidateQueries({ queryKey: [...orgQueryKeys.billing(activeOrgId!), "summary"] });
     },
-    onError: (err: any) => {
-      toast.error(err?.response?.data?.message || "Failed to add add-on");
+    onError: (err) => {
+      toast.error((err as AxiosError<{ message?: string }>)?.response?.data?.message || "Failed to add add-on");
     },
   });
 
@@ -229,8 +230,8 @@ export default function PlanPage() {
       toast.success("Add-on removed");
       queryClient.invalidateQueries({ queryKey: [...orgQueryKeys.billing(activeOrgId!), "addons"] });
     },
-    onError: (err: any) => {
-      toast.error(err?.response?.data?.message || "Failed to remove add-on");
+    onError: (err) => {
+      toast.error((err as AxiosError<{ message?: string }>)?.response?.data?.message || "Failed to remove add-on");
     },
   });
 
@@ -241,8 +242,8 @@ export default function PlanPage() {
       setIsUpgradeOpen(false);
       queryClient.invalidateQueries({ queryKey: [...orgQueryKeys.billing(activeOrgId!), "summary"] });
     },
-    onError: (err: any) => {
-      toast.error(err?.response?.data?.message || "Failed to change plan");
+    onError: (err) => {
+      toast.error((err as AxiosError<{ message?: string }>)?.response?.data?.message || "Failed to change plan");
     },
   });
 

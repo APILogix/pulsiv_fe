@@ -227,7 +227,7 @@ export function NotificationCenter() {
             <span
               className={cn(
                 'absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 font-mono text-[9px] font-bold leading-none tabular-nums text-white ring-2 ring-[var(--bg1)] shadow-sm',
-                hasCriticalIncident ? 'bg-[var(--red)]' : 'bg-[var(--brand-fg,#222)]'
+                hasCriticalIncident ? 'bg-[var(--red)]' : 'bg-[var(--brand-fg)]'
               )}
             >
               {unreadCount > 9 ? '9+' : unreadCount}

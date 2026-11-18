@@ -228,13 +228,13 @@ export function DocumentHeadManager() {
     descTag.setAttribute("content", meta.description);
 
     // Update og:title
-    let ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) {
       ogTitle.setAttribute("content", meta.title);
     }
 
     // Update og:description
-    let ogDesc = document.querySelector('meta[property="og:description"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) {
       ogDesc.setAttribute("content", meta.description);
     }

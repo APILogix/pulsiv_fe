@@ -65,7 +65,7 @@ function BrandMark({ animate }: { animate: boolean }) {
 
       {/* core mark — LynkTrace nexus */}
       <motion.div
-        className="relative flex size-14 items-center justify-center rounded-[16px] bg-[#09090B] border border-[#27272A] shadow-[0_0_24px_rgba(255,255,255,0.08)]"
+        className="relative flex size-14 items-center justify-center rounded-[16px] bg-[var(--bg1)] border border-[var(--border)] shadow-[0_0_24px_rgba(255,255,255,0.08)]"
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: DURATION.slow, ease: EASE.standard }}

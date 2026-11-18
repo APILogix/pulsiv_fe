@@ -72,7 +72,7 @@ export default function PaymentMethodsPage() {
       await orgApi.addPaymentMethod(activeOrgId, data);
       queryClient.invalidateQueries({ queryKey: orgQueryKeys.paymentMethods(activeOrgId) });
       return { ok: true, error: null };
-    } catch (err: any) {
+    } catch (err) {
       return { ok: false, error: apiErrorMessage(err) || "Failed to add payment method" };
     }
   }, INITIAL_ADD_STATE);
@@ -83,7 +83,7 @@ export default function PaymentMethodsPage() {
       toast.success("Default payment method updated");
       queryClient.invalidateQueries({ queryKey: orgQueryKeys.paymentMethods(activeOrgId!) });
     },
-    onError: (err: any) => toast.error(apiErrorMessage(err) || "Failed to set default payment method"),
+    onError: (err) => toast.error(apiErrorMessage(err) || "Failed to set default payment method"),
   });
 
   const removeMutation = useMutation({
@@ -92,7 +92,7 @@ export default function PaymentMethodsPage() {
       toast.success("Payment method removed");
       queryClient.invalidateQueries({ queryKey: orgQueryKeys.paymentMethods(activeOrgId!) });
     },
-    onError: (err: any) => toast.error(apiErrorMessage(err) || "Failed to remove payment method"),
+    onError: (err) => toast.error(apiErrorMessage(err) || "Failed to remove payment method"),
   });
 
   useEffect(() => {

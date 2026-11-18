@@ -80,7 +80,7 @@ export function PrivacyAndDeletionPanel() {
           <Button
             onClick={() => exportData.mutate()}
             disabled={exportData.isPending}
-            className="shrink-0 bg-white text-black hover:bg-[#e8e8e8]"
+            className="shrink-0 bg-[var(--brand)] text-[var(--brand-fg)] hover:bg-[var(--brand-d)]"
           >
             {exportData.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
             Export data
@@ -88,15 +88,15 @@ export function PrivacyAndDeletionPanel() {
         </div>
       </section>
 
-      <section className="rounded-lg border border-[#3a1d1d] bg-[#171111]">
+      <section className="rounded-lg border border-[var(--red)]/30 bg-[var(--red-bg)]">
         <div className="flex items-start justify-between gap-4 px-6 py-5">
           <div className="flex gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#4b2222] bg-[#2a1313] text-[#ef4444]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--red)]/30 bg-[var(--red-bg)] text-[var(--red)]">
               <Trash2 size={18} />
             </div>
             <div>
               <h2 className="text-[16px] font-semibold text-foreground">Delete account</h2>
-              <p className="mt-1 text-[13px] leading-relaxed text-[#b78b8b]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[var(--text2)]">
                 Deletion starts only after you confirm the email link. Until then, your account remains active.
               </p>
             </div>
@@ -125,7 +125,7 @@ export function PrivacyAndDeletionPanel() {
         <DialogContent className="sm:max-w-lg bg-card border-border text-foreground">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              {deleteRequested ? <Mail size={18} className="text-primary" /> : <AlertTriangle size={18} className="text-[#ef4444]" />}
+              {deleteRequested ? <Mail size={18} className="text-primary" /> : <AlertTriangle size={18} className="text-[var(--red)]" />}
               {deleteRequested ? 'Check your email' : 'Confirm account deletion request'}
             </DialogTitle>
             <DialogDescription className="text-muted-foreground">
@@ -150,11 +150,11 @@ export function PrivacyAndDeletionPanel() {
             </div>
           )}
 
-          <DialogFooter className="bg-[#111111] border-border">
+          <DialogFooter className="bg-[var(--bg2)] border-border">
             <Button
               variant="outline"
               onClick={() => setDeleteOpen(false)}
-              className="border-border bg-transparent text-foreground hover:bg-[#1a1a1a]"
+              className="border-border bg-transparent text-foreground hover:bg-[var(--bg2)]"
             >
               {deleteRequested ? 'Close' : 'Cancel'}
             </Button>

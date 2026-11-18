@@ -17,7 +17,7 @@ export function useUpdateProfile() {
       queryClient.invalidateQueries({ queryKey: authQueryKeys.securitySummary });
       toast.success('Profile updated successfully!');
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Failed to update profile';
       toast.error(message);
     }

@@ -36,8 +36,8 @@ export const PROVIDER_META: Record<
   slack: {
     label: "Slack",
     icon: Hash,
-    colorClass: "text-[#4A154B] dark:text-[#E01E5A]",
-    bgClass: "bg-[#4A154B]/10 dark:bg-[#E01E5A]/10",
+    colorClass: "text-[var(--provider-slack)]",
+    bgClass: "bg-[var(--provider-slack-bg)]",
   },
   email: {
     label: "Email",
@@ -54,20 +54,20 @@ export const PROVIDER_META: Record<
   teams: {
     label: "Microsoft Teams",
     icon: Users,
-    colorClass: "text-[#6264A7]",
-    bgClass: "bg-[#6264A7]/10",
+    colorClass: "text-[var(--provider-teams)]",
+    bgClass: "bg-[var(--provider-teams-bg)]",
   },
   discord: {
     label: "Discord",
     icon: MessageSquare,
-    colorClass: "text-[#5865F2]",
-    bgClass: "bg-[#5865F2]/10",
+    colorClass: "text-[var(--provider-discord)]",
+    bgClass: "bg-[var(--provider-discord-bg)]",
   },
   pagerduty: {
     label: "PagerDuty",
     icon: Bell,
-    colorClass: "text-[#06AC38]",
-    bgClass: "bg-[#06AC38]/10",
+    colorClass: "text-[var(--provider-whatsapp)]",
+    bgClass: "bg-[var(--provider-whatsapp-bg)]",
   },
 };
 
@@ -162,7 +162,7 @@ export function ConnectorPicker({
 
   // Organization & Permissions context
   const { organizations, activeOrgId, activeOrgSlug } = useOrganizations();
-  const currentOrg = organizations.find((org: any) => org.id === activeOrgId);
+  const currentOrg = organizations.find((org) => org.id === activeOrgId);
   const userRole = currentOrg?.role?.toLowerCase() ?? "";
   const isOrgAdminOrOwner = userRole === "owner" || userRole === "admin";
 

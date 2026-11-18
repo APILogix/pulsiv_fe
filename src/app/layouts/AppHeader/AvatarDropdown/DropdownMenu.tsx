@@ -1,3 +1,4 @@
+import type { AccountOverview } from "@/modules/auth/api/account.api";
 import { useEffect, useMemo, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useLocation, useNavigation, Link } from 'react-router';
@@ -53,8 +54,8 @@ function AccountMenuContent({
     staleTime: 60_000,
   });
 
-  const overview = ((rawOverview as any)?.data && (rawOverview as any)?.user === undefined
-    ? (rawOverview as any).data
+  const overview = ((rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)?.data && (rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)?.user === undefined
+    ? (rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)!.data
     : rawOverview);
 
   const mfaEnabled = overview?.mfa_summary?.enabled ?? false;

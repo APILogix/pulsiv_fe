@@ -1,3 +1,4 @@
+import { DelayedLoading } from '@/shared/ui/loading/DelayedLoading';
 import { AlertTriangle, CreditCard, Lock, ServerOff, WifiOff } from "lucide-react";
 import { EmptyPanel, Notice } from "@/shared/ui/pulse";
 import { Button } from "@/shared/observe";
@@ -72,7 +73,7 @@ export function AiErrorState({
 
 export function AiLoadingBlock({ rows = 3, label = "analyzing pattern…" }: { rows?: number; label?: string }) {
   const keys = Array.from({ length: rows }, (_, i) => `sk-${i}`);
-  return (
+  return <DelayedLoading>
     <div className="flex flex-col gap-3" aria-busy="true" aria-live="polite">
       {keys.map((k) => (
         <div key={k} className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4">
@@ -84,5 +85,5 @@ export function AiLoadingBlock({ rows = 3, label = "analyzing pattern…" }: { r
       ))}
       <span className="font-mono text-[10px] text-[var(--ai)]">{label}</span>
     </div>
-  );
+  </DelayedLoading>;
 }

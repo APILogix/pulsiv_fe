@@ -89,9 +89,9 @@ export default function AiSettingsPage() {
 
   if (query.isLoading) {
     return (
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         <PageHero eyebrow="Artificial Intelligence" title="AI Settings" icon={SlidersHorizontal} />
-        <div className="flex flex-col gap-3">
+        <div className="min-w-0 flex flex-col gap-3">
           {["a", "b", "c"].map((k) => (
             <Skeleton key={k} className="h-24 w-full rounded-[14px]" />
           ))}
@@ -102,7 +102,7 @@ export default function AiSettingsPage() {
 
   if (query.isError && !apiUnavailable) {
     return (
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         <PageHero eyebrow="Artificial Intelligence" title="AI Settings" icon={SlidersHorizontal} />
         <Notice icon={ShieldCheck} tone="red" title="Couldn't load AI settings" action={<Button variant="secondary" onClick={() => query.refetch()}>Retry</Button>}>
           {normalized?.message}
@@ -112,7 +112,7 @@ export default function AiSettingsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Artificial Intelligence"
         title="AI Settings"
@@ -156,7 +156,7 @@ export default function AiSettingsPage() {
                   label={ft.label}
                   description={ft.description}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="min-w-0 flex items-center gap-3">
                     <Icon className="size-4 text-[var(--text3)]" />
                     <Toggle
                       label={ft.label}
@@ -173,7 +173,7 @@ export default function AiSettingsPage() {
       </Panel>
 
       {/* Access scoping */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Panel title="Allowed projects" icon={FolderGit2}>
           {form.allowedProjectIds.length === 0 ? (
             <EmptyPanel
@@ -253,7 +253,7 @@ export default function AiSettingsPage() {
                     perUserDailyLimit: e.target.value === "" ? null : Number(e.target.value),
                   }))
                 }
-                placeholder="Unlimited"
+                placeholder="No per-user cap"
               />
             </SettingRow>
           </Row>
@@ -281,7 +281,7 @@ export default function AiSettingsPage() {
               description="Percentage of the monthly budget that triggers a notification."
               htmlFor="ai-threshold"
             >
-              <div className="flex items-center gap-2">
+              <div className="min-w-0 flex items-center gap-2">
                 <input
                   id="ai-threshold"
                   type="number"

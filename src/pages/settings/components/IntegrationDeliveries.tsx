@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Loader2, RefreshCcw, Send } from "lucide-react";
+import { toast } from "sonner";
 import { useConnectorDeliveries, useConnectorMutations } from "@/modules/organizations/hooks/useConnectors";
 import { EmptyPanel, Pill, Toolbar, type SurfaceTone } from "@/shared/ui/pulse";
 import {
@@ -10,7 +11,6 @@ import {
   Td,
   Timestamp,
   Tr,
-  demoSuccess,
   formatLatency,
   formatNumber,
 } from "@/shared/observe";
@@ -59,20 +59,20 @@ export function IntegrationDeliveries({ integrationId }: IntegrationDeliveriesPr
     setRetryingId(deliveryId);
     try {
       await retryDelivery.mutateAsync(deliveryId);
-      demoSuccess("Delivery queued for retry");
-    } catch (err: any) {
-      demoSuccess(`Retry failed: ${err.message}`);
+      toast.success("Delivery queued for retry");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not retry the delivery.");
     } finally {
       setRetryingId(null);
     }
   };
 
-  const failed = deliveries.filter((delivery: any) => delivery.status === "failed").length;
+  const failed = deliveries.filter((delivery) => delivery.status === "failed").length;
   const rangeStart = total === 0 ? 0 : page * limit + 1;
   const rangeEnd = Math.min((page + 1) * limit, total);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="min-w-0 flex flex-col gap-4">
       <Toolbar
         trailing={
           <span className="font-[family-name:var(--mono)] text-[11.5px] tabular-nums text-[var(--text3)]">
@@ -92,12 +92,12 @@ export function IntegrationDeliveries({ integrationId }: IntegrationDeliveriesPr
         <EmptyPanel
           icon={Send}
           title="No deliveries yet"
-          description="Every notification Sentinel sends to this connector is recorded here with its response and latency."
+          description="Every notification LynkTrace sends to this connector is recorded here with its response and latency."
         />
       ) : (
         <>
           <Table headers={TABLE_HEADERS} maxHeight="32rem">
-            {deliveries.map((delivery: any) => {
+            {deliveries.map((delivery) => {
               const isFailed = delivery.status === "failed" || delivery.status === "dead_letter";
               return (
                 <Tr key={delivery.id} className={isFailed ? "bg-[var(--red-bg)]" : undefined}>
@@ -128,7 +128,7 @@ export function IntegrationDeliveries({ integrationId }: IntegrationDeliveriesPr
                     <Timestamp value={delivery.createdAt} />
                   </Td>
                   <Td>
-                    <div className="flex justify-end">
+                    <div className="min-w-0 flex justify-end">
                       <Button
                         variant="ghost"
                         disabled={retryingId === delivery.id || delivery.status === "pending"}
@@ -148,11 +148,11 @@ export function IntegrationDeliveries({ integrationId }: IntegrationDeliveriesPr
             })}
           </Table>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg1)] px-4 py-3">
+          <div className="min-w-0 flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg1)] px-4 py-3">
             <p className="text-[12px] tabular-nums text-[var(--text3)]">
               Showing {rangeStart} to {rangeEnd} of {formatNumber(total)} deliveries
             </p>
-            <div className="flex items-center gap-2">
+            <div className="min-w-0 flex items-center gap-2">
               <Button disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>
                 Previous
               </Button>

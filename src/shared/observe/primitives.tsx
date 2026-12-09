@@ -167,15 +167,15 @@ export function EventTypeBadge({ type }: { type?: string | null }) {
 const DEFAULT_ENVIRONMENT_TONE = { text: "var(--text2)", bg: "var(--bg3)", border: "var(--border2)" };
 
 const ENVIRONMENT_TONE: Record<string, { text: string; bg: string; border: string }> = {
-  production: { text: "#fb7185", bg: "rgba(251,113,133,0.10)", border: "rgba(251,113,133,0.32)" },
-  pre_production: { text: "#f97316", bg: "rgba(249,115,22,0.10)", border: "rgba(249,115,22,0.30)" },
-  staging: { text: "#f59e0b", bg: "rgba(245,158,11,0.10)", border: "rgba(245,158,11,0.30)" },
-  pre_staging: { text: "#eab308", bg: "rgba(234,179,8,0.10)", border: "rgba(234,179,8,0.30)" },
-  development: { text: "#60a5fa", bg: "rgba(96,165,250,0.11)", border: "rgba(96,165,250,0.32)" },
-  testing: { text: "#a78bfa", bg: "rgba(167,139,250,0.11)", border: "rgba(167,139,250,0.32)" },
-  preview: { text: "#22d3ee", bg: "rgba(34,211,238,0.10)", border: "rgba(34,211,238,0.30)" },
-  pre_deployment: { text: "#2dd4bf", bg: "rgba(45,212,191,0.10)", border: "rgba(45,212,191,0.30)" },
-  custom: { text: "#c084fc", bg: "rgba(192,132,252,0.10)", border: "rgba(192,132,252,0.30)" },
+  production: { text: "var(--red)", bg: "var(--red-bg)", border: "var(--red)" },
+  pre_production: { text: "var(--amber)", bg: "var(--amber-bg)", border: "var(--amber)" },
+  staging: { text: "var(--amber)", bg: "var(--amber-bg)", border: "var(--amber)" },
+  pre_staging: { text: "var(--amber)", bg: "var(--amber-bg)", border: "var(--amber)" },
+  development: { text: "var(--blue)", bg: "var(--blue-bg)", border: "var(--blue)" },
+  testing: { text: "var(--violet)", bg: "var(--violet-bg)", border: "var(--violet)" },
+  preview: { text: "var(--ai)", bg: "var(--ai-bg)", border: "var(--ai)" },
+  pre_deployment: { text: "var(--green)", bg: "var(--green-bg)", border: "var(--green)" },
+  custom: { text: "var(--violet)", bg: "var(--violet-bg)", border: "var(--violet)" },
   unknown: DEFAULT_ENVIRONMENT_TONE,
 };
 export function EnvironmentBadge({ environment }: { environment?: string | null }) {
@@ -237,7 +237,7 @@ export function PageHeader({ title, description, breadcrumbs, actions }: {
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="journal-page-heading flex shrink-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <div className="mb-2 flex items-center gap-1 text-[12px] text-[var(--text3)]">
@@ -258,8 +258,8 @@ export function PageHeader({ title, description, breadcrumbs, actions }: {
             })}
           </div>
         )}
-        <h1 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">{title}</h1>
-        {description && <p className="mt-1.5 max-w-[72ch] text-[13px] leading-[1.6] text-[var(--text2)]">{description}</p>}
+        <h1 className="text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">{title}</h1>
+        {description && <p className="mt-2 max-w-[64ch] text-[14px] leading-[1.6] text-[var(--text2)]">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -276,7 +276,7 @@ export function SectionCard({ title, description, action, children, className }:
   return (
     <div className={cn("min-w-0 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}>
       {(title || description || action) && (
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3.5">
           <div className="min-w-0">
             {title && <h3 className="truncate text-[14px] font-semibold tracking-[-0.01em] text-[var(--text)]">{title}</h3>}
             {description && <p className="mt-0.5 text-[12px] text-[var(--text2)]">{description}</p>}
@@ -289,11 +289,11 @@ export function SectionCard({ title, description, action, children, className }:
   );
 }
 
-// Fixed-height shell for list pages: header/filters stay pinned, only the
-// table body inside scrolls. Height = viewport minus app header minus padding.
+// Adaptive shell for list pages: fills viewport height on large displays,
+// expands cleanly on medium/small viewports or wrapped toolbars, and never squashes controls.
 export function FillPage({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("flex flex-col gap-4", className)} style={{ height: "calc(100vh - var(--header-height) - 3rem)" }}>
+    <div className={cn("explorer-page flex min-w-0 min-h-[calc(100dvh-var(--app-header-height)-3rem)] flex-col gap-6", className)}>
       {children}
     </div>
   );

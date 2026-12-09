@@ -46,7 +46,7 @@ export default function ResetPasswordPage() {
 
       <form className="flex flex-col gap-4" onSubmit={onSubmit}>
         <AuthField label="New password" htmlFor="password" error={errors.new_password?.message}>
-          <div className="flex flex-col gap-3">
+          <div className="min-w-0 flex flex-col gap-3">
             <PasswordInput
               id="password"
               placeholder="Create a password"

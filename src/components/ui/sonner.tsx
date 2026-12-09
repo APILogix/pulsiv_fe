@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTheme } from '@/theme/ThemeProvider';
 import { Toaster as Sonner, toast as sonnerToast, type ToasterProps } from 'sonner';
 import {
   CircleCheck,
@@ -20,14 +21,15 @@ import {
  * need attention (warning, error, AI) tint the hairline. All styling is in
  * `src/styles/toast.css`, scoped under `.pulse-toaster`.
  *
- * Both Sentinel themes are dark, so the sonner theme is pinned to `dark`.
+ * Sonner follows the resolved appearance; portals inherit the document tokens.
  */
 const glyph = 'size-4 stroke-[2]';
 
 export function Toaster({ className, style, ...props }: ToasterProps) {
+  const { resolvedTheme } = useTheme();
   return (
     <Sonner
-      theme="dark"
+      theme={resolvedTheme}
       className={['pulse-toaster', className].filter(Boolean).join(' ')}
       position="bottom-right"
       richColors={false}

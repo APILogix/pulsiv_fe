@@ -197,7 +197,7 @@ export default function DeadLettersPage() {
                 <Timestamp value={job.createdAt} />
               </SheetCell>
               <SheetCell align="right">
-                <div className="flex items-center justify-end gap-1.5">
+                <div className="min-w-0 flex items-center justify-end gap-1.5">
                   {isRetryable(job) && (
                     <UiButton
                       variant="outline"

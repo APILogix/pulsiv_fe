@@ -43,7 +43,7 @@ export default function InvitationsPage() {
         queryClient.invalidateQueries({ queryKey: orgQueryKeys.invitations(activeOrgId) });
         queryClient.invalidateQueries({ queryKey: orgQueryKeys.members(activeOrgId) });
         return { ok: true, email };
-      } catch (err: any) {
+      } catch (err) {
         return { ok: false, error: apiErrorMessage(err) || "Failed to send invitation" };
       }
     },
@@ -66,7 +66,7 @@ export default function InvitationsPage() {
       toast.success("Invitation resent");
       queryClient.invalidateQueries({ queryKey: orgQueryKeys.invitations(activeOrgId!) });
     },
-    onError: (err: any) => toast.error(apiErrorMessage(err) || "Failed to resend")
+    onError: (err) => toast.error(apiErrorMessage(err) || "Failed to resend")
   });
 
   const revokeMutation = useMutation({
@@ -76,14 +76,14 @@ export default function InvitationsPage() {
       toast.success("Invitation revoked");
       queryClient.invalidateQueries({ queryKey: orgQueryKeys.invitations(activeOrgId!) });
     },
-    onError: (err: any) => toast.error(apiErrorMessage(err) || "Failed to revoke")
+    onError: (err) => toast.error(apiErrorMessage(err) || "Failed to revoke")
   });
 
   const columns: Column<Invitation>[] = [
     { key: "email", header: "Email", width: "1fr", cell: (i) => <span className="truncate font-medium">{i.email}</span> },
     { key: "role", header: "Role", width: "100px", cell: (i) => <span className="text-[var(--text2)] capitalize">{i.role}</span> },
     { key: "by", header: "Invited by", width: "150px", cell: (i) => <span className="truncate text-[var(--text2)]">{i.invitedBy?.name || i.invitedBy?.email || "-"}</span> },
-    { key: "status", header: "Status", width: "110px", cell: (i) => <StatusBadge status={i.status as any} /> },
+    { key: "status", header: "Status", width: "110px", cell: (i) => <StatusBadge status={i.status} /> },
     { key: "invited", header: "Invited", width: "120px", cell: (i) => <Timestamp value={new Date(i.invitedAt).getTime()} /> },
     {
       key: "actions", header: "", width: "60px",
@@ -125,7 +125,7 @@ export default function InvitationsPage() {
         <form action={inviteAction} className="flex flex-wrap items-end gap-3">
           <div className="min-w-[260px] flex-1">
             <Field label="Email">
-              <input name="email" type="email" required placeholder="teammate@company.com" className={inputClass} />
+              <input name="email" type="email" required placeholder="member@company.com" className={inputClass} />
             </Field>
           </div>
           <div className="w-40">

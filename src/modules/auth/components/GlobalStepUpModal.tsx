@@ -48,7 +48,7 @@ export function GlobalStepUpModal() {
           setChallenge(data);
           setValue('challenge_id', data.challenge_id);
         })
-        .catch((err: any) => {
+        .catch((err: unknown) => {
           toast.error("Failed to initiate security challenge");
           rejectStepUp(err);
         });
@@ -64,7 +64,7 @@ export function GlobalStepUpModal() {
       await authApi.resendEmailMfaOtp(challenge.device_id);
       toast.success('Verification code sent');
       setIsResending(false);
-    } catch (error: any) {
+    } catch (error) {
       toast.error(apiErrorMessage(error) || 'Failed to send verification code');
       setIsResending(false);
     }
@@ -76,7 +76,7 @@ export function GlobalStepUpModal() {
       resolveStepUp();
       toast.success("Identity verified");
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const msg = apiErrorMessage(error) || "Invalid code";
       toast.error(msg);
     }
@@ -178,7 +178,7 @@ export function GlobalStepUpModal() {
                 autoFocus
               />
               {errors.code && (
-                <p className="text-xs text-red-500">{errors.code.message}</p>
+                <p className="text-xs text-[var(--red)]">{errors.code.message}</p>
               )}
             </div>
 

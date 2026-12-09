@@ -175,7 +175,7 @@ export function Panel({
   return (
     <section
       id={id}
-      className={cn("min-w-0 scroll-mt-16 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}
+      className={cn("journal-section min-w-0 scroll-mt-16 border-y border-[var(--border)] bg-[var(--bg1)]", className)}
     >
       {(title || description || action) && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3.5">

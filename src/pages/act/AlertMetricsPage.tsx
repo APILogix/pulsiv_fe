@@ -307,7 +307,7 @@ export default function AlertMetricsPage() {
                 of <span className="font-[family-name:var(--mono)] tabular-nums">{formatNumber(metrics.length)}</span>
               </span>
               {pageCount > 1 && (
-                <div className="flex items-center gap-2">
+                <div className="min-w-0 flex items-center gap-2">
                   <UiButton
                     variant="outline"
                     size="sm"

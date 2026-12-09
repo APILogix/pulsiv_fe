@@ -1,0 +1,10 @@
+{
+  "samples": 64,
+  "savedScreenshots": 32,
+  "matchingRoutes": true,
+  "screenshotThemesMatch": true,
+  "gatedSamples": 0,
+  "javascriptExceptions": 0,
+  "missingFiles": [],
+  "scope": "Sampled fixture-based source and browser audit only; no full-app or real-backend pass claimed."
+}

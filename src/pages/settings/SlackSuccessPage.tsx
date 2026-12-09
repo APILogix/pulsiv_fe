@@ -1,3 +1,4 @@
+import type { SlackChannelView } from "@/modules/organizations/types/connector-views";
 import { useActionState, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { CircleCheck, Slack, TriangleAlert } from "lucide-react";
@@ -32,7 +33,7 @@ const INITIAL_CHANNEL_STATE: ChannelState = { error: null };
 function ResultShell({ children }: { children: React.ReactNode }) {
   return (
     <div className={RESULT_SHELL}>
-      <div className="pulse-grid pulse-aurora pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="min-w-0 pulse-grid pulse-aurora pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pulse-rise relative z-10 w-full max-w-[460px]">{children}</div>
     </div>
   );
@@ -63,8 +64,8 @@ export default function SlackSuccessPage() {
       });
       navigate(`/connectors/integrations/${connectorId}`);
       return INITIAL_CHANNEL_STATE;
-    } catch (err: any) {
-      return { error: apiErrorMessage(err) || err?.message || "Could not save the default channel." };
+    } catch (err) {
+      return { error: apiErrorMessage(err) || (err as Error | undefined)?.message || "Could not save the default channel." };
     }
   }, INITIAL_CHANNEL_STATE);
 
@@ -76,7 +77,7 @@ export default function SlackSuccessPage() {
             icon={TriangleAlert}
             tone="amber"
             title="Slack connected, setup incomplete"
-            description="The workspace was authorized but Sentinel did not receive a connector reference, so the default channel could not be set."
+            description="The workspace was authorized but LynkTrace did not receive a connector reference, so the default channel could not be set."
             actions={
               <AuthButton type="button" variant="ghost" onClick={() => navigate("/connectors/integrations")}>
                 Back to integrations
@@ -101,13 +102,13 @@ export default function SlackSuccessPage() {
           title="Slack connected"
           description={
             <>
-              Sentinel is authorized for <strong className="font-semibold text-[var(--text)]">{teamName}</strong>. Pick the
+              LynkTrace is authorized for <strong className="font-semibold text-[var(--text)]">{teamName}</strong>. Pick the
               channel that should receive alert notifications.
             </>
           }
         >
           {loading ? (
-            <div className="flex flex-col gap-3">
+            <div className="min-w-0 flex flex-col gap-3">
               <Skeleton className="h-4 w-32" />
               <Skeleton className="h-10 w-full rounded-[9px]" />
               <Skeleton className="h-3 w-3/4" />
@@ -123,7 +124,7 @@ export default function SlackSuccessPage() {
               <AuthField
                 label="Default channel"
                 htmlFor="channel"
-                hint="For a private channel, invite the Sentinel bot to it in Slack first."
+                hint="For a private channel, invite the LynkTrace bot to it in Slack first."
               >
                 <select
                   id="channel"
@@ -136,7 +137,7 @@ export default function SlackSuccessPage() {
                   <option value="" disabled>
                     Select a channel…
                   </option>
-                  {channels.map((channel: any) => (
+                  {channels.map((channel: SlackChannelView) => (
                     <option key={channel.id} value={channel.id}>
                       #{channel.name}
                       {channel.isPrivate ? " (private)" : ""}
@@ -145,7 +146,7 @@ export default function SlackSuccessPage() {
                 </select>
               </AuthField>
 
-              <div className="flex flex-col gap-2.5">
+              <div className="min-w-0 flex flex-col gap-2.5">
                 <AuthSubmit pendingLabel="Saving…">Save and continue</AuthSubmit>
                 <AuthButton
                   type="button"

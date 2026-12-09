@@ -17,9 +17,9 @@ interface AskAiModalProps {
   onClose: () => void;
   resource: string;
   selectedIds: string[];
-  filters?: Record<string, any>;
+  filters?: Record<string, unknown>;
   search?: string;
-  timeRange?: any;
+  timeRange?: unknown;
 }
 
 export function AskAiModal({

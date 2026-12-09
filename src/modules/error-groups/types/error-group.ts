@@ -122,11 +122,11 @@ export interface ErrorGroupHistoryItem {
   actor: string;
   timestamp: string;
   action: string;
-  oldValue?: any;
-  old_value?: any;
-  newValue?: any;
-  new_value?: any;
-  metadata?: Record<string, any>;
+  oldValue?: unknown;
+  old_value?: unknown;
+  newValue?: unknown;
+  new_value?: unknown;
+  metadata?: Record<string, unknown>;
   previousStatus?: ErrorGroupStatus | null;
   newStatus?: ErrorGroupStatus | null;
   eventId?: string | null;

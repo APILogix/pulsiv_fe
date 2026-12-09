@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "name": "Mobile cards keep every column visible",
+      "passed": true
+    },
+    {
+      "name": "Mobile cards fit the page",
+      "passed": true
+    },
+    {
+      "name": "Mobile selection preserves the existing callback",
+      "passed": true
+    },
+    {
+      "name": "Open details preserves the row callback",
+      "passed": true
+    },
+    {
+      "name": "Show more keeps client pagination working",
+      "passed": true
+    },
+    {
+      "name": "Table actions never submit a surrounding form",
+      "passed": true
+    },
+    {
+      "name": "Desktop returns to the virtual table",
+      "passed": true
+    },
+    {
+      "name": "Selection survives the responsive change",
+      "passed": true
+    }
+  ]
+}

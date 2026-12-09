@@ -56,7 +56,7 @@ export default function VerifyEmailPage() {
         description="We sent a verification link to your inbox. Open it to activate your account."
       />
 
-      <div className="flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         {email && <AuthFact label="Sent to" value={email} />}
 
         <AuthButton

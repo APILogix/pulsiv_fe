@@ -16,11 +16,9 @@ import { NumberField } from '../components/NumberField';
 import { ROUTE_KEYS, ROUTE_LABELS, type RouteKey, type SdkConfigState } from '../schema';
 import {
   BOUNDS,
-  COMPRESSION_MODES,
   TRANSPORT_PRIORITIES,
   RETRY_BACKOFF_MODES,
   QUEUE_OVERFLOW_STRATEGIES,
-  type CompressionMode,
   type TransportPriority,
   type RetryBackoff,
   type QueueOverflowStrategy,
@@ -34,7 +32,7 @@ interface TransportTabProps {
   onChangeRetry: (key: keyof SdkConfigState['transport']['retry'], value: number | boolean | RetryBackoff) => void;
   onChangeQueue: (key: keyof SdkConfigState['transport']['queue'], value: number | QueueOverflowStrategy) => void;
   onChangeConnections: (key: keyof SdkConfigState['transport']['connections'], value: number) => void;
-  onChangeRoute: (route: RouteKey, field: keyof SdkConfigState['transport']['routes'][RouteKey], value: number | CompressionMode | TransportPriority) => void;
+  onChangeRoute: (route: RouteKey, field: keyof SdkConfigState['transport']['routes'][RouteKey], value: number | TransportPriority) => void;
   onChangeRuntime: (key: keyof SdkConfigState['runtime'], value: number | boolean) => void;
   errors: FieldError[];
 }
@@ -44,11 +42,6 @@ const PRIORITY_LABEL: Record<TransportPriority, string> = {
   high: 'High',
   normal: 'Normal',
   low: 'Low',
-};
-
-const COMPRESSION_LABEL: Record<CompressionMode, string> = {
-  gzip: 'gzip',
-  none: 'None',
 };
 
 const BACKOFF_LABEL: Record<RetryBackoff, string> = {
@@ -67,11 +60,10 @@ type PriorityFilter = 'all' | TransportPriority;
 
 const ROUTE_COLUMNS: SheetColumn[] = [
   { key: 'route', header: 'Route' },
-  { key: 'priority', header: 'Priority', className: 'w-[132px]' },
-  { key: 'batch', header: 'Batch size', className: 'w-[120px]' },
-  { key: 'flush', header: 'Flush interval', className: 'w-[136px]' },
-  { key: 'timeout', header: 'Timeout', className: 'w-[136px]' },
-  { key: 'compression', header: 'Compression', className: 'w-[124px]' },
+  { key: 'priority', header: 'Priority', className: 'w-[140px]' },
+  { key: 'batch', header: 'Batch size', className: 'w-[140px]' },
+  { key: 'flush', header: 'Flush interval', className: 'w-[160px]' },
+  { key: 'timeout', header: 'Timeout', className: 'w-[160px]' },
 ];
 
 const ERROR_INPUT = 'border-[var(--red)]/60 hover:border-[var(--red)] focus:border-[var(--red)] focus:ring-[var(--red-bg)]';
@@ -97,7 +89,7 @@ function CellNumber({
 }) {
   const id = useId();
   return (
-    <div className="flex flex-col gap-1">
+    <div className="min-w-0 flex flex-col gap-1">
       <div className="relative">
         <input
           id={id}
@@ -174,7 +166,7 @@ function SwitchRow({
   onChange: (next: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-6 px-5 py-3.5">
+    <div className="min-w-0 flex items-center justify-between gap-6 px-5 py-3.5">
       <div className="min-w-0">
         <p className="text-[13px] font-medium text-[var(--text)]">{label}</p>
         <p className="mt-0.5 text-[12px] leading-[1.5] text-[var(--text2)]">{description}</p>
@@ -204,17 +196,17 @@ export function TransportTab({
   );
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <SectionBanner
         title="Transport"
-        definition="Batching, compression, keep-alive connection pools, and delivery priority for every telemetry route."
+        definition="Batching, timeouts, keep-alive connection pools, and delivery priority for every telemetry route."
       >
         Network tuning and retry behaviour for high-throughput delivery.
       </SectionBanner>
 
       <Sheet
         title="Routes"
-        description="Per-endpoint batching, timeouts, compression, and delivery priority."
+        description="Per-endpoint batching, timeouts, and delivery priority."
         toolbar={
           <>
             <label htmlFor={filterId} className="text-[12px] text-[var(--text3)]">
@@ -303,20 +295,6 @@ export function TransportTab({
                       error={errorFor(`${prefix}.timeoutMs`)}
                     />
                   </SheetCell>
-                  <SheetCell>
-                    <select
-                      value={route.compression}
-                      onChange={(e) => onChangeRoute(routeKey, 'compression', e.target.value as CompressionMode)}
-                      aria-label={`${name} compression`}
-                      className={CELL_SELECT}
-                    >
-                      {COMPRESSION_MODES.map((mode) => (
-                        <option key={mode} value={mode}>
-                          {COMPRESSION_LABEL[mode]}
-                        </option>
-                      ))}
-                    </select>
-                  </SheetCell>
                 </SheetRow>
               );
             })}
@@ -325,7 +303,7 @@ export function TransportTab({
       </Sheet>
 
       {/* Forms stay in the reading column; only the route table runs wide. */}
-      <div className="flex max-w-[800px] flex-col gap-6">
+      <div className="min-w-0 flex max-w-[800px] flex-col gap-6">
         <Panel title="Connection pool" description="Shared HTTP connections to the ingestion endpoints." bodyClassName="p-0">
           <RowStack>
             <SwitchRow
@@ -334,7 +312,7 @@ export function TransportTab({
               checked={transport.keepAlive}
               onChange={(next) => onChange('keepAlive', next)}
             />
-            <div className="grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
+            <div className="min-w-0 grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
               <NumberField
                 label="Max total connections"
                 value={transport.connections.maxTotalConnections}
@@ -362,7 +340,7 @@ export function TransportTab({
               checked={transport.retry.enabled}
               onChange={(next) => onChangeRetry('enabled', next)}
             />
-            <div className="grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
+            <div className="min-w-0 grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
               <NumberField
                 label="Max retry attempts"
                 value={transport.retry.maxRetries}
@@ -398,11 +376,11 @@ export function TransportTab({
 
         <Panel
           title="Configuration refresh"
-          description={`Connected SDKs cache their active configuration for ${runtime.configTtlSeconds.toLocaleString()} seconds before checking the Pulse configuration endpoint again.`}
+          description={`Connected SDKs cache their active configuration for ${runtime.configTtlSeconds.toLocaleString()} seconds before checking the LynkTrace configuration endpoint again.`}
           bodyClassName="p-0"
         >
           <RowStack>
-            <div className="grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
+            <div className="min-w-0 grid gap-x-5 gap-y-5 px-5 py-4 sm:grid-cols-2">
               <NumberField
                 label="Config TTL"
                 value={runtime.configTtlSeconds}

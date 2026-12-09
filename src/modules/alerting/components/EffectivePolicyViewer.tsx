@@ -28,12 +28,12 @@ export const EffectivePolicyViewer: React.FC<EffectivePolicyViewerProps> = ({
 
         <div className="flex items-center gap-2">
           {isOverridden ? (
-            <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-medium">
+            <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-[var(--amber-bg)] text-[var(--amber)] border border-[var(--amber)] font-medium">
               <Sliders className="w-3.5 h-3.5" />
               Project Overrides Active
             </span>
           ) : (
-            <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+            <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-[var(--green-bg)] text-[var(--green)] border border-[var(--green)] font-medium">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Using Org Defaults
             </span>
@@ -81,7 +81,7 @@ export const EffectivePolicyViewer: React.FC<EffectivePolicyViewerProps> = ({
         <div className="p-3.5 rounded-lg bg-muted/40 border border-border/40 space-y-2">
           <div className="flex items-center justify-between text-muted-foreground font-medium pb-2 border-b border-border/40">
             <span className="flex items-center gap-1">
-              <Sliders className="w-3.5 h-3.5 text-amber-400" />
+              <Sliders className="w-3.5 h-3.5 text-[var(--amber)]" />
               Project Overrides
             </span>
             <span className="text-[10px] uppercase tracking-wider">Delta</span>
@@ -90,19 +90,19 @@ export const EffectivePolicyViewer: React.FC<EffectivePolicyViewerProps> = ({
             <div className="space-y-1 font-mono">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Threshold:</span>
-                <span className={overrides.threshold !== undefined ? "text-amber-400 font-semibold" : "text-muted-foreground font-normal"}>
+                <span className={overrides.threshold !== undefined ? "text-[var(--amber)] font-semibold" : "text-muted-foreground font-normal"}>
                   {typeof overrides.threshold === "object" ? JSON.stringify(overrides.threshold) : (overrides.threshold ?? "Default")}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Cooldown:</span>
-<span className={overrides.cooldownSeconds != null ? "text-amber-400 font-semibold" : "text-muted-foreground font-normal"}>
+<span className={overrides.cooldownSeconds != null ? "text-[var(--amber)] font-semibold" : "text-muted-foreground font-normal"}>
                    {overrides.cooldownSeconds != null ? `${overrides.cooldownSeconds}s` : "Default"}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Severity:</span>
-                <span className={overrides.severity ? "text-amber-400 font-semibold capitalize" : "text-muted-foreground font-normal"}>
+                <span className={overrides.severity ? "text-[var(--amber)] font-semibold capitalize" : "text-muted-foreground font-normal"}>
                   {overrides.severity ?? "Default"}
                 </span>
               </div>

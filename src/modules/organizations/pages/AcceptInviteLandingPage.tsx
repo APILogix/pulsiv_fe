@@ -116,7 +116,7 @@ export default function AcceptInviteLandingPage() {
           title="This invitation can't be used"
           description="Ask the person who invited you to send a new one."
         />
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           <AuthCallout icon={ShieldAlert} tone="danger" role="alert" title="Invitation not valid">
             {error ?? 'This invitation is invalid or has expired.'}
           </AuthCallout>
@@ -135,10 +135,10 @@ export default function AcceptInviteLandingPage() {
     <div className="w-full">
       <AuthHeading
         title={`Join ${orgName}`}
-        description={`You've been invited to this Sentinel workspace with the ${formatRole(invitation.role)} role.`}
+        description={`You've been invited to this LynkTrace workspace with the ${formatRole(invitation.role)} role.`}
       />
 
-      <div className="flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         <AuthFact label="Invitation for" value={invitation.email} />
         <AuthFact
           label="Role"
@@ -154,7 +154,7 @@ export default function AcceptInviteLandingPage() {
 
         {!invitation.accountExists && (
           <AuthCallout icon={UserPlus} title="Create an account first">
-            There's no Sentinel account for <span className="text-[var(--text)]">{invitation.email}</span> yet. Create
+            There's no LynkTrace account for <span className="text-[var(--text)]">{invitation.email}</span> yet. Create
             one with this address, then accept.
           </AuthCallout>
         )}

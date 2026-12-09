@@ -51,9 +51,9 @@ function SwitchRow({
   toggleLabel: string;
 }) {
   return (
-    <div className="flex items-center justify-between gap-6 px-5 py-3.5">
+    <div className="min-w-0 flex items-center justify-between gap-6 px-5 py-3.5">
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 flex flex-wrap items-center gap-2">
           <span className="text-[13px] font-medium text-[var(--text)]">{label}</span>
           {badge}
         </div>
@@ -108,8 +108,8 @@ function PatternListEditor({
   return (
     <div className="flex min-w-0 flex-col gap-3 px-5 py-4">
       <div>
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="text-[13px] font-medium text-[var(--text)]">{title}</h3>
+        <div className="min-w-0 flex items-baseline justify-between gap-3">
+          <h3 className="text-[length:var(--type-body)] font-medium text-[var(--text)]">{title}</h3>
           <span className="font-[family-name:var(--mono)] text-[11.5px] tabular-nums text-[var(--text3)]">{items.length}</span>
         </div>
         <p className="mt-0.5 text-[12px] leading-[1.5] text-[var(--text2)]">{description}</p>
@@ -170,7 +170,7 @@ function PatternListEditor({
       )}
 
       {suggestions.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border)] pt-3">
+        <div className="min-w-0 flex flex-wrap items-center gap-1.5 border-t border-[var(--border)] pt-3">
           <span className="mr-1 text-[12px] text-[var(--text3)]">Suggestions</span>
           {suggestions.map((preset) => (
             <button
@@ -197,7 +197,7 @@ export function PrivacyTab({ privacy, onChangeCapture, onChangePii, onChangeScru
   const scrubbingEnabled = privacy.scrubbing.enabled;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <SectionBanner
         title="Privacy and scrubbing"
         definition="Privacy rules run inside the SDK, before telemetry leaves your servers."

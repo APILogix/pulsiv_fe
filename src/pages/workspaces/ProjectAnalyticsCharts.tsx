@@ -81,8 +81,8 @@ export function VolumeChart({ points, label }: { points: UsageTimeSeriesPoint[];
       : null;
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+    <div className="min-w-0 flex flex-col gap-3">
+      <div className="min-w-0 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <ul className="flex flex-wrap items-center gap-x-4 gap-y-1" aria-label="Chart legend">
           {VOLUME_SERIES.map((series) => (
             <li key={series.key} className="inline-flex items-center gap-1.5 text-[12px] text-[var(--text2)]">
@@ -163,7 +163,7 @@ export function VolumeChart({ points, label }: { points: UsageTimeSeriesPoint[];
           ))}
         <ChartTooltip state={tooltip} />
       </div>
-      <div className="flex justify-between gap-4 font-[family-name:var(--mono)] text-[11px] tabular-nums text-[var(--text3)]">
+      <div className="min-w-0 flex justify-between gap-4 font-[family-name:var(--mono)] text-[11px] tabular-nums text-[var(--text3)]">
         <span>{formatBucket(points[0].bucket)}</span>
         <span>{formatBucket(points[points.length - 1].bucket)}</span>
       </div>
@@ -212,8 +212,8 @@ export function HeatmapGrid({
     : null;
 
   return (
-    <div className="flex flex-col gap-3">
-      <div ref={gridRef} className="sidebar-scroll relative overflow-x-auto">
+    <div className="min-w-0 flex flex-col gap-3">
+      <div ref={gridRef} className="sidebar-scroll relative overflow-x-auto" data-table-scroll="" tabIndex={0} role="region" aria-label="Data table, scroll for more columns">
         <table className="border-separate border-spacing-[3px]">
           <caption className="sr-only">{caption}</caption>
           <thead>
@@ -274,7 +274,7 @@ export function HeatmapGrid({
       </div>
       <div
         aria-hidden="true"
-        className="flex items-center justify-end gap-1.5 font-[family-name:var(--mono)] text-[11px] text-[var(--text3)]"
+        className="min-w-0 flex items-center justify-end gap-1.5 font-[family-name:var(--mono)] text-[11px] text-[var(--text3)]"
       >
         <span>Less</span>
         {LEGEND_STEPS.map((step) => (

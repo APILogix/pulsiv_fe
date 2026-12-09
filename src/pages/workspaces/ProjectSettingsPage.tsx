@@ -210,7 +210,7 @@ export default function ProjectSettingsPage() {
               <SaveButton pending={updateProject.isPending}>Save identity</SaveButton>
             }
           >
-            <div className="flex flex-col gap-5">
+            <div className="min-w-0 flex flex-col gap-5">
               <DialogField label="Name" name="name" required>
                 <input
                   id="name"
@@ -231,7 +231,7 @@ export default function ProjectSettingsPage() {
                   className={fieldTextareaClass}
                 />
               </DialogField>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="min-w-0 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <DialogField
                   label="Timezone"
                   name="timezone"
@@ -279,7 +279,7 @@ export default function ProjectSettingsPage() {
               </SaveButton>
             }
           >
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="min-w-0 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <DialogField label="Retention (days)" name="dataRetentionDays" hint="Between 1 and 3,650 days.">
                 <input
                   id="dataRetentionDays"
@@ -362,7 +362,7 @@ export default function ProjectSettingsPage() {
               </SaveButton>
             }
           >
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="min-w-0 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <DialogField label="Allowed domains" name="allowedDomains" hint="Comma or newline separated.">
                 <textarea
                   id="allowedDomains"
@@ -498,7 +498,7 @@ export default function ProjectSettingsPage() {
           deleteProject.mutate(projectId, { onSuccess: () => navigate(projectsListPath(orgSlug)) });
         }}
       >
-        <div className="flex flex-col gap-1.5">
+        <div className="min-w-0 flex flex-col gap-1.5">
           <label htmlFor="confirm-slug" className="text-[13px] text-[var(--text2)]">
             Type <code className="font-[family-name:var(--mono)] text-[12px] text-[var(--text)]">{project.slug}</code> to
             confirm

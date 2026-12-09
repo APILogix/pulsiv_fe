@@ -1,0 +1,17 @@
+
+> lynktrace_fe@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 C:/Users/vikas/OneDrive/Desktop/SaasBackend/pulsiv_fe
+
+ ✓ src/pages/observe/trace-detail/helpers.test.ts (10 tests) 27ms
+ ✓ src/theme/runtime.test.ts (7 tests) 27ms
+ ✓ src/theme/contrast.test.ts (8 tests) 17ms
+ ✓ src/modules/bootstrap/bootstrap.test.ts (4 tests) 10ms
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  12:35:13
+   Duration  2.45s (transform 375ms, setup 133ms, collect 439ms, tests 80ms, environment 2ms, prepare 2.16s)
+

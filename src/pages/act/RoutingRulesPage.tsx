@@ -284,7 +284,7 @@ export default function RoutingRulesPage() {
                 />
               </SheetCell>
               <SheetCell className={HIDE_BELOW_MD}>
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="min-w-0 flex flex-wrap items-center gap-1.5">
                   {connectors === 0 && routes === 0 ? (
                     <Pill>No targets</Pill>
                   ) : (
@@ -401,7 +401,7 @@ export default function RoutingRulesPage() {
             className={`${fieldInputClass} font-[family-name:var(--mono)] text-[12px] tabular-nums`}
           />
         </DialogField>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <DialogField
             label="Match severity"
             name="condSeverity"
@@ -446,7 +446,7 @@ export default function RoutingRulesPage() {
         error={testError}
         onSubmit={handleTest}
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <DialogField label="Severity" name="severity" required>
             <select id="severity" name="severity" defaultValue="error" className={fieldInputClass}>
               {ALERT_SEVERITIES.map((s) => (

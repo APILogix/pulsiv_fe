@@ -149,13 +149,13 @@ function getEventIcon(action: string) {
 
 function AuditSkeleton() {
   return (
-    <div className="flex w-full flex-col gap-6 animate-pulse text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 animate-pulse text-left">
       <div className="space-y-2">
         <Skeleton className="h-8 w-64 bg-[var(--bg2)]" />
         <Skeleton className="h-4 w-96 bg-[var(--bg2)]" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div className="min-w-0 grid grid-cols-1 md:grid-cols-3 gap-3">
         {[1, 2, 3].map((i) => (
           <div key={i} className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4 space-y-2">
             <Skeleton className="h-4 w-28 bg-[var(--bg2)]" />
@@ -262,7 +262,7 @@ export function AuditLogsPanel() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `sentinel-login-history-${new Date().toISOString().split('T')[0]}.csv`;
+    link.download = `lynktrace-login-history-${new Date().toISOString().split('T')[0]}.csv`;
     link.click();
     URL.revokeObjectURL(url);
     toast.success('Audit log CSV exported');
@@ -276,12 +276,12 @@ export function AuditLogsPanel() {
   const securityCount = logs.filter((l) => l.category === 'security').length;
 
   return (
-    <div className="flex w-full flex-col gap-6 text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 text-left">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[var(--border)]">
+      <div className="min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[var(--border)]">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-[20px] font-semibold text-[var(--text)] tracking-tight">
+          <div className="min-w-0 flex items-center gap-2">
+            <h1 className="text-[length:var(--type-title)] font-semibold text-[var(--text)] tracking-tight">
               Login History &amp; Audit Logs
             </h1>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--bg2)] text-[var(--text2)] border border-[var(--border)] tabular-nums">
@@ -303,9 +303,9 @@ export function AuditLogsPanel() {
       </div>
 
       {/* Summary Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div className="min-w-0 grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className="p-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] space-y-1">
-          <div className="flex items-center justify-between">
+          <div className="min-w-0 flex items-center justify-between">
             <span className="text-[12px] text-[var(--text2)] font-medium">Total Events Recorded</span>
             <History size={16} className="text-[var(--text3)]" />
           </div>
@@ -313,7 +313,7 @@ export function AuditLogsPanel() {
         </div>
 
         <div className="p-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] space-y-1">
-          <div className="flex items-center justify-between">
+          <div className="min-w-0 flex items-center justify-between">
             <span className="text-[12px] text-[var(--text2)] font-medium">Logins &amp; Access</span>
             <LogIn size={16} className="text-[var(--brand)]" />
           </div>
@@ -321,7 +321,7 @@ export function AuditLogsPanel() {
         </div>
 
         <div className="p-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] space-y-1">
-          <div className="flex items-center justify-between">
+          <div className="min-w-0 flex items-center justify-between">
             <span className="text-[12px] text-[var(--text2)] font-medium">Security Modifications</span>
             <ShieldCheck size={16} className="text-[var(--green)]" />
           </div>
@@ -330,8 +330,8 @@ export function AuditLogsPanel() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 p-1 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg1)]">
+      <div className="min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="min-w-0 flex items-center gap-1.5 p-1 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg1)]">
           {(
             [
               { key: 'all', label: 'All Events' },
@@ -369,11 +369,11 @@ export function AuditLogsPanel() {
       {/* Events Table / Timeline */}
       <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] overflow-hidden">
         {filteredLogs.length === 0 ? (
-          <div className="p-10 text-center flex flex-col items-center justify-center">
-            <div className="w-12 h-12 rounded-full bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center mb-3 text-[var(--text3)]">
+          <div className="min-w-0 p-10 text-center flex flex-col items-center justify-center">
+            <div className="min-w-0 w-12 h-12 rounded-full bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center mb-3 text-[var(--text3)]">
               <History size={20} />
             </div>
-            <h3 className="text-[14px] font-semibold text-[var(--text)] mb-1">No logs match your filter</h3>
+            <h3 className="text-[length:var(--type-body)] font-semibold text-[var(--text)] mb-1">No logs match your filter</h3>
             <p className="text-[12px] text-[var(--text2)]">Try clearing your search terms or filter selection.</p>
           </div>
         ) : (
@@ -383,14 +383,14 @@ export function AuditLogsPanel() {
               return (
                 <div
                   key={log.id}
-                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--bg2)]/30 transition-colors"
+                  className="min-w-0 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--bg2)]/30 transition-colors"
                 >
                   <div className="flex items-start gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-[var(--radius-md)] bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                    <div className="min-w-0 w-9 h-9 rounded-[var(--radius-md)] bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                       {getEventIcon(log.action)}
                     </div>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
+                      <div className="min-w-0 flex items-center gap-2 flex-wrap">
                         <span className="text-[13px] font-medium text-[var(--text)]">
                           {log.title}
                         </span>
@@ -406,7 +406,7 @@ export function AuditLogsPanel() {
                         )}
                       </div>
 
-                      <div className="flex items-center gap-3 text-[11px] text-[var(--text2)] mt-1 flex-wrap">
+                      <div className="min-w-0 flex items-center gap-3 text-[11px] text-[var(--text2)] mt-1 flex-wrap">
                         <span className="flex items-center gap-1">
                           <Laptop size={12} className="text-[var(--text3)]" />
                           {log.client}
@@ -433,7 +433,7 @@ export function AuditLogsPanel() {
                     </div>
                   </div>
 
-                  <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center text-[12px] shrink-0 tabular-nums">
+                  <div className="min-w-0 flex sm:flex-col items-center sm:items-end justify-between sm:justify-center text-[12px] shrink-0 tabular-nums">
                     <span className="font-mono text-[11px] text-[var(--text)]">{full}</span>
                     <span className="text-[11px] text-[var(--text3)] flex items-center gap-1">
                       <Clock size={10} /> {relative}

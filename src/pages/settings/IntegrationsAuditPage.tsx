@@ -50,7 +50,7 @@ function LogSkeleton() {
     <Panel bodyClassName="p-0">
       <div className="divide-y divide-[var(--border)]">
         {SKELETON_ROWS.map((row) => (
-          <div key={row} className="flex items-center gap-4 px-4 py-3">
+          <div key={row} className="min-w-0 flex items-center gap-4 px-4 py-3">
             <Skeleton className="h-4 w-28" />
             <Skeleton className="h-4 w-40" />
             <Skeleton className="h-4 w-24" />
@@ -86,7 +86,7 @@ export default function IntegrationsAuditPage() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const needle = query.trim().toLowerCase();
-  const rows = logs.filter((log: any) => {
+  const rows = logs.filter((log) => {
     const matchesScope =
       scope === "all" || (scope === "connector" ? Boolean(log.connectorId) : !log.connectorId);
     const matchesQuery =
@@ -100,15 +100,15 @@ export default function IntegrationsAuditPage() {
   const facts: HeroFact[] = [
     { label: "Total events", value: formatNumber(total), tone: "brand", icon: ScrollText },
     { label: "On this page", value: formatNumber(logs.length), tone: "neutral" },
-    { label: "Connector scoped", value: formatNumber(logs.filter((log: any) => log.connectorId).length), tone: "ai", icon: Cable },
-    { label: "System actors", value: formatNumber(logs.filter((log: any) => !log.actorId).length), tone: "blue", icon: User },
+    { label: "Connector scoped", value: formatNumber(logs.filter((log) => log.connectorId).length), tone: "ai", icon: Cable },
+    { label: "System actors", value: formatNumber(logs.filter((log) => !log.actorId).length), tone: "blue", icon: User },
   ];
 
   const rangeStart = total === 0 ? 0 : page * limit + 1;
   const rangeEnd = Math.min((page + 1) * limit, total);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Developer"
         title="Delivery logs"
@@ -154,9 +154,9 @@ export default function IntegrationsAuditPage() {
           }
         />
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="min-w-0 flex flex-col gap-3">
           <Table headers={TABLE_HEADERS} maxHeight="38rem">
-            {rows.map((log: any) => {
+            {rows.map((log) => {
               const expanded = expandedId === log.id;
               const Chevron = expanded ? ChevronDown : ChevronRight;
               return (
@@ -195,15 +195,15 @@ export default function IntegrationsAuditPage() {
 
           {expandedId && (
             <Panel title="Event detail" description="Raw change summary recorded with this event." icon={ScrollText}>
-              <JsonViewer data={rows.find((log: any) => log.id === expandedId)?.changesSummary ?? null} />
+              <JsonViewer data={rows.find((log) => log.id === expandedId)?.changesSummary ?? null} />
             </Panel>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg1)] px-4 py-3">
+          <div className="min-w-0 flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg1)] px-4 py-3">
             <p className="text-[12px] tabular-nums text-[var(--text3)]">
               Showing {rangeStart} to {rangeEnd} of {formatNumber(total)} events
             </p>
-            <div className="flex items-center gap-2">
+            <div className="min-w-0 flex items-center gap-2">
               <Button disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>
                 Previous
               </Button>

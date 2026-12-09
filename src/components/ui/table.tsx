@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
-    <div data-slot="table-container" className="relative w-full overflow-x-auto">
+    <div data-slot="table-container" tabIndex={0} role="region" aria-label={props["aria-label"] ? `${props["aria-label"]} table, scroll for more columns` : "Data table, scroll for more columns"} className="relative min-w-0 max-w-full w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-[var(--brand)]">
       <table
         data-slot="table"
         className={cn("w-full caption-bottom text-sm", className)}
@@ -68,7 +68,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-10 whitespace-nowrap px-4 text-left align-middle text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[var(--text3)] [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        "h-10 whitespace-nowrap px-4 text-left align-middle text-[12px] font-medium text-[var(--text3)] [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className
       )}
       {...props}
@@ -81,7 +81,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "px-4 py-3 align-middle text-[13px] text-[var(--text)] [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        "px-4 py-4 align-middle text-[13px] text-[var(--text)] [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className
       )}
       {...props}

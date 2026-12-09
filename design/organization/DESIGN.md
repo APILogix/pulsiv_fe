@@ -1,5 +1,7 @@
 # Organization
 
+> Current foundation: [Light/Dark/System contract](../DESIGN.md), Public Sans UI, semantic foreground/fill pairs, 44px controls and bounded transform/opacity motion. This approved contract supersedes historical Mono, zinc-only, Inter or decorative-motion instructions below; existing data sources and domain actions remain intact.
+
 Mode: Operate. Every page under the Organization sidebar item (`/:org/admin/*`): dashboard, team, SSO, SCIM, domains, security monitoring, audit logs, compliance, and settings.
 
 ## Direction

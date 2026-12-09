@@ -59,7 +59,7 @@ const dayLabel = (i: number) => `Day ${i + 1} of 30`;
 function SloDetail({ slo }: { slo: Slo }) {
   const s = slo.service;
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="min-w-0 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         <Facts
           items={[
@@ -194,7 +194,7 @@ export default function ExecutiveCommandCenter() {
         />
       </Panel>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Ledger
           id="release"
           title="Deploys today"

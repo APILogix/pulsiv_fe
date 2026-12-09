@@ -27,7 +27,7 @@ export function DraftStateBanner({
     <div
       role="region"
       aria-label="Unpublished changes"
-      className="sticky bottom-4 z-20 flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--border2)] bg-[var(--bg1)] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+      className="min-w-0 sticky bottom-4 z-20 flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--border2)] bg-[var(--bg1)] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
     >
       <div className="min-w-0" aria-live="polite">
         {hasErrors ? (
@@ -49,7 +49,7 @@ export function DraftStateBanner({
         )}
       </div>
 
-      <div className="flex shrink-0 items-center justify-end gap-2">
+      <div className="min-w-0 flex shrink-0 items-center justify-end gap-2">
         <UiButton variant="ghost" size="lg" onClick={onDiscard}>
           Discard
         </UiButton>

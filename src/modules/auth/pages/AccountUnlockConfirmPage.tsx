@@ -30,7 +30,7 @@ export default function AccountUnlockConfirmPage() {
     return (
       <div className="w-full">
         <AuthHeading title="This unlock link didn't work" />
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           <AuthCallout icon={ShieldAlert} tone="danger" role="alert" title="Link invalid or expired">
             Unlock links work once and expire shortly. Request a fresh one to try again.
           </AuthCallout>

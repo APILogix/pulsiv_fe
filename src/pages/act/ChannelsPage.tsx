@@ -270,7 +270,7 @@ export default function AlertTemplatesPage() {
               <Timestamp value={template.updatedAt} />
             </SheetCell>
             <SheetCell align="right">
-              <div className="flex items-center justify-end gap-1.5">
+              <div className="min-w-0 flex items-center justify-end gap-1.5">
                 <UiButton
                   variant="outline"
                   size="sm"
@@ -378,7 +378,7 @@ export default function AlertTemplatesPage() {
         <DialogField label="Name" name="name" required>
           <input id="name" name="name" className={fieldInputClass} placeholder="Critical error notification" />
         </DialogField>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <DialogField label="Template type" name="templateType" hint="For example body, subject, or slack_block.">
             <input
               id="templateType"
@@ -421,7 +421,7 @@ export default function AlertTemplatesPage() {
           <input
             type="checkbox"
             name="isDefault"
-            className="size-4 rounded-[4px] border-[var(--border)] accent-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)]"
+            className="size-4 rounded-[4px] border-[var(--border2)] accent-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)]"
           />
           <span className="text-[13px] text-[var(--text)]">Set as default template</span>
         </label>

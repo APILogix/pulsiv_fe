@@ -1,0 +1,13 @@
+warning: in the working copy of 'src/app/index.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/layouts/ModuleLayout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/layouts/PrimaryRail.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/layouts/SettingsLayout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/modules/projects/components/project-page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/modules/projects/components/project-ui.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/workspaces/ProjectApiKeysPage.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/workspaces/ProjectShellPage.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/shared/observe/InfiniteTable.tsx', LF will be replaced by CRLF the next time Git touches it
+{
+  "checked": 33,
+  "differences": []
+}

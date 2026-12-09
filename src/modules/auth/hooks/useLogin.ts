@@ -6,7 +6,7 @@ import { useAuthStore } from '../store/auth.store';
 import { completeLogin } from '../services/post-login';
 import { getErrorMessage } from '@/infrastructure/api-client/error.interceptor';
 import { toast } from 'sonner';
-import type { AuthSession } from '../types/auth.types';
+import type { AuthSession, LoginMfaMethod, MFAType } from '../types/auth.types';
 import { apiErrorMessage } from "@/infrastructure/api-client/api-error";
 
 export type LoginState = 'idle' | 'mfa_required' | 'authenticated';
@@ -17,7 +17,7 @@ export function useLogin() {
   const setAuth = useAuthStore((s) => s.setAuth);
 
   const [loginState, setLoginState] = useState<LoginState>('idle');
-  const [challengeData, setChallengeData] = useState<any>(null);
+  const [challengeData, setChallengeData] = useState<{ challengeId: string; deviceType: MFAType; expiresAt: string; availableMethods?: LoginMfaMethod[] } | null>(null);
 
   async function handleSuccess(session: AuthSession) {
     await completeLogin(session, { setAuth, queryClient, navigate });
@@ -40,7 +40,7 @@ export function useLogin() {
       }
       handleSuccess(data);
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast.error(getErrorMessage(error));
     },
   });
@@ -51,7 +51,7 @@ export function useLogin() {
       queryClient.invalidateQueries({ queryKey: ['auth'] });
       handleSuccess(session);
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Invalid MFA code';
       toast.error(message);
     }
@@ -63,7 +63,7 @@ export function useLogin() {
       queryClient.invalidateQueries({ queryKey: ['auth'] });
       handleSuccess(session);
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Invalid backup code';
       toast.error(message);
     }

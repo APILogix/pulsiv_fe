@@ -214,21 +214,21 @@ function extractMessage(error: unknown): string {
     if (data?.error) {
       if (typeof data.error === "string") return data.error;
       if (typeof data.error === "object" && data.error !== null) {
-        if ("message" in data.error && typeof (data.error as any).message === "string") {
-          return (data.error as any).message;
+        if ("message" in data.error && typeof data.error.message === "string") {
+          return data.error.message;
         }
       }
     }
 
     if (typeof data?.message === "string") return data.message;
-    if (typeof data?.message === "object" && data?.message !== null && "message" in data.message && typeof (data.message as any).message === "string") {
-      return (data.message as any).message;
+    if (typeof data?.message === "object" && data?.message !== null && "message" in data.message && typeof data.message.message === "string") {
+      return data.message.message;
     }
 
     const message = (error as { message?: unknown }).message;
     if (typeof message === "string") return message;
-    if (typeof message === "object" && message !== null && "message" in message && typeof (message as any).message === "string") {
-      return (message as any).message;
+    if (typeof message === "object" && message !== null && "message" in message && typeof message.message === "string") {
+      return message.message;
     }
   }
   return "Something went wrong. Please try again.";

@@ -1,5 +1,6 @@
+import { motion } from '@/shared/motion/elements';
 import type { ComponentProps, ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import type { VariantProps } from "class-variance-authority";
 import { Check, Loader2 } from "lucide-react";
 
@@ -175,7 +176,7 @@ export function AnimatedCard({
           transition={{ duration: 4, ease: EASE.inOut, repeat: Infinity }}
         />
       )}
-      {children as any}
+      {children as ReactNode}
     </motion.div>
   );
 }

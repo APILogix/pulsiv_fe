@@ -17,7 +17,7 @@ export function useLoginMfa() {
       queryClient.invalidateQueries({ queryKey: ['auth'] });
       completeLogin(session, { setAuth, queryClient, navigate });
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Invalid MFA code';
       toast.error(message);
     }

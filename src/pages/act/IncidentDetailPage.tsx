@@ -146,7 +146,7 @@ function TimelineRow({ entry }: { entry: IncidentTimelineEntry }) {
         {formatAbsoluteTime(entry.at)}
       </time>
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 flex flex-wrap items-center gap-2">
           <Pill tone={kind.tone}>{kind.label}</Pill>
           <span className="text-[12px] text-[var(--text3)]">
             by {entry.actorType}
@@ -301,13 +301,13 @@ export default function IncidentDetailPage() {
   let tabBody: ReactNode;
   if (tab === "overview") {
     tabBody = (
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         <Panel
           title="Trigger"
           description="What the rule observed when it opened this incident."
           actions={
             incident.ruleId ? (
-              <TextLink to={`/alerts/rules/${incident.ruleId}`} size="sm" arrow>
+              <TextLink to={`/alerts/rules?rule=${encodeURIComponent(incident.ruleId)}`} size="sm" arrow>
                 View alert rule
               </TextLink>
             ) : undefined
@@ -483,7 +483,7 @@ export default function IncidentDetailPage() {
 
       <Readouts cells={buildReadouts(incident)} label="Incident summary" />
 
-      <div className="flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         <PageTabs<DetailTab>
           tabs={[
             { value: "overview", label: "Overview" },

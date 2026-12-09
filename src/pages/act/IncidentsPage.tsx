@@ -414,7 +414,7 @@ export default function IncidentsPage() {
                 <span className={MONO_CELL}>×{formatNumber(incident.occurrenceCount)}</span>
               </SheetCell>
               <SheetCell align="right">
-                <div className="flex items-center justify-end gap-1.5">
+                <div className="min-w-0 flex items-center justify-end gap-1.5">
                   {incident.status === "open" && (
                     <UiButton
                       variant="outline"
@@ -555,7 +555,7 @@ export default function IncidentsPage() {
                 </span>{" "}
                 of <span className="font-[family-name:var(--mono)] tabular-nums">{formatNumber(total)}</span>
               </span>
-              <div className="flex items-center gap-2">
+              <div className="min-w-0 flex items-center gap-2">
                 <UiButton
                   variant="outline"
                   size="sm"

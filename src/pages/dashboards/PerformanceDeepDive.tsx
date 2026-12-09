@@ -57,7 +57,7 @@ function EndpointDetail({ e, share }: { e: Endpoint; share: number }) {
   const p50 = e.latency.map((v) => Math.round(v * (e.p50 / e.p95)));
   const p99 = e.latency.map((v) => Math.round(v * (e.p99 / e.p95)));
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="min-w-0 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         <Facts
           items={[
@@ -132,7 +132,7 @@ function ServiceDetail({ s }: { s: Service }) {
 function LatencyHeatmap({ rows }: { rows: { label: string; cells: number[] }[] }) {
   const max = Math.max(...rows.flatMap((r) => r.cells), 1);
   return (
-    <div className="min-w-0 overflow-x-auto">
+    <div className="min-w-0 overflow-x-auto" data-table-scroll="" tabIndex={0} role="region" aria-label="Data table, scroll for more columns">
       <table className="w-full min-w-[560px] border-separate border-spacing-[3px]" aria-label="Requests by hour of day and latency bucket">
         <tbody>
           {[...rows].reverse().map((r, ri) => {
@@ -263,7 +263,7 @@ export default function PerformanceDeepDive() {
         </p>
       </Panel>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Panel title="Where request time goes" meta="Requests × median latency">
           <RankList
             label="Endpoints ranked by share of total request time"

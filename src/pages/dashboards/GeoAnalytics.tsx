@@ -49,7 +49,7 @@ const hourLabel = (i: number) => `${String(i).padStart(2, "0")}:00`;
 
 function CountryDetail({ c, curve }: { c: Country; curve: number[] }) {
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="min-w-0 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         <Facts
           items={[
@@ -114,7 +114,7 @@ export default function GeoAnalytics() {
         ]}
       />
 
-      <div className="grid grid-cols-1 gap-6 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="min-w-0 grid grid-cols-1 gap-6 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <Panel title="Request volume by country" meta="Share of requests, 24h">
           <WorldChoropleth data={COUNTRIES} format={compact} />
         </Panel>
@@ -145,7 +145,7 @@ export default function GeoAnalytics() {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="min-w-0 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Panel title="By region" meta="Requests, 24h">
           <SplitBar
             label="Requests by region"

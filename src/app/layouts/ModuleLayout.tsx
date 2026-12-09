@@ -1,7 +1,8 @@
 import { useRef } from "react";
 import { Outlet } from "react-router";
 
-import { RouteBoundary, useScrollRestoration } from "@/shared/motion";
+import { RouteBoundary } from "@/shared/motion/LoadingBoundary";
+import { useScrollRestoration } from "@/shared/motion/scroll";
 
 /**
  * Full-width, full-height module shell. This is the single scroll container for
@@ -23,7 +24,7 @@ export function ModuleLayout() {
 
   return (
     <div ref={scrollRef} className="scroll-region h-full w-full overflow-y-auto sidebar-scroll">
-      <div className="w-full px-6 py-6">
+      <div className="page-canvas mx-auto min-w-0 w-full max-w-[var(--data-rail)] px-4 py-6 md:px-6 xl:px-8">
         <RouteBoundary scope="page">
           <Outlet />
         </RouteBoundary>

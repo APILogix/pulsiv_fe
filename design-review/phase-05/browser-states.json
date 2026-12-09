@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "name": "Skeleton reserves 200px before becoming visible",
+      "passed": true,
+      "actual": {
+        "flashed": false,
+        "before": {
+          "state": "reserved",
+          "height": 200
+        },
+        "after": {
+          "state": "visible",
+          "height": 200
+        }
+      }
+    },
+    {
+      "name": "Slow loading becomes visible without resizing",
+      "passed": true,
+      "actual": {
+        "flashed": false,
+        "before": {
+          "state": "reserved",
+          "height": 200
+        },
+        "after": {
+          "state": "visible",
+          "height": 200
+        }
+      }
+    },
+    {
+      "name": "A 40ms loading state never flashes its skeleton",
+      "passed": true,
+      "actual": {
+        "flashed": false,
+        "before": {
+          "state": "reserved",
+          "height": 200
+        },
+        "after": {
+          "state": "visible",
+          "height": 200
+        }
+      }
+    },
+    {
+      "name": "Technical diagnostics start collapsed",
+      "passed": true
+    }
+  ]
+}

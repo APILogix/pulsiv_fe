@@ -44,7 +44,7 @@ const hourLabel = (i: number) => `${String(i).padStart(2, "0")}:00`;
 function ServiceDetail({ s }: { s: Service }) {
   const ratio = s.p95 / s.p95Base;
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="min-w-0 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         <Facts
           items={[
@@ -156,7 +156,7 @@ export default function DashboardPage() {
         detail={(s) => <ServiceDetail s={s} />}
       />
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="min-w-0 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <Panel title="Traffic and errors" meta="All services, hourly">
           <TimeChart
             label="Requests and failed requests per hour over the last 24 hours"
@@ -174,7 +174,7 @@ export default function DashboardPage() {
         </Panel>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Panel title="Responses by status class" meta="4-hour buckets">
           <Columns
             label="Responses by status class in four-hour buckets"

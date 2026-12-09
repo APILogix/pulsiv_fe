@@ -5,16 +5,14 @@ import {
   ArrowLeftRight,
   ScrollText,
   Loader2,
-  Sparkles,
   RefreshCw,
   MessageSquarePlus,
-  X,
   Play,
 } from "lucide-react";
 import { Button } from "@/shared/observe";
 import { SegmentedControl, fieldInputClass } from "@/shared/ui/pulse";
 import { InvestigationResult } from "./InvestigationResult";
-import { AiErrorState } from "./states";
+import { AiErrorState, AiLoadingBlock } from "./states";
 import { useActiveOrgId, useInvestigation } from "../hooks/useAi";
 import { aiApi } from "../api/ai.api";
 import { useAiDrawerStore } from "../store/ai-drawer.store";
@@ -112,18 +110,7 @@ export function AiDrawerInvestigate() {
           </div>
 
           {investigation.isPending ? (
-            <div className="flex flex-col items-center justify-center gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] px-6 py-16 text-center">
-              <div className="relative flex size-12 items-center justify-center rounded-full bg-[var(--ai-bg)] text-[var(--ai)]">
-                <Loader2 className="size-6 animate-spin" />
-              </div>
-              <div className="flex flex-col gap-1">
-                <h3 className="text-[14px] font-semibold text-[var(--text)]">Resolving telemetry & root cause...</h3>
-                <p className="text-[12px] text-[var(--text3)]">
-                  Correlating traces, requests, error groups, stack traces, and logs for{" "}
-                  <code className="font-[family-name:var(--mono)] text-[var(--text2)]">{context.publicId}</code>
-                </p>
-              </div>
-            </div>
+            <AiLoadingBlock rows={3} label={`Loading investigation for ${context.publicId}`} />
           ) : investigation.isError ? (
             <AiErrorState error={investigation.error} onRetry={handleRun} />
           ) : investigation.data ? (

@@ -1,0 +1,1507 @@
+[
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/",
+    "component": "RequireAuth",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/",
+    "component": "LazyAuthenticatedLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug",
+    "component": "OrgRouteGuard",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/",
+    "component": "Navigate",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboard",
+    "component": "DashboardPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/",
+    "component": "DashboardsOverview",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/overview",
+    "component": "DashboardsOverview",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/executive",
+    "component": "ExecutiveCommandCenter",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/performance",
+    "component": "PerformanceDeepDive",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/errors",
+    "component": "ErrorTriage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/geo",
+    "component": "GeoAnalytics",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/realtime",
+    "component": "RealtimeTraffic",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/tracing",
+    "component": "TracingDependencyMap",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/infrastructure",
+    "component": "InfrastructureCost",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/security",
+    "component": "SecurityThreat",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/releases",
+    "component": "ReleaseQuality",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/business",
+    "component": "BusinessMetrics",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/reports",
+    "component": "ScheduledReportsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/dashboards/reports/new",
+    "component": "CreateReportPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/",
+    "component": "ExecutiveDashboard",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/requests",
+    "component": "RequestsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/requests/:requestId",
+    "component": "RequestDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/errors",
+    "component": "ErrorGroupsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/errors/:fingerprint",
+    "component": "ErrorDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/errors/:fingerprint/occurrences/:eventId",
+    "component": "ErrorDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/error-groups",
+    "component": "ErrorGroupsListPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/error-groups/:groupId",
+    "component": "ErrorGroupDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/latency",
+    "component": "LatencyPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/traces",
+    "component": "TracesPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/traces/:traceId",
+    "component": "TraceDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/traces/:traceId/spans/:spanId",
+    "component": "SpanDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/logs",
+    "component": "LogsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/logs/:eventId",
+    "component": "LogDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/metrics",
+    "component": "MetricsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/metrics/:metricId",
+    "component": "MetricDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/profiling",
+    "component": "ProfilingPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/profiling/:profileId",
+    "component": "ProfileDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/crons",
+    "component": "CronsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/crons/:checkinId",
+    "component": "CronDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/runtime-metrics",
+    "component": "RuntimeMetricsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/event-loop",
+    "component": "EventLoopPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/observability/gc-monitoring",
+    "component": "GcMonitoringPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/services",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/services/",
+    "component": "ServiceCatalogPage",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/services/dependencies",
+    "component": "ServiceDependenciesPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/services/slos",
+    "component": "ServiceSlosPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/projects/",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/projects/",
+    "component": "ProjectsPage",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/projects/new",
+    "component": "CreateProjectWizardPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/projects/:projectId/*",
+    "component": "ProjectUuidRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId",
+    "component": "ProjectShellPage",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/",
+    "component": "Navigate",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/overview",
+    "component": "ProjectOverviewPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/analytics",
+    "component": "ProjectAnalyticsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/usage",
+    "component": "ProjectUsagePage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/activity",
+    "component": "ProjectActivityPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/environments",
+    "component": "ProjectEnvironmentsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/api-keys",
+    "component": "ProjectApiKeysPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/remote-config",
+    "component": "RemoteConfigPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/alerts",
+    "component": "ProjectAlertsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/alert-rules",
+    "component": "ProjectThresholdsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/alert-channels",
+    "component": "ProjectAlertChannelsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/routes",
+    "component": "ProjectAlertRoutesPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/routes/:routeId",
+    "component": "AlertRouteWizardPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/connectors",
+    "component": "ProjectConnectorsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/deliveries",
+    "component": "AlertDeliveryLogsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/dlq",
+    "component": "DeadLetterQueuePage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/preferences",
+    "component": "MemberAlertPreferencesPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/members",
+    "component": "ProjectMembersPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/settings",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/settings/general",
+    "component": "ProjectSettingsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/alert-thresholds",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/thresholds",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/p/:projectPublicId/channels",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/",
+    "component": "IncidentsPage",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/overview",
+    "component": "AlertOverviewPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/incidents",
+    "component": "IncidentsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/incidents/:incidentId",
+    "component": "IncidentDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/events",
+    "component": "AlertEventsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/events/:eventId",
+    "component": "AlertEventDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/rules",
+    "component": "AlertRulesPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/policies",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/policies/:policyId",
+    "component": "AlertPolicyRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/escalations",
+    "component": "EscalationsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/escalations/:policyId",
+    "component": "EscalationDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/templates",
+    "component": "AlertTemplatesPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/silences",
+    "component": "SilencesPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/routing",
+    "component": "RoutingRulesPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/metrics",
+    "component": "AlertMetricsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/dead-letters",
+    "component": "AlertDeadLettersPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/channels",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/channels/:channelId",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/alerts/:incidentId",
+    "component": "IncidentDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ingestion",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ingestion/",
+    "component": "ConnectionsOverview",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ingestion/endpoints",
+    "component": "ApiEndpointsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ingestion/health",
+    "component": "ConnectionHealthPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ingestion/keys",
+    "component": "KeysTokensPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ingestion/replay",
+    "component": "PipelinePage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ingestion/rate-limits",
+    "component": "RateLimitsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ai",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ai/",
+    "component": "AiOverviewPage",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ai/assistant",
+    "component": "AiAssistantPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ai/investigations",
+    "component": "AiInvestigationsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ai/reports",
+    "component": "AiReportsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ai/usage",
+    "component": "AiUsagePage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ai/knowledge",
+    "component": "AiKnowledgePage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/ai/settings",
+    "component": "AiSettingsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/",
+    "component": "OrgProfilePage",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/settings",
+    "component": "OrgSettingsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/domains",
+    "component": "DomainsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/team",
+    "component": "TeamPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/teams",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/members",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/members/:userId",
+    "component": "MemberDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/invitations",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/sso",
+    "component": "SsoPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/scim",
+    "component": "ScimPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/roles",
+    "component": "RolesPermissionsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/security-events",
+    "component": "SecurityEventsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/audit-logs",
+    "component": "AuditLogsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/sdk-config",
+    "component": "SdkConfigPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/admin/compliance",
+    "component": "CompliancePage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/super-admin",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/super-admin/billing",
+    "component": "BillingPlansPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/billing",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/billing/",
+    "component": "PlanPage",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/billing/usage",
+    "component": "BillingUsagePage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/billing/invoices",
+    "component": "InvoicesPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/billing/invoices/:invoiceId",
+    "component": "InvoiceDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/billing/payment-methods",
+    "component": "PaymentMethodsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/connectors",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/connectors/webhooks",
+    "component": "WebhooksPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/connectors/webhooks/:webhookId",
+    "component": "WebhookDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/connectors/integrations",
+    "component": "IntegrationsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/connectors/integrations/slack/success",
+    "component": "SlackSuccessPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/connectors/integrations/slack/error",
+    "component": "SlackErrorPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/connectors/integrations/:integrationId",
+    "component": "IntegrationDetailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/connectors/audit",
+    "component": "IntegrationsAuditPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/developer",
+    "component": "LazyModuleLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/developer/data-retention",
+    "component": "DataRetentionPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/developer/custom-settings",
+    "component": "SdkConfigPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings",
+    "component": "LazySettingsLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/",
+    "component": "Navigate",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/profile",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/password",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/mfa",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/sessions",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/backup-codes",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/trusted-devices",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/linked-accounts",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/email-verification",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/authentication-policy",
+    "component": "EffectiveAuthPolicyPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/mfa-recovery",
+    "component": "MfaRecoveryPanel",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/privacy",
+    "component": "PrivacyAndDeletionPanel",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/personal-logs",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/settings/security",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account",
+    "component": "LazySettingsLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account/",
+    "component": "Navigate",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account/overview",
+    "component": "AccountOverviewPanel",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account/profile",
+    "component": "PersonalDetailsPanel",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account/email",
+    "component": "Navigate",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account/security/password",
+    "component": "ChangePasswordPanel",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account/security/mfa",
+    "component": "MfaSecurityPanel",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account/security/passkeys",
+    "component": "PasskeysPanel",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account/security/recovery-codes",
+    "component": "BackupCodesPanel",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account/activity/active-sessions",
+    "component": "ActiveSessionsPanel",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account/activity/login-history",
+    "component": "AuditLogsPanel",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/:orgSlug/account/connected/linked-accounts",
+    "component": "LinkedAccountsPanel",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/",
+    "component": "OrgScopedRedirect",
+    "index": true,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/dashboard",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/dashboards/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/observability/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/services/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/projects",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/projects/new",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/projects/:projectId/*",
+    "component": "ProjectUuidRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/alerts/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/ingestion/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/ai/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/admin/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/billing/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/connectors/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/developer/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/settings/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/account/*",
+    "component": "OrgScopedRedirect",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/auth/security",
+    "component": "SecurityCenterPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/auth/sessions",
+    "component": "SessionsPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/auth/step-up",
+    "component": "StepUpPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/*",
+    "component": "NotFoundPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/onboarding/organization",
+    "component": "CreateOrganizationPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/billing/checkout/success",
+    "component": "CheckoutSuccessPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/protected-routes.tsx",
+    "path": "/billing/checkout/cancel",
+    "component": "CheckoutCancelPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/",
+    "component": "AuthLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth/callback",
+    "component": "AuthCallbackPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/account/delete/confirm",
+    "component": "AccountDeletionConfirmPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/accept-invite",
+    "component": "AcceptInviteLandingPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/",
+    "component": "RequireGuest",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth",
+    "component": "AuthLayout",
+    "index": false,
+    "layout": true
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth/login",
+    "component": "LoginPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth/register",
+    "component": "RegisterPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth/forgot-password",
+    "component": "ForgotPasswordPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth/reset-password",
+    "component": "ResetPasswordPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth/verify-email",
+    "component": "VerifyEmailPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth/login/mfa",
+    "component": "LoginMfaPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth/unlock",
+    "component": "AccountUnlockRequestPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth/unlock/confirm",
+    "component": "AccountUnlockConfirmPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth/login/sso",
+    "component": "SsoLoginPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/auth/login/backup-code",
+    "component": "BackupCodesPage",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/loading",
+    "component": "LoadingScreen",
+    "index": false,
+    "layout": false
+  },
+  {
+    "file": "src/app/router/public-routes.tsx",
+    "path": "/error-preview",
+    "component": "ErrorPreviewPage",
+    "index": false,
+    "layout": false
+  }
+]

@@ -1,0 +1,537 @@
+{
+  "engine": "Chrome headless via CDP; emulated CSS viewports, not physical devices or synthesized touch",
+  "baseline": "Approved redesign current worktree",
+  "fixtures": "Existing CWV auth seed, explicit org/profile fixtures and empty API collections; no live backend calls",
+  "requests": [
+    "OPTIONS /organizations/org_1/projects",
+    "GET /organizations/org_1/projects"
+  ],
+  "results": [
+    {
+      "page": "DashboardPage",
+      "requestedRoute": "/acme/dashboard",
+      "expectedTheme": "light",
+      "width": 360,
+      "url": "/acme/dashboard",
+      "theme": "light",
+      "text": "Skip to main content\nA\nAcme Corp\n/\nAll Projects\n3\nAU\nHome\n\nEvery connected service across the organization, worst first. Open a row to see why.\n\n1 service failing\n2 degraded\n5 healthy\n\nLast 24 hours\nSample data\nRequests\n89.5M\n8\n9\n.\n5\nM\n+12.4%\nvs previous 24h\nError rate\n0.21%\n0\n.\n2\n1\n%\n+0.09%\nvs previous 24h\nP95 latency\n141ms\n1\n4\n1\nm\ns\n+18ms\nrequest-weighted\nAvailability\n99.93%\n9\n9\n.\n9\n3\n%\n−0.03%\nSLO 99.90%\nOpen incidents\n1\n1\nINC-2291 · paged\nServices\nWorst first\nAll\n8\nNeeds attention\n3\nServices\nRank\n\tService\tRequests\tP95\tError rate\t\nDetails\n\n01\t\nalert-dispatcher\n5xx since 14:05; queue depth 18× normal\n\t1.18M\t412ms\t2.84%\t\n\n02\t\nbilling-api\n17 failed payment captures\n\t2.06M\t188ms\t0.42%\t\n\n03\t\ningest-gateway\nP99 spike on POST /v1/ingest at 14:08\n\t38.4M\t211ms\t0.31%\t\n\n04\t\nwebhook-relay\nIntegrations · v1.3.0\n\t910K\t318ms\t0.19%\t\n\n05\t\nsearch-indexer\nPlatform · v0.14.3\n\t3.1M\t142ms\t0.11%\t\n\n06\t\nquery-engine\nPlatform · v2.41.0\n\t14.9M\t96ms\t0.08%\t\n\n07\t\ntrace-collector\nIngest · v1.7.0\n\t22.3M\t61ms\t0.05%\t\n\n08\t\nauth-service\nIdentity · v4.2.1\n\t6.7M\t22ms\t0.02%\t\nTraffic and errors\nAll services, hourly\nRequests\n2.69M\nFailed\n3.48K\nlatest\n0\n2.5M\n5M\n7.5M\n10M\n00:00\n04:00\n08:00\n12:00\n16:00\n20:00\nnow\nRecent activity\nToday\n14:22\n\nElevated 5xx on alert-dispatcher\n\nIncident · INC-2291 · paged on-call\n\n14:08\n\nP99 latency above 600ms on POST /v1/ingest\n\nAlert · rule ingest-p99-slo\n\n13:52\n\nalert-dispatcher v3.8.2 rolled out to 100%\n\nDeploy · m.okafor · 14 commits\n\n11:38\n\nv2.41.0 rolled out to ingest-gateway, query-engine\n\nDeploy · a.lindqvist · 31 commits\n\n09:47\n\nOrg acme-retail reached 90% of its rate limit\n\nLimit · ingest-gateway\n\n07:15\n\nReplica lag on pg-read-2 back under 1s\n\nResolved · INC-2288 · auto-resolved\n\nResponses by status class\n4-hour buckets\n2xx\n83.7M\n4xx\n5.4M\n5xx\n133K\n0\n10M\n20M\n00:00\n04:00\n0",
+      "boot": false,
+      "h1": "Home",
+      "stateHeading": "Services",
+      "scrollWidth": 360,
+      "bodyWidth": 360,
+      "mainWidth": 617,
+      "background": "rgb(245, 247, 250)",
+      "smallTargets": 1,
+      "mainClientWidth": 360,
+      "gated": false,
+      "controlTargets": [],
+      "overflowing": [
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TABLE",
+          "cls": "w-full min-w-[560px] border-collapse text-[13px]",
+          "text": "ServicesRankServiceTraffic, 24hRequestsP95Error rateAvailabilityDetail",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "THEAD",
+          "cls": null,
+          "text": "RankServiceTraffic, 24hRequestsP95Error rateAvailabilityDetails",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TR",
+          "cls": "border-t border-[var(--border)] text-left text-[12px] text-[var(--text3)]",
+          "text": "RankServiceTraffic, 24hRequestsP95Error rateAvailabilityDetails",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TH",
+          "cls": "py-2 pr-3 font-normal pl-2",
+          "text": "Service",
+          "width": 310.359375,
+          "right": 367.359375
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TH",
+          "cls": "px-3 py-2 font-normal text-right",
+          "text": "Requests",
+          "width": 85.96875,
+          "right": 453.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "BUTTON",
+          "cls": "inline-flex items-center gap-1 rounded-[3px] outline-none transition-colors hover:text-[var(--text)] focus-visible:ring-2 focus-visible:ring-[var(--text)]",
+          "text": "Requests",
+          "width": 52.25,
+          "right": 441.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TH",
+          "cls": "px-3 py-2 font-normal text-right",
+          "text": "P95",
+          "width": 76.671875,
+          "right": 530
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "BUTTON",
+          "cls": "inline-flex items-center gap-1 rounded-[3px] outline-none transition-colors hover:text-[var(--text)] focus-visible:ring-2 focus-visible:ring-[var(--text)]",
+          "text": "P95",
+          "width": 44,
+          "right": 518
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TH",
+          "cls": "px-3 py-2 font-normal text-right",
+          "text": "Error rate",
+          "width": 87,
+          "right": 617
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "BUTTON",
+          "cls": "inline-flex items-center gap-1 rounded-[3px] outline-none transition-colors hover:text-[var(--text)] focus-visible:ring-2 focus-visible:ring-[var(--text)]",
+          "text": "Error rate",
+          "width": 53.140625,
+          "right": 605
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TH",
+          "cls": "w-10 pr-4 font-normal",
+          "text": "Details",
+          "width": 40,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": "sr-only",
+          "text": "Details",
+          "width": 1,
+          "right": 617
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TBODY",
+          "cls": null,
+          "text": "01alert-dispatcher5xx since 14:05; queue depth 18× normal1.18M412ms2.8",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TR",
+          "cls": "group border-t border-[var(--border)] transition-colors duration-150 cursor-pointer hover:bg-[var(--bg2)] bg-[color-mix(in_oklab,var(--red)_5%,var(--bg1))]",
+          "text": "01alert-dispatcher5xx since 14:05; queue depth 18× normal1.18M412ms2.8",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "py-2.5 pr-3 align-middle pl-2",
+          "text": "alert-dispatcher5xx since 14:05; queue depth 18× normal",
+          "width": 310.359375,
+          "right": 367.359375
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "px-3 py-2.5 align-middle font-mono text-[13px] text-[var(--text2)] text-right",
+          "text": "1.18M",
+          "width": 85.96875,
+          "right": 453.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": "text-[var(--text)]",
+          "text": "1.18M",
+          "width": 36.671875,
+          "right": 441.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "px-3 py-2.5 align-middle font-mono text-[13px] text-[var(--text2)] text-right",
+          "text": "412ms",
+          "width": 76.671875,
+          "right": 530
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": null,
+          "text": "412ms",
+          "width": 36.671875,
+          "right": 518
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "px-3 py-2.5 align-middle font-mono text-[13px] text-[var(--text2)] text-right",
+          "text": "2.84%",
+          "width": 87,
+          "right": 617
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": null,
+          "text": "2.84%",
+          "width": 36.671875,
+          "right": 605
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "py-2.5 pr-4 text-right align-middle",
+          "text": "",
+          "width": 40,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "svg",
+          "cls": "lucide lucide-chevron-down ml-auto size-4 text-[var(--text3)] transition-transform duration-200 group-hover:text-[var(--text)]",
+          "text": "",
+          "width": 16,
+          "right": 641
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "path",
+          "cls": null,
+          "text": "",
+          "width": 8,
+          "right": 637
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TR",
+          "cls": "group border-t border-[var(--border)] transition-colors duration-150 cursor-pointer hover:bg-[var(--bg2)]",
+          "text": "02billing-api17 failed payment captures2.06M188ms0.42%99.90%",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "py-2.5 pr-3 align-middle pl-2",
+          "text": "billing-api17 failed payment captures",
+          "width": 310.359375,
+          "right": 367.359375
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "px-3 py-2.5 align-middle font-mono text-[13px] text-[var(--text2)] text-right",
+          "text": "2.06M",
+          "width": 85.96875,
+          "right": 453.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": "text-[var(--text)]",
+          "text": "2.06M",
+          "width": 36.671875,
+          "right": 441.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "px-3 py-2.5 align-middle font-mono text-[13px] text-[var(--text2)] text-right",
+          "text": "188ms",
+          "width": 76.671875,
+          "right": 530
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": null,
+          "text": "188ms",
+          "width": 36.671875,
+          "right": 518
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "page": "DashboardPage",
+      "requestedRoute": "/acme/dashboard",
+      "expectedTheme": "dark",
+      "width": 360,
+      "url": "/acme/dashboard",
+      "theme": "dark",
+      "text": "Skip to main content\nA\nAcme Corp\n/\nAll Projects\n3\nAU\nHome\n\nEvery connected service across the organization, worst first. Open a row to see why.\n\n1 service failing\n2 degraded\n5 healthy\n\nLast 24 hours\nSample data\nRequests\n89.5M\n8\n9\n.\n5\nM\n+12.4%\nvs previous 24h\nError rate\n0.21%\n0\n.\n2\n1\n%\n+0.09%\nvs previous 24h\nP95 latency\n141ms\n1\n4\n1\nm\ns\n+18ms\nrequest-weighted\nAvailability\n99.93%\n9\n9\n.\n9\n3\n%\n−0.03%\nSLO 99.90%\nOpen incidents\n1\n1\nINC-2291 · paged\nServices\nWorst first\nAll\n8\nNeeds attention\n3\nServices\nRank\n\tService\tRequests\tP95\tError rate\t\nDetails\n\n01\t\nalert-dispatcher\n5xx since 14:05; queue depth 18× normal\n\t1.18M\t412ms\t2.84%\t\n\n02\t\nbilling-api\n17 failed payment captures\n\t2.06M\t188ms\t0.42%\t\n\n03\t\ningest-gateway\nP99 spike on POST /v1/ingest at 14:08\n\t38.4M\t211ms\t0.31%\t\n\n04\t\nwebhook-relay\nIntegrations · v1.3.0\n\t910K\t318ms\t0.19%\t\n\n05\t\nsearch-indexer\nPlatform · v0.14.3\n\t3.1M\t142ms\t0.11%\t\n\n06\t\nquery-engine\nPlatform · v2.41.0\n\t14.9M\t96ms\t0.08%\t\n\n07\t\ntrace-collector\nIngest · v1.7.0\n\t22.3M\t61ms\t0.05%\t\n\n08\t\nauth-service\nIdentity · v4.2.1\n\t6.7M\t22ms\t0.02%\t\nTraffic and errors\nAll services, hourly\nRequests\n2.69M\nFailed\n3.48K\nlatest\n0\n2.5M\n5M\n7.5M\n10M\n00:00\n04:00\n08:00\n12:00\n16:00\n20:00\nnow\nRecent activity\nToday\n14:22\n\nElevated 5xx on alert-dispatcher\n\nIncident · INC-2291 · paged on-call\n\n14:08\n\nP99 latency above 600ms on POST /v1/ingest\n\nAlert · rule ingest-p99-slo\n\n13:52\n\nalert-dispatcher v3.8.2 rolled out to 100%\n\nDeploy · m.okafor · 14 commits\n\n11:38\n\nv2.41.0 rolled out to ingest-gateway, query-engine\n\nDeploy · a.lindqvist · 31 commits\n\n09:47\n\nOrg acme-retail reached 90% of its rate limit\n\nLimit · ingest-gateway\n\n07:15\n\nReplica lag on pg-read-2 back under 1s\n\nResolved · INC-2288 · auto-resolved\n\nResponses by status class\n4-hour buckets\n2xx\n83.7M\n4xx\n5.4M\n5xx\n133K\n0\n10M\n20M\n00:00\n04:00\n0",
+      "boot": false,
+      "h1": "Home",
+      "stateHeading": "Services",
+      "scrollWidth": 360,
+      "bodyWidth": 360,
+      "mainWidth": 617,
+      "background": "rgb(18, 23, 31)",
+      "smallTargets": 1,
+      "mainClientWidth": 360,
+      "gated": false,
+      "controlTargets": [],
+      "overflowing": [
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TABLE",
+          "cls": "w-full min-w-[560px] border-collapse text-[13px]",
+          "text": "ServicesRankServiceTraffic, 24hRequestsP95Error rateAvailabilityDetail",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "THEAD",
+          "cls": null,
+          "text": "RankServiceTraffic, 24hRequestsP95Error rateAvailabilityDetails",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TR",
+          "cls": "border-t border-[var(--border)] text-left text-[12px] text-[var(--text3)]",
+          "text": "RankServiceTraffic, 24hRequestsP95Error rateAvailabilityDetails",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TH",
+          "cls": "py-2 pr-3 font-normal pl-2",
+          "text": "Service",
+          "width": 310.359375,
+          "right": 367.359375
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TH",
+          "cls": "px-3 py-2 font-normal text-right",
+          "text": "Requests",
+          "width": 85.96875,
+          "right": 453.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "BUTTON",
+          "cls": "inline-flex items-center gap-1 rounded-[3px] outline-none transition-colors hover:text-[var(--text)] focus-visible:ring-2 focus-visible:ring-[var(--text)]",
+          "text": "Requests",
+          "width": 52.25,
+          "right": 441.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TH",
+          "cls": "px-3 py-2 font-normal text-right",
+          "text": "P95",
+          "width": 76.671875,
+          "right": 530
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "BUTTON",
+          "cls": "inline-flex items-center gap-1 rounded-[3px] outline-none transition-colors hover:text-[var(--text)] focus-visible:ring-2 focus-visible:ring-[var(--text)]",
+          "text": "P95",
+          "width": 44,
+          "right": 518
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TH",
+          "cls": "px-3 py-2 font-normal text-right",
+          "text": "Error rate",
+          "width": 87,
+          "right": 617
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "BUTTON",
+          "cls": "inline-flex items-center gap-1 rounded-[3px] outline-none transition-colors hover:text-[var(--text)] focus-visible:ring-2 focus-visible:ring-[var(--text)]",
+          "text": "Error rate",
+          "width": 53.140625,
+          "right": 605
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TH",
+          "cls": "w-10 pr-4 font-normal",
+          "text": "Details",
+          "width": 40,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": "sr-only",
+          "text": "Details",
+          "width": 1,
+          "right": 617
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TBODY",
+          "cls": null,
+          "text": "01alert-dispatcher5xx since 14:05; queue depth 18× normal1.18M412ms2.8",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TR",
+          "cls": "group border-t border-[var(--border)] transition-colors duration-150 cursor-pointer hover:bg-[var(--bg2)] bg-[color-mix(in_oklab,var(--red)_5%,var(--bg1))]",
+          "text": "01alert-dispatcher5xx since 14:05; queue depth 18× normal1.18M412ms2.8",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "py-2.5 pr-3 align-middle pl-2",
+          "text": "alert-dispatcher5xx since 14:05; queue depth 18× normal",
+          "width": 310.359375,
+          "right": 367.359375
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "px-3 py-2.5 align-middle font-mono text-[13px] text-[var(--text2)] text-right",
+          "text": "1.18M",
+          "width": 85.96875,
+          "right": 453.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": "text-[var(--text)]",
+          "text": "1.18M",
+          "width": 36.671875,
+          "right": 441.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "px-3 py-2.5 align-middle font-mono text-[13px] text-[var(--text2)] text-right",
+          "text": "412ms",
+          "width": 76.671875,
+          "right": 530
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": null,
+          "text": "412ms",
+          "width": 36.671875,
+          "right": 518
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "px-3 py-2.5 align-middle font-mono text-[13px] text-[var(--text2)] text-right",
+          "text": "2.84%",
+          "width": 87,
+          "right": 617
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": null,
+          "text": "2.84%",
+          "width": 36.671875,
+          "right": 605
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "py-2.5 pr-4 text-right align-middle",
+          "text": "",
+          "width": 40,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "svg",
+          "cls": "lucide lucide-chevron-down ml-auto size-4 text-[var(--text3)] transition-transform duration-200 group-hover:text-[var(--text)]",
+          "text": "",
+          "width": 16,
+          "right": 641
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "path",
+          "cls": null,
+          "text": "",
+          "width": 8,
+          "right": 637
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TR",
+          "cls": "group border-t border-[var(--border)] transition-colors duration-150 cursor-pointer hover:bg-[var(--bg2)]",
+          "text": "02billing-api17 failed payment captures2.06M188ms0.42%99.90%",
+          "width": 640,
+          "right": 657
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "py-2.5 pr-3 align-middle pl-2",
+          "text": "billing-api17 failed payment captures",
+          "width": 310.359375,
+          "right": 367.359375
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "px-3 py-2.5 align-middle font-mono text-[13px] text-[var(--text2)] text-right",
+          "text": "2.06M",
+          "width": 85.96875,
+          "right": 453.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": "text-[var(--text)]",
+          "text": "2.06M",
+          "width": 36.671875,
+          "right": 441.328125
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "TD",
+          "cls": "px-3 py-2.5 align-middle font-mono text-[13px] text-[var(--text2)] text-right",
+          "text": "188ms",
+          "width": 76.671875,
+          "right": 530
+        },
+        {
+          "scroller": "Services table, scroll for more columns",
+          "tag": "SPAN",
+          "cls": null,
+          "text": "188ms",
+          "width": 36.671875,
+          "right": 518
+        }
+      ],
+      "exceptions": []
+    }
+  ]
+}

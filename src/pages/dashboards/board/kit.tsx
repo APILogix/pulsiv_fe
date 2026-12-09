@@ -133,15 +133,15 @@ export function BoardPage({
 }) {
   return (
     <div className={cn("board mx-auto flex w-full max-w-[1400px] flex-col gap-6", padded && "px-4 py-6 sm:px-6")}>
-      <header className="flex flex-col gap-4 border-b border-[var(--border)] pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <header className="journal-heading flex flex-col gap-5 border-b border-[var(--border2)] pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
-          <h1 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)] [text-wrap:balance]">
+          <h1 className="text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--text)] [text-wrap:balance]">
             {title}
           </h1>
           <p className="mt-1.5 max-w-[68ch] text-[13px] leading-[1.55] text-[var(--text2)]">{description}</p>
           <Verdict items={verdict} />
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
+        <div className="min-w-0 flex shrink-0 flex-wrap items-center gap-2">
           <span className="inline-flex h-8 items-center rounded-[var(--radius)] border border-[var(--border)] px-2.5 text-[12px] text-[var(--text2)]">
             {window}
           </span>
@@ -197,7 +197,7 @@ export function Readouts({ items, className }: { items: Reading[]; className?: s
   return (
     <dl
       className={cn(
-        "grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3",
+        "board-readouts journal-readouts grid grid-cols-2 gap-px overflow-hidden border-y border-[var(--border)] bg-[var(--border)] sm:grid-cols-3",
         cols,
         className,
       )}
@@ -215,13 +215,13 @@ export function Readouts({ items, className }: { items: Reading[]; className?: s
             <Flip value={r.value} />
           </dd>
           {(r.delta || r.note) && (
-            <dd className="mt-2.5 flex min-w-0 items-baseline gap-1.5 text-[12px]">
+            <dd className="mt-2.5 flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-[12px]">
               {r.delta && (
-                <span className="font-mono" style={{ color: VERDICT_COLOR[r.verdict ?? "flat"] }}>
+                <span className="shrink-0 whitespace-nowrap font-mono" style={{ color: VERDICT_COLOR[r.verdict ?? "flat"] }}>
                   {r.delta}
                 </span>
               )}
-              {r.note && <span className="truncate text-[var(--text3)]">{r.note}</span>}
+              {r.note && <span className="break-words text-[var(--text3)]">{r.note}</span>}
             </dd>
           )}
         </div>
@@ -251,7 +251,7 @@ export function Panel({
     <section aria-label={title} className={cn("flex min-w-0 flex-col rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}>
       <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 pb-1 pt-4">
         <div className="flex min-w-0 items-baseline gap-3">
-          <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--text)]">{title}</h2>
+          <h2 className="text-[length:var(--type-section)] font-semibold tracking-[-0.02em] text-[var(--text)]">{title}</h2>
           {meta && <span className="truncate text-[12px] text-[var(--text3)]">{meta}</span>}
         </div>
         {action}
@@ -275,7 +275,7 @@ export function Segmented<V extends string>({
   label: string;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex h-8 items-center rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-0.5">
+    <div role="group" aria-label={label} className="min-w-0 inline-flex h-8 items-center rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-0.5">
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -410,12 +410,12 @@ export function Ledger<T>({
     <section aria-label={title} className={cn("flex min-w-0 flex-col rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}>
       <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3.5">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--text)]">{title}</h2>
+          <h2 className="text-[length:var(--type-section)] font-semibold tracking-[-0.02em] text-[var(--text)]">{title}</h2>
           <span className="text-[12px] text-[var(--text3)]">
             {meta ?? (sort ? "Sorted by column" : "Worst first")}
           </span>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 flex flex-wrap items-center gap-2">
           {sort && (
             <button
               type="button"
@@ -440,7 +440,7 @@ export function Ledger<T>({
         </div>
       </header>
 
-      <div className="overflow-x-auto">
+      <div data-table-scroll="" tabIndex={0} role="region" aria-label={`${title} table, scroll for more columns`} className="min-w-0 max-w-full overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse text-[13px]">
           <caption className="sr-only">{title}</caption>
           <thead>
@@ -693,7 +693,7 @@ export function ModelNote({
       className={cn("rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] px-4 py-3.5", className)}
       aria-label={`Model note: ${title}`}
     >
-      <div className="flex items-start gap-2.5">
+      <div className="min-w-0 flex items-start gap-2.5">
         <AiSpark size={14} className="mt-[3px] shrink-0 text-[var(--ai)]" />
         <div className="min-w-0 flex-1">
           <p className="text-[13px] font-semibold leading-[1.45] text-[var(--text)]">
@@ -702,7 +702,7 @@ export function ModelNote({
           </p>
           <div className="mt-1 text-[13px] leading-[1.6] text-[var(--text2)]">{children}</div>
           {(confidence !== undefined || action) && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0 mt-3 flex flex-wrap items-center justify-between gap-3">
               {confidence !== undefined ? <ConfidencePill value={confidence} /> : <span />}
               {action}
             </div>
@@ -784,7 +784,7 @@ export function TimeChart({
 
   return (
     <div className="min-w-0">
-      <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1" aria-live="polite">
+      <div className="min-w-0 mb-2 flex flex-wrap items-center gap-x-4 gap-y-1" aria-live="polite">
         {series.map((s) => (
           <span key={s.label} className="flex items-center gap-1.5 text-[12px] text-[var(--text2)]">
             <span
@@ -918,7 +918,7 @@ export function Columns({
   const barW = Math.min(36, bw * 0.56);
   return (
     <div className="min-w-0">
-      <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+      <div className="min-w-0 mb-2 flex flex-wrap items-center gap-x-4 gap-y-1">
         {keys.map((k) => (
           <span key={k.key} className="flex items-center gap-1.5 text-[12px] text-[var(--text2)]">
             <span className="size-2 rounded-[2px]" style={{ background: k.color }} aria-hidden="true" />
@@ -984,7 +984,7 @@ export function SplitBar({
   const total = segments.reduce((a, s) => a + s.value, 0) || 1;
   return (
     <div className="min-w-0">
-      <div className="flex h-2 w-full gap-px overflow-hidden rounded-full bg-[var(--bg3)]" role="img" aria-label={label}>
+      <div className="min-w-0 flex h-2 w-full gap-px overflow-hidden rounded-full bg-[var(--bg3)]" role="img" aria-label={label}>
         {segments.map((s) => (
           <span key={s.label} style={{ width: `${(s.value / total) * 100}%`, background: s.color }} />
         ))}

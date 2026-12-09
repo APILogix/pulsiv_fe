@@ -1,9 +1,10 @@
-import { useEffect, useRef, type ReactNode } from "react";
-import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "framer-motion";
+import { motion } from '@/shared/motion/elements';
+import { type ReactNode } from "react";
+import { AnimatePresence } from "framer-motion";
 
 import { cn } from "@/lib/utils";
 import { DURATION, EASE } from "./tokens";
-import { useMotionPreference } from "./MotionProvider";
+
 
 /**
  * Data-motion primitives — Phase 8 (counters, charts, progress) and Phase 10
@@ -14,23 +15,13 @@ import { useMotionPreference } from "./MotionProvider";
 
 const defaultFormat = (value: number) => Math.round(value).toLocaleString();
 
-/**
- * CounterAnimation — count-up for KPI numbers.
- *
- * Drives a `MotionValue` and hands it to `motion.span` as a child, so the text
- * node is written directly by framer-motion. That means zero React re-renders
- * per frame — the naive `setState` on every tick version costs ~60 renders per
- * second per counter, which is what makes dashboards with 8 KPIs feel heavy.
- *
- * Animates from the previous value on updates, so a live metric ticks rather
- * than restarting from zero.
- */
+/** Compatibility component: show the actual value immediately, without counting frames. */
 export function CounterAnimation({
   value,
-  duration = 0.7,
+  duration: _duration,
   format = defaultFormat,
   className,
-  from,
+  from: _from,
 }: {
   value: number;
   duration?: number;
@@ -39,38 +30,12 @@ export function CounterAnimation({
   /** Starting value for the first run. Defaults to 0. */
   from?: number;
 }) {
-  const { reduced } = useMotionPreference();
-  const count = useMotionValue(from ?? 0);
-  const text = useTransform(count, (latest) => format(latest));
-  const isFirstRun = useRef(true);
-
-  useEffect(() => {
-    if (reduced) {
-      count.set(value);
-      return;
-    }
-    const controls = animate(count, value, {
-      duration: isFirstRun.current ? duration : Math.min(duration, 0.45),
-      ease: EASE.standard,
-    });
-    isFirstRun.current = false;
-    return () => controls.stop();
-  }, [value, duration, reduced, count]);
-
-  return (
-    <motion.span className={cn("tabular-nums", className)} aria-label={format(value)}>
-      {text}
-    </motion.span>
-  );
+  return <span className={cn("tabular-nums", className)}>{format(value)}</span>;
 }
 
 /* ──────────────────────────── charts ─────────────────────────── */
 
-/**
- * AnimatedLine — draws an SVG line once on mount and re-draws when the series
- * changes. Requires `pathLength` support, which is why the `d` string can stay
- * arbitrary: framer normalises the length to 0–1.
- */
+/** Series paths use an opacity entrance; path geometry remains static. */
 export function AnimatedLine({
   d,
   stroke = "var(--brand)",

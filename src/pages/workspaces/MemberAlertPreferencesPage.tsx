@@ -119,7 +119,7 @@ export default function MemberAlertPreferencesPage() {
   let content;
   if (isLoading && preferences.length === 0) {
     content = (
-      <div role="status" aria-label="Loading preferences" className="flex flex-col gap-6">
+      <div role="status" aria-label="Loading preferences" className="min-w-0 flex flex-col gap-6">
         {[0, 1].map((row) => (
           <div key={row} aria-hidden="true" className="loading-skeleton h-44 rounded-[var(--radius-lg)]" />
         ))}
@@ -185,7 +185,7 @@ export default function MemberAlertPreferencesPage() {
                       Updated <Timestamp value={preference.updatedAt} />
                     </p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-3">
+                  <div className="min-w-0 flex shrink-0 items-center gap-3">
                     <UiButton
                       variant="outline"
                       size="sm"
@@ -275,7 +275,7 @@ export default function MemberAlertPreferencesPage() {
       >
         {tuning && (
           <>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <DialogField label="Minimum severity" name="severityThreshold">
                 <select
                   id="severityThreshold"

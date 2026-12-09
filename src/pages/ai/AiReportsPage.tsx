@@ -110,7 +110,7 @@ export default function AiReportsPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Artificial Intelligence"
         title="AI Reports"
@@ -118,11 +118,11 @@ export default function AiReportsPage() {
         icon={FileBarChart}
       />
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
         {/* Generate + history */}
-        <div className="flex flex-col gap-4 lg:sticky lg:top-4">
+        <div className="min-w-0 flex flex-col gap-4 lg:sticky lg:top-4">
           <Panel title="Generate a report" icon={Sparkles} tone="ai">
-            <div className="flex flex-col gap-4">
+            <div className="min-w-0 flex flex-col gap-4">
               <SegmentedControl
                 ariaLabel="Report type"
                 value={kind}
@@ -217,7 +217,7 @@ export default function AiReportsPage() {
             <AiErrorState error={job.error} onRetry={() => job.refetch()} />
           ) : !jobDone ? (
             <Panel title="Preparing report" icon={Loader2} tone="ai">
-              <div className="flex items-center gap-3 text-[13px] text-[var(--text2)]">
+              <div className="min-w-0 flex items-center gap-3 text-[13px] text-[var(--text2)]">
                 <Loader2 className="size-4 animate-spin text-[var(--ai)]" />
                 <span>
                   Status: <Pill tone={statusTone(jobStatus || "queued")}>{jobStatus || "queued"}</Pill> · this
@@ -232,13 +232,13 @@ export default function AiReportsPage() {
               </p>
             </Panel>
           ) : answer ? (
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+            <div className="min-w-0 flex flex-col gap-4">
+              <div className="min-w-0 flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0 flex items-center gap-2">
                   <Pill tone="green">Ready</Pill>
                   <span className="text-[13px] font-semibold text-[var(--text)]">{activeRecord?.title}</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="min-w-0 flex items-center gap-2">
                   <Button variant="secondary" onClick={handleExportMarkdown}>
                     <Download className="size-4" /> Markdown
                   </Button>

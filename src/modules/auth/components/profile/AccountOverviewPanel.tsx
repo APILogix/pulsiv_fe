@@ -4,7 +4,6 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import {
   AlertTriangle,
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   Clock,
   Download,
@@ -15,7 +14,6 @@ import {
   LogIn,
   Monitor,
   Shield,
-  ShieldAlert,
   ShieldCheck,
   Smartphone,
   User,
@@ -24,7 +22,6 @@ import { toast } from 'sonner';
 
 import { accountApi, type AccountOverview } from '../../api/account.api';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { colorForId, initialsForName } from './account-avatar';
 
@@ -47,15 +44,15 @@ function eventIcon(type: string) {
 
 function AccountOverviewSkeleton() {
   return (
-    <div className="flex w-full flex-col gap-6 animate-pulse">
+    <div className="min-w-0 flex w-full flex-col gap-6 animate-pulse">
       <div className="space-y-2">
         <Skeleton className="h-8 w-60 bg-[var(--bg2)]" />
         <Skeleton className="h-4 w-96 bg-[var(--bg2)]" />
       </div>
 
       <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-6">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-4">
+        <div className="min-w-0 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="min-w-0 flex items-center gap-4">
             <Skeleton className="size-16 rounded-full bg-[var(--bg2)]" />
             <div className="space-y-2">
               <Skeleton className="h-5 w-44 bg-[var(--bg2)]" />
@@ -63,14 +60,14 @@ function AccountOverviewSkeleton() {
               <Skeleton className="h-4 w-32 bg-[var(--bg2)]" />
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="min-w-0 flex gap-2">
             <Skeleton className="h-9 w-28 bg-[var(--bg2)]" />
             <Skeleton className="h-9 w-28 bg-[var(--bg2)]" />
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
           <div key={i} className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4">
             <Skeleton className="h-4 w-24 bg-[var(--bg2)] mb-3" />
@@ -80,7 +77,7 @@ function AccountOverviewSkeleton() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="min-w-0 grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5">
           <Skeleton className="h-5 w-40 bg-[var(--bg2)] mb-4" />
           <div className="space-y-3">
@@ -110,8 +107,9 @@ export function AccountOverviewPanel() {
 
   const overview = useMemo(() => {
     if (!rawOverview) return undefined;
-    return ((rawOverview as any)?.data && (rawOverview as any)?.success !== undefined
-      ? (rawOverview as any).data
+    const envelope = rawOverview as unknown as { data?: AccountOverview; success?: boolean };
+    return (envelope?.data && envelope?.success !== undefined
+      ? envelope.data
       : rawOverview) as AccountOverview;
   }, [rawOverview]);
 
@@ -142,7 +140,6 @@ export function AccountOverviewPanel() {
   };
 
   const backupRemaining = overview.backup_codes?.remaining ?? checks.backup_codes_remaining;
-  const trustedCount = overview.trusted_devices?.count ?? (checks.has_trusted_devices ? 1 : 0);
   const mfaMethods = overview.mfa_summary?.methods ?? [];
   const passkeyCount = overview.passkeys?.count ?? mfaMethods.filter((m) => m?.method === 'security_key').length;
   const mfaEnabled = overview.mfa_summary?.enabled ?? checks.mfa_enabled ?? false;
@@ -165,41 +162,42 @@ export function AccountOverviewPanel() {
   const recentActivity = overview.recent_activity ?? [];
 
   return (
-    <div className="flex w-full flex-col gap-6 text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 text-left">
       {/* Header */}
       <div>
-        <h1 className="text-[24px] font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-[28px]">
+        <h1 className="text-[length:var(--type-title)] font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-[length:var(--type-title)]">
           Account Overview
         </h1>
         <p className="mt-1 text-[13px] text-[var(--text2)]">
-          Manage your personal credentials, identity, security posture, and active sessions across Sentinel.
+          Manage your personal credentials, identity, security posture, and active sessions across LynkTrace.
         </p>
       </div>
 
       {/* Identity & Posture Banner */}
       <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 shadow-xs sm:p-6">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-4 sm:gap-5">
+        <div className="min-w-0 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0 flex items-center gap-4 sm:gap-5">
             {user.avatar_url ? (
               <img
                 src={user.avatar_url}
                 alt={user.display_name}
                 width={64}
                 height={64}
-                loading="lazy"
+                fetchPriority="high"
+                loading="eager"
                 decoding="async"
-                className="size-16 rounded-full border-2 border-[var(--border2)] object-cover sm:size-18"
+                className="size-16 rounded-full border-2 border-[var(--border2)] object-cover sm:size-18 aspect-square"
               />
             ) : (
               <div
-                className="flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-[var(--border2)] text-[22px] font-semibold text-white sm:size-18 sm:text-[24px]"
+                className="min-w-0 flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-[var(--border2)] text-[22px] font-semibold text-[var(--brand-fg)] sm:size-18 sm:text-[24px]"
                 style={avatarStyle}
               >
                 {initialsForName(user.display_name)}
               </div>
             )}
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="min-w-0 flex flex-wrap items-center gap-2">
                 <span className="truncate text-[18px] font-semibold text-[var(--text)] sm:text-[20px]">
                   {user.display_name}
                 </span>
@@ -214,7 +212,7 @@ export function AccountOverviewPanel() {
               <div className="mt-1 truncate font-mono text-[12px] text-[var(--text3)]" title={user.email}>
                 {user.email}
               </div>
-              <div className="mt-2 flex items-center gap-4 text-[12px] text-[var(--text3)]">
+              <div className="min-w-0 mt-2 flex items-center gap-4 text-[12px] text-[var(--text3)]">
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="size-3.5 text-[var(--green)]" />
                   {isFullySecure ? 'Security posture: High' : `${health.actions_needed} action needed`}
@@ -225,8 +223,8 @@ export function AccountOverviewPanel() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Button asChild variant="outline" className="border-[var(--border2)] bg-[var(--bg2)] text-[var(--text)] hover:bg-[var(--bg3)] hover:text-white">
+          <div className="min-w-0 flex flex-wrap items-center gap-2.5">
+            <Button asChild variant="outline" className="border-[var(--border2)] bg-[var(--bg2)] text-[var(--text)] hover:bg-[var(--bg3)] hover:text-[var(--text)]">
               <Link to="/account/profile">
                 <User className="mr-1.5 size-3.5" />
                 Edit profile
@@ -254,11 +252,11 @@ export function AccountOverviewPanel() {
         {/* Security Health Alert Notice if actions are needed */}
         {!isFullySecure && pendingActions.length > 0 && (
           <div className="mt-5 rounded-[var(--radius)] border border-[var(--amber)]/25 bg-[var(--amber-bg)] p-3.5 text-[13px] text-[var(--amber)]">
-            <div className="flex items-start gap-3">
+            <div className="min-w-0 flex items-start gap-3">
               <AlertTriangle className="size-4 shrink-0 mt-0.5" />
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <span className="font-medium">Recommended security enhancements:</span>
-                <div className="mt-1.5 flex flex-wrap gap-2">
+                <div className="min-w-0 mt-1.5 flex flex-wrap gap-2">
                   {pendingActions.map((action) => (
                     <Link
                       key={action.label}
@@ -280,7 +278,7 @@ export function AccountOverviewPanel() {
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {/* Pillar 1: Password */}
         <div className="group rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4 transition-all duration-150 hover:border-[var(--border2)] hover:bg-[var(--bg2)]/40">
-          <div className="flex items-center justify-between">
+          <div className="min-w-0 flex items-center justify-between">
             <span className="flex size-7 items-center justify-center rounded-[var(--radius)] bg-[var(--bg2)] text-[var(--text3)] group-hover:text-[var(--text)]">
               <Lock className="size-3.5" />
             </span>
@@ -302,7 +300,7 @@ export function AccountOverviewPanel() {
 
         {/* Pillar 2: MFA */}
         <div className="group rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4 transition-all duration-150 hover:border-[var(--border2)] hover:bg-[var(--bg2)]/40">
-          <div className="flex items-center justify-between">
+          <div className="min-w-0 flex items-center justify-between">
             <span className="flex size-7 items-center justify-center rounded-[var(--radius)] bg-[var(--bg2)] text-[var(--text3)] group-hover:text-[var(--text)]">
               <ShieldCheck className="size-3.5" />
             </span>
@@ -314,7 +312,7 @@ export function AccountOverviewPanel() {
               <ArrowRight className="size-2.5" />
             </Link>
           </div>
-          <div className="mt-3 flex items-center justify-between">
+          <div className="min-w-0 mt-3 flex items-center justify-between">
             <span className="text-[15px] font-semibold text-[var(--text)]">Two-Factor Auth</span>
             <span className={`inline-flex items-center gap-1 text-[11px] font-medium ${mfaEnabled ? 'text-[var(--green)]' : 'text-[var(--amber)]'}`}>
               <span className={`size-1.5 rounded-full ${mfaEnabled ? 'bg-[var(--green)]' : 'bg-[var(--amber)]'}`} />
@@ -330,7 +328,7 @@ export function AccountOverviewPanel() {
 
         {/* Pillar 3: Passkeys */}
         <div className="group rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4 transition-all duration-150 hover:border-[var(--border2)] hover:bg-[var(--bg2)]/40">
-          <div className="flex items-center justify-between">
+          <div className="min-w-0 flex items-center justify-between">
             <span className="flex size-7 items-center justify-center rounded-[var(--radius)] bg-[var(--bg2)] text-[var(--text3)] group-hover:text-[var(--text)]">
               <Fingerprint className="size-3.5" />
             </span>
@@ -342,7 +340,7 @@ export function AccountOverviewPanel() {
               <ArrowRight className="size-2.5" />
             </Link>
           </div>
-          <div className="mt-3 flex items-center justify-between">
+          <div className="min-w-0 mt-3 flex items-center justify-between">
             <span className="text-[15px] font-semibold text-[var(--text)]">Passkeys / FIDO2</span>
             <span className="font-mono text-[12px] font-medium text-[var(--text)] tabular-nums">{passkeyCount} registered</span>
           </div>
@@ -353,7 +351,7 @@ export function AccountOverviewPanel() {
 
         {/* Pillar 4: Recovery Codes */}
         <div className="group rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4 transition-all duration-150 hover:border-[var(--border2)] hover:bg-[var(--bg2)]/40">
-          <div className="flex items-center justify-between">
+          <div className="min-w-0 flex items-center justify-between">
             <span className="flex size-7 items-center justify-center rounded-[var(--radius)] bg-[var(--bg2)] text-[var(--text3)] group-hover:text-[var(--text)]">
               <KeySquare className="size-3.5" />
             </span>
@@ -365,7 +363,7 @@ export function AccountOverviewPanel() {
               <ArrowRight className="size-2.5" />
             </Link>
           </div>
-          <div className="mt-3 flex items-center justify-between">
+          <div className="min-w-0 mt-3 flex items-center justify-between">
             <span className="text-[15px] font-semibold text-[var(--text)]">Recovery Codes</span>
             <span className={`font-mono text-[12px] font-semibold tabular-nums ${backupRemaining === 0 ? 'text-[var(--red)]' : backupRemaining < 3 ? 'text-[var(--amber)]' : 'text-[var(--text)]'}`}>
               {backupRemaining} left
@@ -378,13 +376,13 @@ export function AccountOverviewPanel() {
       </section>
 
       {/* Split Section: Active Devices vs Recent Activity */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="min-w-0 grid grid-cols-1 gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         {/* Active Sessions Overview */}
         <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 shadow-xs">
-          <div className="flex items-center justify-between border-b border-[var(--border)] pb-3.5">
-            <div className="flex items-center gap-2">
+          <div className="min-w-0 flex items-center justify-between border-b border-[var(--border)] pb-3.5">
+            <div className="min-w-0 flex items-center gap-2">
               <Monitor className="size-4 text-[var(--text3)]" />
-              <h2 className="text-[14px] font-semibold text-[var(--text)]">
+              <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">
                 Active Devices & Sessions
               </h2>
             </div>
@@ -396,14 +394,14 @@ export function AccountOverviewPanel() {
             </Link>
           </div>
 
-          <div className="mt-4 flex flex-col gap-3">
-            <div className="flex items-center justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 p-3.5">
-              <div className="flex items-center gap-3">
+          <div className="min-w-0 mt-4 flex flex-col gap-3">
+            <div className="min-w-0 flex items-center justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg2)]/50 p-3.5">
+              <div className="min-w-0 flex items-center gap-3">
                 <span className="flex size-9 items-center justify-center rounded-full bg-[var(--green-bg)] text-[var(--green)]">
                   <Monitor className="size-4.5" />
                 </span>
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="min-w-0 flex items-center gap-2">
                     <span className="text-[13px] font-medium text-[var(--text)]">Current Session</span>
                     <span className="rounded-full bg-[var(--green-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--green)]">
                       Active Now
@@ -416,7 +414,7 @@ export function AccountOverviewPanel() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-1">
+            <div className="min-w-0 flex items-center justify-between pt-1">
               <span className="text-[12px] text-[var(--text3)]">
                 {activeSessionsCount} device(s) currently signed in
               </span>
@@ -435,10 +433,10 @@ export function AccountOverviewPanel() {
 
         {/* Recent Security Activity Timeline */}
         <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 shadow-xs">
-          <div className="flex items-center justify-between border-b border-[var(--border)] pb-3.5">
-            <div className="flex items-center gap-2">
+          <div className="min-w-0 flex items-center justify-between border-b border-[var(--border)] pb-3.5">
+            <div className="min-w-0 flex items-center gap-2">
               <History className="size-4 text-[var(--text3)]" />
-              <h2 className="text-[14px] font-semibold text-[var(--text)]">
+              <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">
                 Recent Activity
               </h2>
             </div>
@@ -452,7 +450,7 @@ export function AccountOverviewPanel() {
 
           <div className="mt-3 divide-y divide-[var(--border)]">
             {recentActivity.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-8 text-center text-[13px] text-[var(--text3)]">
+              <div className="min-w-0 flex flex-col items-center justify-center py-8 text-center text-[13px] text-[var(--text3)]">
                 <Clock className="size-5 mb-2 opacity-50" />
                 No recent security activity recorded
               </div>
@@ -462,7 +460,7 @@ export function AccountOverviewPanel() {
                 return (
                   <div
                     key={`${item.event_type}-${item.created_at}-${index}`}
-                    className="flex items-center gap-3 py-3 text-[13px]"
+                    className="min-w-0 flex items-center gap-3 py-3 text-[13px]"
                   >
                     <span className="flex size-7 shrink-0 items-center justify-center rounded-[var(--radius)] bg-[var(--bg2)] text-[var(--text3)]">
                       <Icon className="size-3.5" />
@@ -491,7 +489,7 @@ export function AccountOverviewPanel() {
         <div className="text-[13px] text-[var(--text2)]">
           Need an archive of your account telemetry, audits, and profile data?
         </div>
-        <div className="flex items-center gap-2">
+        <div className="min-w-0 flex items-center gap-2">
           <Button
             variant="outline"
             size="sm"

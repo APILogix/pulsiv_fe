@@ -15,7 +15,7 @@ export function useResetPassword() {
       toast.success('Password reset successfully!');
       navigate('/auth/login', { replace: true });
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Failed to reset password';
       toast.error(message);
     }

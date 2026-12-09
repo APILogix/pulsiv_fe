@@ -131,7 +131,7 @@ function SubscriptionFields({
       )}
 
       <CheckboxGroup legend="Alert categories" hint="Which alert families this connector receives.">
-        <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
+        <div className="min-w-0 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
           {ALERT_CATEGORIES.map((category) => (
             <label key={category} className="flex cursor-pointer items-center gap-2 text-[13px] text-[var(--text)]">
               <input
@@ -146,7 +146,7 @@ function SubscriptionFields({
         </div>
       </CheckboxGroup>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <DialogField label="Minimum severity" name="severityThreshold">
           <select
             id="severityThreshold"
@@ -179,7 +179,7 @@ function SubscriptionFields({
 
       {members.length > 0 && (
         <CheckboxGroup legend="Target members" hint="Leave all unchecked to notify everyone subscribed to the category.">
-          <div className="sidebar-scroll grid max-h-40 grid-cols-1 gap-x-4 gap-y-2.5 overflow-y-auto sm:grid-cols-2">
+          <div className="min-w-0 sidebar-scroll grid max-h-40 grid-cols-1 gap-x-4 gap-y-2.5 overflow-y-auto sm:grid-cols-2">
             {members.map((member) => (
               <label
                 key={member.userId}
@@ -398,7 +398,6 @@ export default function ProjectConnectorsPage() {
     <WorkspacePage>
       <ProjectPageHeader
         title="Connectors"
-        description="Organization connectors (Slack, Teams, webhooks) that receive this project's alerts, with per-category and per-member targeting."
         actions={subscribeButton}
       />
 
@@ -415,7 +414,7 @@ export default function ProjectConnectorsPage() {
             </TextLink>
           }
         >
-          Create a Slack, Teams, or webhook connector under Connections before subscribing this project to it.
+          Create a Slack, Microsoft Teams, or webhook connector under Connections before subscribing this project to it.
         </Notice>
       )}
 

@@ -15,7 +15,7 @@ const config = {
   critical: {
     icon: Bomb,
     variant: "destructive" as const,
-    className: "bg-[var(--red)] text-white",
+    className: "bg-[var(--danger-fill)] text-[var(--danger-fg)]",
   },
 };
 

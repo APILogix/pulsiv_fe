@@ -18,10 +18,10 @@ interface AuthState {
   clearAuth: () => void;
 
   // Global Step-Up State
-  stepUpPromise: { resolve: () => void; reject: (err: any) => void } | null;
+  stepUpPromise: { resolve: () => void; reject: (err: unknown) => void } | null;
   triggerStepUp: () => Promise<void>;
   resolveStepUp: () => void;
-  rejectStepUp: (err: any) => void;
+  rejectStepUp: (err: unknown) => void;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -63,7 +63,7 @@ export const useAuthStore = create<AuthState>()(
           set({ stepUpPromise: null, stepUpFresh: true });
         }
       },
-      rejectStepUp: (err: any) => {
+      rejectStepUp: (err: unknown) => {
         const { stepUpPromise } = get();
         if (stepUpPromise) {
           stepUpPromise.reject(err);

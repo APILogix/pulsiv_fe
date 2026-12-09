@@ -322,7 +322,7 @@ export default function ProjectAnalyticsPage() {
         ]}
       />
 
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Analytics scope">
+      <div className="min-w-0 flex flex-wrap items-center gap-2" role="group" aria-label="Analytics scope">
         <SegmentedControl
           value={range}
           onChange={(next) => {
@@ -361,13 +361,13 @@ export default function ProjectAnalyticsPage() {
 
       {/* ── signal breakdown ── */}
       <Panel title="Signal breakdown" description="Volume by telemetry type, traffic, alerting, and people in this window.">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="min-w-0 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-4">
           {breakdown.map((group) => (
             <section key={group.title} className="min-w-0">
-              <h3 className="text-[12px] font-medium text-[var(--text2)]">{group.title}</h3>
+              <h3 className="text-[length:var(--type-body)] font-medium text-[var(--text2)]">{group.title}</h3>
               <dl className="mt-2 divide-y divide-[var(--border)] border-t border-[var(--border)]">
                 {group.items.map((item) => (
-                  <div key={item.label} className="flex items-baseline justify-between gap-3 py-2">
+                  <div key={item.label} className="min-w-0 flex items-baseline justify-between gap-3 py-2">
                     <dt className="truncate text-[13px] text-[var(--text2)]">{item.label}</dt>
                     <dd
                       className={cn(
@@ -386,7 +386,7 @@ export default function ProjectAnalyticsPage() {
       </Panel>
 
       {/* ── heatmap + top list ── */}
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
         <Panel
           title="Activity heatmap"
           description="Where ingestion concentrates in time."
@@ -423,7 +423,7 @@ export default function ProjectAnalyticsPage() {
           }
         >
           {topQuery.isLoading ? (
-            <div role="status" aria-label="Loading top contributors" className="flex flex-col gap-3">
+            <div role="status" aria-label="Loading top contributors" className="min-w-0 flex flex-col gap-3">
               {[0, 1, 2, 3, 4].map((row) => (
                 <div key={row} aria-hidden="true" className="loading-skeleton h-7 rounded-[var(--radius)]" />
               ))}
@@ -442,7 +442,7 @@ export default function ProjectAnalyticsPage() {
                   className="group flex flex-col gap-1.5 border-b border-[var(--border)] py-2.5 first:pt-0 last:border-b-0 last:pb-0"
                   title={item.key}
                 >
-                  <div className="flex items-baseline justify-between gap-3">
+                  <div className="min-w-0 flex items-baseline justify-between gap-3">
                     <span className="flex min-w-0 items-baseline gap-2.5">
                       <span className="w-5 shrink-0 text-right font-[family-name:var(--mono)] text-[11px] tabular-nums text-[var(--text3)]">
                         {index + 1}
@@ -492,7 +492,7 @@ export default function ProjectAnalyticsPage() {
             <div aria-hidden="true" className="loading-skeleton h-24 rounded-[var(--radius)]" />
           </div>
         ) : monthlyQuery.data ? (
-          <div className="flex flex-col gap-5">
+          <div className="min-w-0 flex flex-col gap-5">
             <Meter
               label={`Events in ${monthlyQuery.data.yearMonth}`}
               used={monthlyQuery.data.totalEvents}

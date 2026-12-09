@@ -4,9 +4,10 @@
  * Every workspace page (the projects list, project creation, and each tab of a
  * selected project) is assembled from these pieces, so every tab reads in the
  * same order: header on the canvas, one readout band, then the work surface.
- * Nothing here introduces a token; it composes the Mono world declared in
- * src/app/index.css.
+ * Nothing here introduces a palette; it composes the light/dark roles in
+ * src/styles/design-tokens.css.
  */
+import { useDelayedPending } from '@/shared/ui/loading/DelayedLoading';
 import { useId, type ReactNode } from "react";
 import { Link } from "react-router";
 import { AlertTriangle, ArrowRight, ChevronRight, MoreHorizontal, Search, X } from "lucide-react";
@@ -19,7 +20,7 @@ import { cn } from "@/lib/utils";
 // ── Frame ────────────────────────────────────────────────────
 
 /** Centered data rail. The project shell applies it once around every tab. */
-export const WORKSPACE_RAIL = "mx-auto w-full max-w-[1400px]";
+export const WORKSPACE_RAIL = "mx-auto w-full max-w-[var(--data-rail)]";
 
 /** Settings forms stay readable under a full-width header. */
 export const SETTINGS_COLUMN = "w-full max-w-[880px]";
@@ -33,7 +34,7 @@ export const FOCUS_COLUMN = "w-full max-w-[720px]";
  * shell's vertical padding. `FillPage` only knows about the app header, so it
  * overflows inside the project shell.
  */
-export const PROJECT_FILL_HEIGHT = "calc(100dvh - (var(--header-height) * 2) - 3rem)";
+export const PROJECT_FILL_HEIGHT = "calc(100dvh - var(--app-header-height) - var(--header-height) - 3rem)";
 
 /** Root of every workspace page: the rail plus the 24px zone rhythm. */
 export function WorkspacePage({ children, className }: { children: ReactNode; className?: string }) {
@@ -80,7 +81,7 @@ export function ProjectPageHeader({
   const facts = (meta ?? []).filter((item): item is HeaderMetaItem => Boolean(item));
 
   return (
-    <header className={cn("flex flex-col gap-4 md:flex-row md:items-end md:justify-between", className)}>
+    <header className={cn("journal-page-heading flex flex-col gap-4 md:flex-row md:items-end md:justify-between", className)}>
       <div className="min-w-0">
         {crumbs && crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-2 flex min-w-0 flex-wrap items-center gap-1 text-[12px] text-[var(--text3)]">
@@ -104,13 +105,13 @@ export function ProjectPageHeader({
           </nav>
         )}
         <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
-          <h1 className="min-w-0 break-words text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">
+          <h1 className="min-w-0 break-words text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">
             {title}
           </h1>
           {badges}
         </div>
         {description && (
-          <p className="mt-1.5 max-w-[72ch] text-[13px] leading-[1.6] text-[var(--text2)]">{description}</p>
+          <p className="mt-2 max-w-[64ch] text-[14px] leading-[1.6] text-[var(--text2)]">{description}</p>
         )}
         {facts.length > 0 && (
           <dl className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px]">
@@ -178,6 +179,7 @@ export function Readouts({
   label?: string;
   className?: string;
 }) {
+  const showPending = useDelayedPending(loading);
   if (cells.length === 0) return null;
   const grid = READOUT_GRID[Math.min(cells.length, 6)];
 
@@ -186,7 +188,7 @@ export function Readouts({
       aria-label={label}
       aria-busy={loading || undefined}
       className={cn(
-        "min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]",
+        "journal-project-readouts min-w-0 overflow-hidden border-y border-[var(--border)] bg-[var(--bg1)]",
         className,
       )}
     >
@@ -206,10 +208,10 @@ export function Readouts({
                 READOUT_TONE[cell.tone ?? "neutral"],
               )}
             >
-              {loading ? <span aria-hidden="true" className="loading-skeleton block h-[22px] w-16 rounded-[4px]" /> : cell.value}
+              {loading ? <span aria-hidden="true" style={{ visibility: showPending ? "visible" : "hidden" }} className="loading-skeleton block h-[22px] w-16 rounded-[4px]" /> : cell.value}
             </dd>
             {cell.sub !== undefined && cell.sub !== null && cell.sub !== false && (
-              <dd className="truncate text-[12px] leading-[1.4] text-[var(--text3)]">{loading ? "\u00a0" : cell.sub}</dd>
+              <dd className="break-words text-[12px] leading-[1.4] text-[var(--text3)]">{loading ? "\u00a0" : cell.sub}</dd>
             )}
           </div>
         ))}
@@ -263,7 +265,7 @@ export function Sheet({
         <div className="flex flex-col gap-3 border-b border-[var(--border)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             {title && (
-              <h2 id={headingId} className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--text)]">
+              <h2 id={headingId} className="text-[16px] font-semibold tracking-[-0.01em] text-[var(--text)]">
                 {title}
               </h2>
             )}
@@ -300,10 +302,10 @@ export interface SheetColumn {
 }
 
 /** Responsive column helpers. Pass the same class to the column and its cells. */
-export const HIDE_BELOW_SM = "hidden sm:table-cell";
-export const HIDE_BELOW_MD = "hidden md:table-cell";
-export const HIDE_BELOW_LG = "hidden lg:table-cell";
-export const HIDE_BELOW_XL = "hidden xl:table-cell";
+export const HIDE_BELOW_SM = "table-cell";
+export const HIDE_BELOW_MD = "table-cell";
+export const HIDE_BELOW_LG = "table-cell";
+export const HIDE_BELOW_XL = "table-cell";
 
 /**
  * Semantic table that owns no border of its own (the sheet does) and never
@@ -323,8 +325,8 @@ export function SheetTable({
   className?: string;
 }) {
   return (
-    <div className={cn("sidebar-scroll overflow-x-auto", className)}>
-      <table className="w-full border-collapse text-left text-[13px]" style={minWidth ? { minWidth } : undefined}>
+    <div data-table-scroll="" tabIndex={0} role="region" aria-label={caption ?? "Collection table, scroll for more columns"} className={cn("sidebar-scroll min-w-0 max-w-full overflow-x-auto", className)}>
+      <table className="w-full border-collapse text-left text-[13px]" style={{ minWidth: minWidth ?? 720 }}>
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
           <tr className="border-b border-[var(--border)]">
@@ -438,7 +440,7 @@ export function RowTitle({
   return (
     <div className="flex min-w-0 items-center gap-3">
       {leading}
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-2">
           {to ? (
             <Link

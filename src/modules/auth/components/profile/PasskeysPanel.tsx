@@ -48,13 +48,13 @@ function formatDate(iso: string | null): string {
 
 function PasskeysSkeleton() {
   return (
-    <div className="flex w-full flex-col gap-6 animate-pulse text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 animate-pulse text-left">
       <div className="space-y-2">
         <Skeleton className="h-8 w-64 bg-[var(--bg2)]" />
         <Skeleton className="h-4 w-96 bg-[var(--bg2)]" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div className="min-w-0 grid grid-cols-1 md:grid-cols-3 gap-3">
         {[1, 2, 3].map((i) => (
           <div key={i} className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4 space-y-2">
             <Skeleton className="h-4 w-28 bg-[var(--bg2)]" />
@@ -174,12 +174,12 @@ export function PasskeysPanel() {
   }
 
   return (
-    <div className="flex w-full flex-col gap-6 text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 text-left">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[var(--border)]">
+      <div className="min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[var(--border)]">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <h1 className="text-[20px] font-semibold text-[var(--text)] tracking-tight">
+          <div className="min-w-0 flex items-center gap-2 mb-1">
+            <h1 className="text-[length:var(--type-title)] font-semibold text-[var(--text)] tracking-tight">
               Passkeys &amp; Security Keys
             </h1>
             {isWebAuthnSupported ? (
@@ -211,16 +211,16 @@ export function PasskeysPanel() {
             setAddOpen(true);
           }}
           disabled={!isWebAuthnSupported}
-          className="shrink-0 h-9 px-4 rounded-[var(--radius-md)] bg-[var(--brand)] text-[var(--brand-fg,#000)] hover:brightness-110 font-medium text-[13px] shadow-sm flex items-center gap-2"
+          className="shrink-0 h-9 px-4 rounded-[var(--radius-md)] bg-[var(--brand)] text-[var(--brand-fg)] hover:brightness-110 font-medium text-[13px] shadow-sm flex items-center gap-2"
         >
           <Plus size={15} /> Add Passkey
         </Button>
       </div>
 
       {/* Feature Pillars */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div className="min-w-0 grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className="p-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] space-y-1">
-          <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--text)]">
+          <div className="min-w-0 flex items-center gap-2 text-[13px] font-medium text-[var(--text)]">
             <ShieldCheck size={16} className="text-[var(--green)]" />
             Phishing Resistant
           </div>
@@ -230,7 +230,7 @@ export function PasskeysPanel() {
         </div>
 
         <div className="p-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] space-y-1">
-          <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--text)]">
+          <div className="min-w-0 flex items-center gap-2 text-[13px] font-medium text-[var(--text)]">
             <Fingerprint size={16} className="text-[var(--brand)]" />
             Instant Biometric
           </div>
@@ -240,7 +240,7 @@ export function PasskeysPanel() {
         </div>
 
         <div className="p-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] space-y-1">
-          <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--text)]">
+          <div className="min-w-0 flex items-center gap-2 text-[13px] font-medium text-[var(--text)]">
             <KeyRound size={16} className="text-[var(--text2)]" />
             FIDO2 &amp; WebAuthn
           </div>
@@ -252,9 +252,9 @@ export function PasskeysPanel() {
 
       {/* Registered Passkeys Section */}
       <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] overflow-hidden">
-        <div className="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
+        <div className="min-w-0 px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
           <div>
-            <h2 className="text-[14px] font-semibold text-[var(--text)]">
+            <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">
               Enrolled Passkeys &amp; Keys ({passkeys.length})
             </h2>
             <p className="text-[12px] text-[var(--text2)] mt-0.5">
@@ -264,11 +264,11 @@ export function PasskeysPanel() {
         </div>
 
         {passkeys.length === 0 ? (
-          <div className="p-10 text-center flex flex-col items-center justify-center">
-            <div className="w-12 h-12 rounded-full bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center mb-3 text-[var(--text2)]">
+          <div className="min-w-0 p-10 text-center flex flex-col items-center justify-center">
+            <div className="min-w-0 w-12 h-12 rounded-full bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center mb-3 text-[var(--text2)]">
               <Fingerprint size={22} />
             </div>
-            <h3 className="text-[14px] font-semibold text-[var(--text)] mb-1">
+            <h3 className="text-[length:var(--type-body)] font-semibold text-[var(--text)] mb-1">
               No passkeys registered yet
             </h3>
             <p className="text-[12px] text-[var(--text2)] max-w-sm mb-4 leading-relaxed">
@@ -296,10 +296,10 @@ export function PasskeysPanel() {
               return (
                 <div
                   key={device.id}
-                  className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--bg2)]/40 transition-colors"
+                  className="min-w-0 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--bg2)]/40 transition-colors"
                 >
                   <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-[var(--radius-md)] bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center text-[var(--text)] shrink-0">
+                    <div className="min-w-0 w-10 h-10 rounded-[var(--radius-md)] bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center text-[var(--text)] shrink-0">
                       {isPhone ? (
                         <Smartphone size={18} />
                       ) : isMac || isWin ? (
@@ -309,7 +309,7 @@ export function PasskeysPanel() {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
+                      <div className="min-w-0 flex items-center gap-2 flex-wrap">
                         <span className="text-[13px] font-medium text-[var(--text)] truncate">
                           {device.name}
                         </span>
@@ -322,7 +322,7 @@ export function PasskeysPanel() {
                           <CheckCircle2 size={10} /> Active
                         </span>
                       </div>
-                      <div className="flex items-center gap-3 text-[11px] text-[var(--text3)] mt-1 tabular-nums">
+                      <div className="min-w-0 flex items-center gap-3 text-[11px] text-[var(--text3)] mt-1 tabular-nums">
                         <span>Added {formatDate(device.created_at)}</span>
                         <span>•</span>
                         <span>Last used {formatDate(device.last_used_at)}</span>
@@ -330,7 +330,7 @@ export function PasskeysPanel() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 self-end sm:self-auto shrink-0">
+                  <div className="min-w-0 flex items-center gap-1.5 self-end sm:self-auto shrink-0">
                     {!device.is_primary && (
                       <Button
                         variant="ghost"
@@ -373,7 +373,7 @@ export function PasskeysPanel() {
       </div>
 
       {/* Security Guidance Note */}
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 flex items-start gap-3">
+      <div className="min-w-0 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 flex items-start gap-3">
         <HelpCircle size={18} className="text-[var(--brand)] shrink-0 mt-0.5" />
         <div className="space-y-1 text-[12px] text-[var(--text2)] leading-relaxed">
           <p className="font-medium text-[var(--text)] text-[13px]">
@@ -413,7 +413,7 @@ export function PasskeysPanel() {
           {newBackupCodes ? (
             <div className="space-y-4 pt-2">
               <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg)] p-4">
-                <div className="grid grid-cols-2 gap-2 font-mono text-[13px] text-center tracking-wider text-[var(--text)]">
+                <div className="min-w-0 grid grid-cols-2 gap-2 font-mono text-[13px] text-center tracking-wider text-[var(--text)]">
                   {newBackupCodes.map((code) => (
                     <span key={code} className="p-1 rounded bg-[var(--bg2)]/60">
                       {code}
@@ -432,7 +432,7 @@ export function PasskeysPanel() {
                     setAddOpen(false);
                     setNewBackupCodes(null);
                   }}
-                  className="w-full bg-[var(--brand)] text-[var(--brand-fg,#000)] hover:brightness-110 font-medium text-[13px]"
+                  className="w-full bg-[var(--brand)] text-[var(--brand-fg)] hover:brightness-110 font-medium text-[13px]"
                 >
                   Copy Codes &amp; Finish
                 </Button>
@@ -455,7 +455,7 @@ export function PasskeysPanel() {
               </div>
 
               {registering && (
-                <div className="p-4 rounded-[var(--radius-md)] border border-[var(--brand)]/30 bg-[var(--brand)]/5 flex items-center gap-3">
+                <div className="min-w-0 p-4 rounded-[var(--radius-md)] border border-[var(--brand)]/30 bg-[var(--brand)]/5 flex items-center gap-3">
                   <div className="relative">
                     <Fingerprint size={24} className="text-[var(--brand)] animate-pulse" />
                   </div>
@@ -478,7 +478,7 @@ export function PasskeysPanel() {
                 <Button
                   onClick={handleRegisterPasskey}
                   disabled={registering || !deviceName.trim()}
-                  className="bg-[var(--brand)] text-[var(--brand-fg,#000)] hover:brightness-110 font-medium text-[12px] flex items-center gap-2"
+                  className="bg-[var(--brand)] text-[var(--brand-fg)] hover:brightness-110 font-medium text-[12px] flex items-center gap-2"
                 >
                   {registering && <Loader2 size={13} className="animate-spin" />}
                   {registering ? 'Waiting for Authenticator…' : 'Start Registration'}
@@ -534,7 +534,7 @@ export function PasskeysPanel() {
                 }
               }}
               disabled={rename.isPending || !renameValue.trim()}
-              className="bg-[var(--brand)] text-[var(--brand-fg,#000)] hover:brightness-110 font-medium text-[12px]"
+              className="bg-[var(--brand)] text-[var(--brand-fg)] hover:brightness-110 font-medium text-[12px]"
             >
               {rename.isPending && <Loader2 size={13} className="mr-1.5 animate-spin" />}
               Save
@@ -592,7 +592,7 @@ export function PasskeysPanel() {
                 }
               }}
               disabled={remove.isPending}
-              className="bg-[var(--red)] text-white hover:brightness-110 font-medium text-[12px]"
+              className="bg-[var(--danger-fill)] text-[var(--danger-fg)] hover:brightness-110 font-medium text-[12px]"
             >
               {remove.isPending && <Loader2 size={13} className="mr-1.5 animate-spin" />}
               Remove Passkey

@@ -176,12 +176,6 @@ export default function ProjectUsagePage() {
     <WorkspacePage>
       <ProjectPageHeader
         title="Usage"
-        description={
-          <>
-            Lifetime counters kept by the ingestion pipeline, and this month's position against the plan. For
-            time-sliced breakdowns, open <TextLink to={projectPath(orgSlug, publicId, "analytics")}>Analytics</TextLink>.
-          </>
-        }
         actions={
           <UiButton variant="outline" size="lg" onClick={() => void refetch()} disabled={isFetching}>
             <RefreshCcw className={cn("size-4", isFetching && "animate-spin")} aria-hidden="true" />
@@ -196,7 +190,7 @@ export default function ProjectUsagePage() {
         title="Usage trend"
         description="Accepted events, requests, and errors across the selected range."
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0 flex flex-wrap items-center gap-2">
             <SegmentedControl
               value={usageRange}
               onChange={setUsageRange}
@@ -239,7 +233,7 @@ export default function ProjectUsagePage() {
 
       {monthly && (
         <Panel title="Plan consumption" description={`Billing month ${monthly.yearMonth}.`}>
-          <div className="flex flex-col gap-5">
+          <div className="min-w-0 flex flex-col gap-5">
             <Meter
               label="Events against plan allowance"
               used={monthly.totalEvents}

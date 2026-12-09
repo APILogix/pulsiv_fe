@@ -1,23 +1,51 @@
-import { useMemo, useState, type ReactNode } from "react";
-import { useNavigate } from "react-router";
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+type EffectivePolicyItem = Awaited<ReturnType<typeof effectivePolicyApi.getOrgEffective>>["items"][number];
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useSearchParams } from "react-router";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Sliders,
+  CheckCircle2,
+  Ban,
+  Layers,
+  Sparkles,
+  Plus,
+} from "lucide-react";
 import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
 
 import {
   useOrganizationAlertPolicies,
-  useOrganizationAlertPolicyMutations,
+  useOrgEffectiveRules,
+  useAlertingScope,
 } from "@/modules/alerting/hooks/useAlerting";
+import {
+  projectSubscriptionsApi,
+  effectivePolicyApi,
+} from "@/modules/alerting/api/alerting.api";
 import {
   ALERT_SEVERITIES,
   type AlertSeverity,
   type OrganizationAlertPolicy,
-  type PolicyCategory,
+  type ProjectSubscription,
+  type ProjectOverride,
 } from "@/modules/alerting/api/types";
 import { EnabledPill, labelize } from "@/modules/alerting/components/alerting-ui";
-import { DialogField, FormDialog, apiErrorMessage } from "@/modules/projects/components/project-ui";
+import { ProjectOverrideModal } from "@/modules/alerting/components/ProjectOverrideModal";
+import { AlertCatalogDetailDialog } from "@/modules/alerting/components/AlertCatalogDetailDialog";
 import {
-  HIDE_BELOW_LG,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { apiErrorMessage } from "@/modules/projects/components/project-ui";
+import {
+  HIDE_BELOW_SM,
   HIDE_BELOW_MD,
+  HIDE_BELOW_LG,
   HIDE_BELOW_XL,
   PageTabs,
   ProjectPageHeader,
@@ -38,13 +66,13 @@ import {
   type Readout,
   type SheetColumn,
 } from "@/modules/projects/components/project-page";
-import { Pill, fieldInputClass, fieldMonoClass, fieldTextareaClass } from "@/shared/ui/pulse";
+import { Pill } from "@/shared/ui/pulse";
 import { FilterSelect, SeverityBadge, formatNumber } from "@/shared/observe";
 import { Button as UiButton } from "@/components/ui/button";
 
 // ── module-level constants ───────────────────────────────────
 
-type TabFilter = "catalog" | "custom" | "effective";
+type TabFilter = "catalog" | "effective";
 type SortOption = "created_at" | "updated_at" | "name";
 
 const PAGE_SIZE = 15;
@@ -56,7 +84,6 @@ const SORT_OPTIONS: Array<{ value: SortOption; label: string }> = [
   { value: "name", label: "Name" },
 ];
 
-/** Categories offered by the filter and the create form. */
 const POLICY_CATEGORIES = [
   { value: "errors", label: "Errors" },
   { value: "performance", label: "Performance" },
@@ -64,34 +91,52 @@ const POLICY_CATEGORIES = [
   { value: "infrastructure", label: "Infrastructure" },
   { value: "security", label: "Security" },
   { value: "database", label: "Database" },
+  { value: "ai", label: "AI" },
+  { value: "cron", label: "Cron" },
+  { value: "sdk", label: "SDK" },
+  { value: "analytics", label: "Analytics" },
+  { value: "deployments", label: "Deployments" },
+  { value: "fast", label: "Fast" },
   { value: "custom", label: "Custom" },
 ];
 
-const CATEGORY_FILTER_OPTIONS = [{ value: "all", label: "All" }, ...POLICY_CATEGORIES];
+const CATEGORY_FILTER_OPTIONS = [{ value: "all", label: "All Categories" }, ...POLICY_CATEGORIES];
 
 const SEVERITY_FILTER_OPTIONS = [
   { value: "all", label: "All" },
   ...[...ALERT_SEVERITIES].reverse().map((value) => ({ value, label: labelize(value) })),
 ];
 
-const COLUMNS: SheetColumn[] = [
-  { key: "policy", header: "Policy" },
-  { key: "category", header: "Category", className: `w-[132px] ${HIDE_BELOW_MD}` },
-  { key: "severity", header: "Severity", className: "w-[108px]" },
-  { key: "threshold", header: "Threshold", className: `w-[112px] ${HIDE_BELOW_LG}` },
-  { key: "window", header: "Window", className: `w-[88px] ${HIDE_BELOW_XL}` },
-  { key: "cooldown", header: "Cooldown", className: `w-[96px] ${HIDE_BELOW_LG}` },
-  { key: "state", header: "State", className: "w-[80px]" },
+const STATUS_FILTER_OPTIONS = [
+  { value: "all", label: "All Statuses" },
+  { value: "using", label: "Using" },
+  { value: "overridden", label: "Overridden" },
+  { value: "opted_out", label: "Opted Out" },
 ];
 
-const policyPath = (id: string) => `/alerts/policies/${id}`;
+const CATALOG_COLUMNS: SheetColumn[] = [
+  { key: "policy", header: "Policy", className: "min-w-0" },
+  { key: "category", header: "Category", className: `w-[110px] ${HIDE_BELOW_MD}` },
+  { key: "severity", header: "Severity", className: `w-[96px] ${HIDE_BELOW_SM}` },
+  { key: "threshold", header: "Threshold", className: `w-[110px] ${HIDE_BELOW_LG}` },
+  { key: "window", header: "Window", className: `w-[80px] ${HIDE_BELOW_XL}` },
+  { key: "cooldown", header: "Cooldown", className: `w-[88px] ${HIDE_BELOW_XL}` },
+  { key: "state", header: "State", className: `w-[76px] ${HIDE_BELOW_MD}` },
+  { key: "actions", header: "Action", className: "w-[104px] text-right" },
+];
+
+const EFFECTIVE_COLUMNS: SheetColumn[] = [
+  { key: "rule", header: "Rule & Key", className: "min-w-0" },
+  { key: "project", header: "Project", className: `w-[130px] ${HIDE_BELOW_MD}` },
+  { key: "status", header: "Project Status", className: "w-[115px]" },
+  { key: "severity", header: "Severity", className: `w-[95px] ${HIDE_BELOW_SM}` },
+  { key: "threshold", header: "Effective Threshold", className: `w-[130px] ${HIDE_BELOW_LG}` },
+  { key: "timing", header: "Window / Cooldown", className: `w-[130px] ${HIDE_BELOW_XL}` },
+  { key: "actions", header: "Actions", className: "w-[150px] text-right" },
+];
 
 // ── data helpers ─────────────────────────────────────────────
 
-/** Same rule the custom tab has always used. */
-const isCustomPolicy = (policy: OrganizationAlertPolicy) => !policy.isSystem || policy.category === "custom";
-
-/** `{ value: 500, unit: "ms" }` → `500 ms`; `null` when nothing is set. */
 function formatPolicyThreshold(value: unknown): { text: string; mono: boolean } | null {
   if (value == null) return null;
   if (typeof value === "number" || typeof value === "string" || typeof value === "boolean") {
@@ -114,14 +159,6 @@ function formatSeconds(seconds?: number | null): string | null {
   return `${seconds}s`;
 }
 
-function toSlug(value: string): string {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_|_$/g, "");
-}
-
 function NotSet() {
   return <span className="text-[12px] text-[var(--text3)]">Not set</span>;
 }
@@ -133,255 +170,463 @@ function MonoValue({ children }: { children: ReactNode }) {
 // ── page ─────────────────────────────────────────────────────
 
 export default function AlertRulesPage() {
-  const navigate = useNavigate();
-  const [page, setPage] = useState(0);
+  const queryClient = useQueryClient();
+  const { activeOrgId } = useAlertingScope();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Tab State
+  const [activeTab, setActiveTab] = useState<TabFilter>("catalog");
+
+  // Alert Catalog Detail Dialog State
+  const urlRuleKey = searchParams.get("rule") || searchParams.get("policy");
+  const [selectedDetailPolicyId, setSelectedDetailPolicyId] = useState<string | null>(urlRuleKey);
+
+  useEffect(() => {
+    if (urlRuleKey && urlRuleKey !== selectedDetailPolicyId) {
+      setSelectedDetailPolicyId(urlRuleKey);
+    }
+  }, [urlRuleKey]);
+
+  const handleOpenDetailDialog = (idOrKey: string) => {
+    setSelectedDetailPolicyId(idOrKey);
+    const next = new URLSearchParams(searchParams);
+    next.set("rule", idOrKey);
+    setSearchParams(next, { replace: true });
+  };
+
+  const handleCloseDetailDialog = () => {
+    setSelectedDetailPolicyId(null);
+    if (searchParams.has("rule") || searchParams.has("policy")) {
+      const next = new URLSearchParams(searchParams);
+      next.delete("rule");
+      next.delete("policy");
+      setSearchParams(next, { replace: true });
+    }
+  };
+
+  // Catalog Tab State
+  const [catalogPage, setCatalogPage] = useState(0);
+  const [catalogSortBy, setCatalogSortBy] = useState<SortOption>("name");
+  const [catalogSearch, setCatalogSearch] = useState("");
+  const [catalogCategory, setCatalogCategory] = useState("all");
+  const [catalogSeverity, setCatalogSeverity] = useState("all");
+
+  // Effective Tab State
+  const [effectiveProject, setEffectiveProject] = useState("all");
+  const [effectiveStatus, setEffectiveStatus] = useState("all");
+  const [effectiveSearch, setEffectiveSearch] = useState("");
+
+  // Override Modal State
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedEffectiveItem, setSelectedEffectiveItem] = useState<EffectivePolicyItem | null>(null);
+  const [isSavingOverride, setIsSavingOverride] = useState(false);
+
+  // Subscribe Modal State
+  const [isSubscribeOpen, setIsSubscribeOpen] = useState(false);
+  const [subscribeTargetProjectId, setSubscribeTargetProjectId] = useState<string>("");
+  const [subscribeTargetCatalogKey, setSubscribeTargetCatalogKey] = useState<string>("");
+  const [isSubscribing, setIsSubscribing] = useState(false);
+
+  // Queries: fetch complete catalog (67 platform items) so client filtering is comprehensive
   const {
     data: policiesPage,
-    isLoading,
-    error,
-    refetch,
-  } = useOrganizationAlertPolicies({ limit: PAGE_SIZE, offset: page * PAGE_SIZE });
+    isLoading: catalogLoading,
+    error: catalogError,
+    refetch: refetchCatalog,
+  } = useOrganizationAlertPolicies({ limit: 200, offset: 0 });
+
+  const {
+    data: effectiveData,
+    isLoading: effectiveLoading,
+    error: effectiveError,
+    refetch: refetchEffective,
+  } = useOrgEffectiveRules({
+    projectId: !effectiveProject || effectiveProject === "all" ? undefined : effectiveProject,
+    status: !effectiveStatus || effectiveStatus === "all" ? undefined : effectiveStatus,
+    search: effectiveSearch.trim() || undefined,
+  });
+
   const policies = useMemo(() => policiesPage?.data ?? [], [policiesPage]);
   const totalPolicies = policiesPage?.total ?? policies.length;
-  const { create } = useOrganizationAlertPolicyMutations();
 
-  const [activeTab, setActiveTab] = useState<TabFilter>("catalog");
-  const [sortBy, setSortBy] = useState<SortOption>("created_at");
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("all");
-  const [severityFilter, setSeverityFilter] = useState("all");
-  const [open, setOpen] = useState(false);
+  const selectedDetailPolicy = useMemo(() => {
+    if (!selectedDetailPolicyId) return null;
+    return (
+      policies.find(
+        (p) => p.id === selectedDetailPolicyId || p.slug === selectedDetailPolicyId,
+      ) ?? null
+    );
+  }, [policies, selectedDetailPolicyId]);
 
-  // Form state
-  const [name, setName] = useState("");
-  const [slug, setSlug] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<PolicyCategory>("custom");
-  const [severity, setSeverity] = useState<AlertSeverity>("warning");
-  const [metricSource, setMetricSource] = useState("");
-  const [expression, setExpression] = useState("");
-  const [threshold, setThreshold] = useState("0");
-  const [cooldownSeconds, setCooldownSeconds] = useState("900");
-  const [windowSeconds, setWindowSeconds] = useState("300");
-  const [documentation, setDocumentation] = useState("");
+  const effectiveItems = useMemo(() => effectiveData?.items ?? [], [effectiveData]);
+  const effectiveProjects = useMemo(() => effectiveData?.projects ?? [], [effectiveData]);
+  const effectiveSummary = effectiveData?.summary;
 
-  const filteredPolicies = useMemo(() => {
-    let list = policies.filter((policy) => {
-      const matchesSearch = `${policy.name} ${policy.slug} ${policy.description}`
-        .toLowerCase()
-        .includes(search.toLowerCase());
-      const matchesCategory = category === "all" || policy.category.toLowerCase() === category;
-      const matchesSeverity = severityFilter === "all" || policy.severity === severityFilter;
+  const categoryFilterOptions = useMemo(() => {
+    const knownValues = new Set(POLICY_CATEGORIES.map((c) => c.value));
+    const extraOptions = policies
+      .map((p) => p.category?.toLowerCase())
+      .filter((cat): cat is string => Boolean(cat) && !knownValues.has(cat))
+      .map((cat) => ({ value: cat, label: labelize(cat) }));
+    return [...CATEGORY_FILTER_OPTIONS, ...extraOptions];
+  }, [policies]);
+
+  const projectFilterOptions = useMemo(() => {
+    return [
+      { value: "all", label: "All Projects" },
+      ...effectiveProjects.map((p) => ({ value: p.id, label: p.name })),
+    ];
+  }, [effectiveProjects]);
+
+  const filteredCatalogPolicies = useMemo(() => {
+    const trimmedSearch = catalogSearch.trim().toLowerCase();
+    const list = policies.filter((policy) => {
+      const matchesSearch =
+        !trimmedSearch ||
+        `${policy.name} ${policy.slug} ${policy.description || ""}`
+          .toLowerCase()
+          .includes(trimmedSearch);
+      const matchesCategory =
+        !catalogCategory ||
+        catalogCategory === "all" ||
+        policy.category?.toLowerCase() === catalogCategory.toLowerCase();
+      const matchesSeverity =
+        !catalogSeverity ||
+        catalogSeverity === "all" ||
+        policy.severity?.toLowerCase() === catalogSeverity.toLowerCase();
       return matchesSearch && matchesCategory && matchesSeverity;
     });
 
-    if (activeTab === "custom") {
-      list = list.filter(isCustomPolicy);
-    }
-
     return list.sort((a, b) => {
-      if (sortBy === "name") return a.name.localeCompare(b.name);
-      if (sortBy === "updated_at") return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+      if (catalogSortBy === "name") return a.name.localeCompare(b.name);
+      if (catalogSortBy === "updated_at") return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
       return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     });
-  }, [activeTab, category, policies, search, severityFilter, sortBy]);
+  }, [catalogCategory, catalogSearch, catalogSeverity, catalogSortBy, policies]);
 
-  const activeCount = useMemo(() => policies.filter((p) => p.enabled !== false).length, [policies]);
-  const customCount = useMemo(() => policies.filter(isCustomPolicy).length, [policies]);
-  const criticalCount = useMemo(() => policies.filter((p) => p.severity === "critical").length, [policies]);
-
-  const loading = isLoading && !policiesPage;
-  const loadFailed = Boolean(error) && !policiesPage;
-  // The endpoint pages at 15, so per-policy readings only cover this page.
-  const partial = totalPolicies > policies.length;
-  const paged = totalPolicies > PAGE_SIZE;
-  const hasFilters = search.trim() !== "" || category !== "all" || severityFilter !== "all";
-  const tabPolicies = activeTab === "custom" ? policies.filter(isCustomPolicy) : policies;
-  const pageScope = "Among policies on this page";
-
-  const clearFilters = () => {
-    setSearch("");
-    setCategory("all");
-    setSeverityFilter("all");
-  };
-
+  // Overall Readouts
   const readouts: Readout[] = [
     {
-      label: "Policies",
+      label: "Global Catalog",
       value: formatNumber(totalPolicies),
-      sub: partial ? `${formatNumber(policies.length)} loaded on this page` : "In the organization catalog",
+      sub: "Platform catalog definitions",
     },
     {
-      label: "Enabled",
-      value: formatNumber(activeCount),
-      sub: partial
-        ? pageScope
-        : policies.length === 0
-          ? "No policies yet"
-          : activeCount === policies.length
-            ? "Every policy is on"
-            : `${formatNumber(policies.length - activeCount)} turned off`,
+      label: "Active In Projects",
+      value: formatNumber(effectiveSummary?.usingCount ?? 0),
+      sub: "Currently evaluating",
     },
     {
-      label: "Custom",
-      value: formatNumber(customCount),
-      sub: partial ? pageScope : "Listed in the Custom tab",
+      label: "Custom Overrides",
+      value: formatNumber(effectiveSummary?.overriddenCount ?? 0),
+      sub: "Tuned threshold or window",
     },
     {
-      label: "Critical",
-      value: formatNumber(criticalCount),
-      sub: partial ? pageScope : "Highest severity",
+      label: "Opted Out",
+      value: formatNumber(effectiveSummary?.optedOutCount ?? 0),
+      sub: "Disabled by projects",
     },
   ];
 
   const tabs: PageTab<TabFilter>[] = [
-    { value: "catalog", label: "Catalog", count: policiesPage ? totalPolicies : undefined },
-    // Custom policies are only countable when the whole catalog is loaded.
-    { value: "custom", label: "Custom", count: policiesPage && !partial ? customCount : undefined },
-    { value: "effective", label: "Effective" },
+    { value: "catalog", label: "Catalog", count: totalPolicies || undefined },
+    { value: "effective", label: "Effective", count: effectiveSummary?.totalEffectiveRules || undefined },
   ];
 
-  const handleCreate = () => {
-    create.mutate(
-      {
-        slug,
-        name,
-        description: documentation || `Organization policy for ${metricSource}`,
-        category: selectedCategory,
-        severity,
-        metricSource,
-        expression,
-        defaultThreshold: { value: Number(threshold) || 0 },
-        recoveryThreshold: {},
-        cooldownSeconds: Number(cooldownSeconds),
-        evaluationWindowSeconds: Number(windowSeconds),
-        documentation,
-        dependencies: [],
-      },
-      {
-        onSuccess: () => {
-          toast.success("Policy created");
-          setOpen(false);
-          setName("");
-          setSlug("");
-          setMetricSource("");
-          setExpression("");
-        },
-        onError: (mutationError) =>
-          toast.error(apiErrorMessage(mutationError, "Could not create the policy. Check the fields and try again.")),
-      },
-    );
+  // ── Actions on Effective Rules ──
+
+  const handleToggleOpt = async (item: EffectivePolicyItem) => {
+    if (!activeOrgId) return;
+    try {
+      if (item.status === "opted_out") {
+        // Opt back in / subscribe
+        await projectSubscriptionsApi.subscribe(activeOrgId, item.projectId, item.catalogKey);
+        toast.success(`Project ${item.projectName} subscribed to ${item.title}`);
+      } else {
+        // Opt out / disable
+        if (item.subscriptionId) {
+          await projectSubscriptionsApi.delete(activeOrgId, item.projectId, item.subscriptionId);
+        } else {
+          // Explicitly subscribe then disable
+          const sub = await projectSubscriptionsApi.subscribe(activeOrgId, item.projectId, item.catalogKey);
+          if (sub?.id) {
+            await projectSubscriptionsApi.delete(activeOrgId, item.projectId, sub.id);
+          }
+        }
+        toast.info(`Project ${item.projectName} opted out of ${item.title}`);
+      }
+      void queryClient.invalidateQueries({ queryKey: ["alerting"] });
+    } catch (err) {
+      toast.error(apiErrorMessage(err, "Failed to update project subscription"));
+    }
   };
 
-  const createButton = (
-    <UiButton size="lg" onClick={() => setOpen(true)}>
-      <Plus className="size-4" aria-hidden="true" />
-      Create policy
-    </UiButton>
-  );
+  const handleOpenTuneModal = (item: EffectivePolicyItem) => {
+    setSelectedEffectiveItem(item);
+    setModalOpen(true);
+  };
 
-  // ── policy sheet body (catalog and custom) ──
+  const handleSaveOverride = async (payload: {
+    subscriptionId: string;
+    override: {
+      threshold?: Record<string, unknown> | null;
+      cooldownSeconds?: number | null;
+      evaluationWindowSeconds?: number | null;
+      severity?: AlertSeverity | null;
+      channels?: string[] | null;
+      environment?: string | null;
+    };
+  }) => {
+    if (!activeOrgId || !selectedEffectiveItem) return;
+    setIsSavingOverride(true);
+    try {
+      const subId = selectedEffectiveItem.subscriptionId;
+      if (subId) {
+        await projectSubscriptionsApi.updateOverride(
+          activeOrgId,
+          selectedEffectiveItem.projectId,
+          subId,
+          payload.override,
+        );
+      } else {
+        await projectSubscriptionsApi.subscribe(
+          activeOrgId,
+          selectedEffectiveItem.projectId,
+          selectedEffectiveItem.catalogKey,
+          payload.override,
+        );
+      }
+      toast.success("Project override saved");
+      setModalOpen(false);
+      void queryClient.invalidateQueries({ queryKey: ["alerting"] });
+    } catch (err) {
+      toast.error(apiErrorMessage(err, "Could not save project override"));
+    } finally {
+      setIsSavingOverride(false);
+    }
+  };
 
-  let body: ReactNode;
-  if (loading) {
-    body = <SheetLoading rows={6} label="Loading alert policies" />;
-  } else if (loadFailed) {
-    body = (
+  const handleRemoveOverride = async (subscriptionId: string) => {
+    if (!activeOrgId || !selectedEffectiveItem) return;
+    setIsSavingOverride(true);
+    try {
+      if (subscriptionId) {
+        await projectSubscriptionsApi.updateOverride(
+          activeOrgId,
+          selectedEffectiveItem.projectId,
+          subscriptionId,
+          {},
+        );
+      }
+      toast.success("Reset to catalog defaults");
+      setModalOpen(false);
+      void queryClient.invalidateQueries({ queryKey: ["alerting"] });
+    } catch (err) {
+      toast.error(apiErrorMessage(err, "Could not reset override"));
+    } finally {
+      setIsSavingOverride(false);
+    }
+  };
+
+  const handleOpenSubscribeDialog = (catalogKey?: string, projectId?: string) => {
+    if (catalogKey) {
+      setSubscribeTargetCatalogKey(catalogKey);
+    } else if (policies.length > 0) {
+      setSubscribeTargetCatalogKey(policies[0].slug || policies[0].id);
+    }
+
+    if (projectId) {
+      setSubscribeTargetProjectId(projectId);
+    } else if (effectiveProject !== "all") {
+      setSubscribeTargetProjectId(effectiveProject);
+    } else if (effectiveProjects.length > 0) {
+      setSubscribeTargetProjectId(effectiveProjects[0].id);
+    }
+
+    setIsSubscribeOpen(true);
+  };
+
+  const handleConfirmSubscribe = async () => {
+    if (!activeOrgId || !subscribeTargetProjectId || !subscribeTargetCatalogKey) return;
+    setIsSubscribing(true);
+    try {
+      await projectSubscriptionsApi.subscribe(
+        activeOrgId,
+        subscribeTargetProjectId,
+        subscribeTargetCatalogKey,
+      );
+      const targetProject = effectiveProjects.find((p) => p.id === subscribeTargetProjectId);
+      const targetPolicy = policies.find((p) => (p.slug || p.id) === subscribeTargetCatalogKey);
+      toast.success(`Subscribed ${targetProject?.name || "project"} to ${targetPolicy?.name || subscribeTargetCatalogKey}`);
+      setIsSubscribeOpen(false);
+      void queryClient.invalidateQueries({ queryKey: ["alerting"] });
+    } catch (err) {
+      toast.error(apiErrorMessage(err, "Failed to subscribe project to rule"));
+    } finally {
+      setIsSubscribing(false);
+    }
+  };
+
+  const selectedSubscribePolicy = useMemo(() => {
+    return policies.find((p) => (p.slug || p.id) === subscribeTargetCatalogKey) ?? policies[0] ?? null;
+  }, [policies, subscribeTargetCatalogKey]);
+
+  // Convert selectedEffectiveItem into shape ProjectOverrideModal expects
+  const modalSubscription: ProjectSubscription | null = useMemo(() => {
+    if (!selectedEffectiveItem || !activeOrgId) return null;
+    return {
+      id: selectedEffectiveItem.subscriptionId || `synth-${selectedEffectiveItem.projectId}-${selectedEffectiveItem.catalogKey}`,
+      organizationId: activeOrgId,
+      projectId: selectedEffectiveItem.projectId,
+      policyId: selectedEffectiveItem.catalogKey,
+      catalogKey: selectedEffectiveItem.catalogKey,
+      state: selectedEffectiveItem.status === "opted_out" ? "disabled" : "subscribed",
+      override: selectedEffectiveItem.configOverrides
+        ? {
+            id: selectedEffectiveItem.subscriptionId || "",
+            subscriptionId: selectedEffectiveItem.subscriptionId || "",
+            projectId: selectedEffectiveItem.projectId,
+            policyId: selectedEffectiveItem.catalogKey,
+            threshold: selectedEffectiveItem.effectiveThreshold as unknown as ProjectOverride["threshold"],
+            cooldownSeconds: selectedEffectiveItem.effectiveCooldownSeconds,
+            evaluationWindowSeconds: selectedEffectiveItem.effectiveWindowSeconds,
+            severity: selectedEffectiveItem.effectiveSeverity,
+            channels: (selectedEffectiveItem.configOverrides.channels as string[]) || [],
+            environment: null,
+            createdAt: selectedEffectiveItem.updatedAt,
+            updatedAt: selectedEffectiveItem.updatedAt,
+          }
+        : null,
+      createdAt: selectedEffectiveItem.updatedAt,
+      updatedAt: selectedEffectiveItem.updatedAt,
+    };
+  }, [selectedEffectiveItem, activeOrgId]);
+
+  const modalPolicy: OrganizationAlertPolicy | null = useMemo(() => {
+    if (!selectedEffectiveItem || !activeOrgId) return null;
+    return {
+      id: selectedEffectiveItem.catalogId,
+      organizationId: activeOrgId,
+      version: 1,
+      slug: selectedEffectiveItem.catalogKey,
+      name: selectedEffectiveItem.title,
+      description: selectedEffectiveItem.title,
+      category: selectedEffectiveItem.category as OrganizationAlertPolicy["category"],
+      severity: selectedEffectiveItem.effectiveSeverity,
+      metricSource: selectedEffectiveItem.catalogKey,
+      expression: `${selectedEffectiveItem.catalogKey} ${selectedEffectiveItem.effectiveOperator} threshold`,
+      defaultThreshold: { value: selectedEffectiveItem.effectiveThreshold },
+      recoveryThreshold: {},
+      cooldownSeconds: selectedEffectiveItem.effectiveCooldownSeconds,
+      evaluationWindowSeconds: selectedEffectiveItem.effectiveWindowSeconds,
+      isSystem: true,
+      enabled: true,
+      createdAt: selectedEffectiveItem.updatedAt,
+      updatedAt: selectedEffectiveItem.updatedAt,
+    };
+  }, [selectedEffectiveItem, activeOrgId]);
+
+  // ── Catalog Body ──
+
+  let catalogBody: ReactNode;
+  if (catalogLoading && !policiesPage) {
+    catalogBody = <SheetLoading rows={6} label="Loading global alert catalog" />;
+  } else if (catalogError && !policiesPage) {
+    catalogBody = (
       <SheetError
-        title="Could not load alert policies"
-        message={apiErrorMessage(error, "The policy catalog is unavailable right now.")}
-        onRetry={() => void refetch()}
+        title="Could not load alert catalog"
+        message={apiErrorMessage(catalogError, "The global catalog is unavailable right now.")}
+        onRetry={() => void refetchCatalog()}
       />
     );
-  } else if (tabPolicies.length === 0) {
-    body =
-      activeTab === "custom" ? (
-        <SheetEmpty
-          title={partial ? "No custom policies on this page" : "No custom policies yet"}
-          description={
-            partial
-              ? "Custom policies may be on another page of the catalog. Use Previous and Next below, or create one."
-              : "Custom policies are the ones your organization defines: a metric source, a condition, and a threshold. Create one to alert on something the system policies don't cover."
-          }
-          action={createButton}
-        />
-      ) : (
-        <SheetEmpty
-          title="No policies in the catalog yet"
-          description="A policy names a metric source, the condition that breaches it, and how often it can alert. Create one to start."
-          action={createButton}
-        />
-      );
-  } else if (filteredPolicies.length === 0) {
-    body = (
+  } else if (policies.length === 0) {
+    catalogBody = (
       <SheetEmpty
-        title="No policies match"
-        description={
-          search.trim()
-            ? `Nothing on this page matches “${search.trim()}” with the current filters.`
-            : "No policy on this page matches the current category and severity filters."
-        }
+        title="No alert catalog policies found"
+        description="The platform global alert catalog is populated during deployment. Check your database connectivity."
+      />
+    );
+  } else if (filteredCatalogPolicies.length === 0) {
+    catalogBody = (
+      <SheetEmpty
+        title="No catalog policies match your filters"
+        description="Try searching for a different keyword or resetting your filters."
         action={
-          hasFilters ? (
-            <UiButton variant="outline" size="lg" onClick={clearFilters}>
-              Clear filters
-            </UiButton>
-          ) : undefined
+          <UiButton
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setCatalogSearch("");
+              setCatalogCategory("all");
+              setCatalogSeverity("all");
+            }}
+          >
+            Clear filters
+          </UiButton>
         }
       />
     );
   } else {
-    body = (
-      <SheetTable
-        columns={COLUMNS}
-        caption={activeTab === "custom" ? "Custom alert policies" : "Alert policy catalog"}
-        minWidth={520}
-      >
-        {filteredPolicies.map((policy) => {
-          const to = policyPath(policy.id);
-          const thresholdValue = formatPolicyThreshold(policy.defaultThreshold);
+    catalogBody = (
+      <SheetTable columns={CATALOG_COLUMNS} caption="Global alert catalog" className="[&_table]:table-fixed">
+        {filteredCatalogPolicies.map((policy) => {
+          const thresholdSpec = formatPolicyThreshold(policy.defaultThreshold);
           const windowValue = formatSeconds(policy.evaluationWindowSeconds);
           const cooldownValue = formatSeconds(policy.cooldownSeconds);
-          const condition = policy.expression || policy.metricSource;
+
           return (
-            <SheetRow key={policy.id} onActivate={() => navigate(to)}>
-              <SheetCell className="w-full max-w-0">
+            <SheetRow
+              key={policy.id}
+              onActivate={() => handleOpenDetailDialog(policy.slug || policy.id)}
+            >
+              <SheetCell className="min-w-0 max-w-0">
                 <RowTitle
-                  title={policy.name}
-                  to={to}
-                  badges={policy.isSystem ? <Pill>System</Pill> : undefined}
-                  subtitle={
-                    condition ? (
-                      <span title={condition}>{condition}</span>
-                    ) : (
-                      <span className="font-[family-name:var(--sans)]">No metric source</span>
-                    )
+                  title={
+                    <span className="truncate font-medium text-[var(--text)] transition-colors hover:text-white" title={policy.name}>
+                      {policy.name}
+                    </span>
                   }
-                  subtitleMono
+                  subtitle={policy.description ? <span title={policy.description}>{policy.description}</span> : undefined}
                 />
               </SheetCell>
               <SheetCell className={HIDE_BELOW_MD}>
-                <Pill>{labelize(policy.category || "general")}</Pill>
+                <span className="truncate text-[12px] text-[var(--text2)]">{labelize(policy.category)}</span>
               </SheetCell>
-              <SheetCell>
+              <SheetCell className={HIDE_BELOW_SM}>
                 <SeverityBadge severity={policy.severity} />
               </SheetCell>
               <SheetCell className={HIDE_BELOW_LG}>
-                {thresholdValue === null ? (
+                {thresholdSpec === null ? (
                   <NotSet />
-                ) : thresholdValue.mono ? (
-                  <MonoValue>{thresholdValue.text}</MonoValue>
+                ) : thresholdSpec.mono ? (
+                  <MonoValue>{thresholdSpec.text}</MonoValue>
                 ) : (
-                  <span className="text-[12px] text-[var(--text2)]">{thresholdValue.text}</span>
+                  <span className="truncate text-[12px] text-[var(--text2)]">{thresholdSpec.text}</span>
                 )}
               </SheetCell>
               <SheetCell className={HIDE_BELOW_XL}>
                 {windowValue === null ? <NotSet /> : <MonoValue>{windowValue}</MonoValue>}
               </SheetCell>
-              <SheetCell className={HIDE_BELOW_LG}>
+              <SheetCell className={HIDE_BELOW_XL}>
                 {cooldownValue === null ? <NotSet /> : <MonoValue>{cooldownValue}</MonoValue>}
               </SheetCell>
-              <SheetCell>
+              <SheetCell className={HIDE_BELOW_MD}>
                 <EnabledPill enabled={policy.enabled !== false} />
+              </SheetCell>
+              <SheetCell className="text-right">
+                <UiButton
+                  variant="outline"
+                  size="xs"
+                  className="h-7 text-[11.5px] px-2.5 font-medium whitespace-nowrap"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleOpenSubscribeDialog(policy.slug || policy.id);
+                  }}
+                  aria-label={`Subscribe to ${policy.name}`}
+                >
+                  <Plus className="size-3 mr-1 shrink-0" aria-hidden="true" />
+                  Subscribe
+                </UiButton>
               </SheetCell>
             </SheetRow>
           );
@@ -390,262 +635,380 @@ export default function AlertRulesPage() {
     );
   }
 
-  const rangeStart = page * PAGE_SIZE + 1;
-  const rangeEnd = Math.min(page * PAGE_SIZE + (policies.length || PAGE_SIZE), totalPolicies);
+  // ── Effective Body ──
 
-  const footer =
-    paged && !loadFailed ? (
-      <>
-        <span>
-          Showing{" "}
-          <span className="font-[family-name:var(--mono)] tabular-nums">
-            {formatNumber(rangeStart)}–{formatNumber(rangeEnd)}
-          </span>{" "}
-          of <span className="font-[family-name:var(--mono)] tabular-nums">{formatNumber(totalPolicies)}</span>.
-          Search and filters apply to this page.
-        </span>
-        <div className="flex items-center gap-2">
-          <UiButton
-            variant="outline"
-            size="sm"
-            aria-label="Previous page"
-            onClick={() => setPage((current) => Math.max(0, current - 1))}
-            disabled={page === 0}
-          >
-            <ChevronLeft className="size-3.5" aria-hidden="true" />
-            Previous
-          </UiButton>
-          <UiButton
-            variant="outline"
-            size="sm"
-            aria-label="Next page"
-            onClick={() => setPage((current) => current + 1)}
-            disabled={(page + 1) * PAGE_SIZE >= totalPolicies}
-          >
-            Next
-            <ChevronRight className="size-3.5" aria-hidden="true" />
-          </UiButton>
-        </div>
-      </>
-    ) : undefined;
+  let effectiveBody: ReactNode;
+  if (effectiveLoading && !effectiveData) {
+    effectiveBody = <SheetLoading rows={8} label="Resolving effective project policies" />;
+  } else if (effectiveError && !effectiveData) {
+    effectiveBody = (
+      <SheetError
+        title="Could not resolve effective policies"
+        message={apiErrorMessage(effectiveError, "The effective policies endpoint is unavailable right now.")}
+        onRetry={() => void refetchEffective()}
+      />
+    );
+  } else if (effectiveItems.length === 0) {
+    const isFiltered =
+      (Boolean(effectiveProject) && effectiveProject !== "all") ||
+      (Boolean(effectiveStatus) && effectiveStatus !== "all") ||
+      effectiveSearch.trim() !== "";
+    effectiveBody = (
+      <SheetEmpty
+        title={isFiltered ? "No effective alert rules match your filters" : "No subscribed alert rules for this project"}
+        description={
+          isFiltered
+            ? "Try changing your project, status filter, or clearing your search query."
+            : "This project has not subscribed to any alert rules yet. Browse the Global Catalog tab or click below to activate rules for this project."
+        }
+        action={
+          isFiltered ? (
+            <UiButton
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setEffectiveProject("all");
+                setEffectiveStatus("all");
+                setEffectiveSearch("");
+              }}
+            >
+              Reset filters
+            </UiButton>
+          ) : (
+            <div className="min-w-0 flex items-center gap-2">
+              <UiButton
+                variant="default"
+                size="sm"
+                onClick={() => handleOpenSubscribeDialog()}
+              >
+                <Plus className="size-3.5 mr-1" />
+                Subscribe Project to Rule
+              </UiButton>
+              <UiButton
+                variant="outline"
+                size="sm"
+                onClick={() => setActiveTab("catalog")}
+              >
+                Browse Global Catalog
+              </UiButton>
+            </div>
+          )
+        }
+      />
+    );
+  } else {
+    effectiveBody = (
+      <SheetTable columns={EFFECTIVE_COLUMNS} caption="Effective alert rules by project" className="[&_table]:table-fixed">
+        {effectiveItems.map((item) => {
+          const isOptedOut = item.status === "opted_out";
+          const isOverridden = item.status === "overridden";
+
+          return (
+            <SheetRow
+              key={`${item.projectId}-${item.catalogKey}`}
+              onActivate={() => handleOpenDetailDialog(item.catalogKey)}
+            >
+              {/* Rule & Key */}
+              <SheetCell className="min-w-0 max-w-0">
+                <div className="flex min-w-0 flex-col gap-0.5">
+                  <span className="truncate text-[13px] font-medium text-[var(--text)] transition-colors hover:text-white" title={item.title}>
+                    {item.title}
+                  </span>
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <span className="truncate font-[family-name:var(--mono)] text-[11px] text-[var(--text3)]">
+                      {item.catalogKey}
+                    </span>
+                    <Pill>{labelize(item.category)}</Pill>
+                  </div>
+                </div>
+              </SheetCell>
+
+              {/* Project */}
+              <SheetCell className={HIDE_BELOW_MD}>
+                <div className="min-w-0 flex flex-col">
+                  <span className="text-[12.5px] font-medium text-[var(--text2)]">{item.projectName}</span>
+                  <span className="font-[family-name:var(--mono)] text-[11px] text-[var(--text3)]">
+                    {item.projectSlug}
+                  </span>
+                </div>
+              </SheetCell>
+
+              {/* Status Badge */}
+              <SheetCell>
+                {item.status === "using" && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--green-bg)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--green)]">
+                    <CheckCircle2 className="size-3" />
+                    Using
+                  </span>
+                )}
+                {isOverridden && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--violet-bg)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--violet)]">
+                    <Sliders className="size-3" />
+                    Overridden
+                  </span>
+                )}
+                {isOptedOut && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg2)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--text3)]">
+                    <Ban className="size-3" />
+                    Opted Out
+                  </span>
+                )}
+              </SheetCell>
+
+              {/* Severity */}
+              <SheetCell className={HIDE_BELOW_SM}>
+                <SeverityBadge severity={item.effectiveSeverity} />
+              </SheetCell>
+
+              {/* Effective Threshold */}
+              <SheetCell className={HIDE_BELOW_LG}>
+                <div className="min-w-0 flex items-center gap-1.5">
+                  <span className="font-[family-name:var(--mono)] text-[12px] font-medium text-[var(--text2)]">
+                    {item.effectiveOperator} {item.effectiveThreshold != null ? item.effectiveThreshold : "Default"}
+                  </span>
+                  {isOverridden && (
+                    <span className="rounded bg-[var(--violet-bg)] px-1 py-0.5 text-[10px] font-semibold uppercase text-[var(--violet)]">
+                      Tuned
+                    </span>
+                  )}
+                </div>
+              </SheetCell>
+
+              {/* Timing */}
+              <SheetCell className={HIDE_BELOW_XL}>
+                <span className="font-[family-name:var(--mono)] text-[12px] tabular-nums text-[var(--text2)]">
+                  {formatSeconds(item.effectiveWindowSeconds)} · {formatSeconds(item.effectiveCooldownSeconds)}
+                </span>
+              </SheetCell>
+
+              {/* Actions */}
+              <SheetCell className="text-right">
+                <div className="min-w-0 flex items-center justify-end gap-1.5">
+                  <UiButton
+                    variant={isOptedOut ? "default" : "outline"}
+                    size="sm"
+                    className="h-7 text-[11.5px]"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void handleToggleOpt(item);
+                    }}
+                  >
+                    {isOptedOut ? "Opt In" : "Opt Out"}
+                  </UiButton>
+                  <UiButton
+                    variant="outline"
+                    size="sm"
+                    className="h-7 text-[11.5px]"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleOpenTuneModal(item);
+                    }}
+                  >
+                    <Sliders className="size-3 mr-1" />
+                    Tune
+                  </UiButton>
+                </div>
+              </SheetCell>
+            </SheetRow>
+          );
+        })}
+      </SheetTable>
+    );
+  }
 
   return (
     <WorkspacePage>
       <ProjectPageHeader
-        title="Alert rules"
-        description="Every organization alert policy, with the metric it evaluates, its severity, and how often it can alert. Open a policy to manage thresholds, triggers, and project subscriptions."
-        actions={createButton}
+        title="Alert Catalog & Effective Rules"
+        description="Global alert catalog provided by the platform. Organizations cannot author custom conditions; projects subscribe to catalog rules and tune thresholds within bounded limits."
       />
 
-      {!loadFailed && <Readouts cells={readouts} loading={loading} label="Policy summary" />}
+      <Readouts cells={readouts} loading={catalogLoading && effectiveLoading} label="Catalog & Effective summary" />
 
-      <PageTabs tabs={tabs} value={activeTab} onChange={setActiveTab} label="Policy views" idBase={TABS_ID} />
+      <PageTabs tabs={tabs} value={activeTab} onChange={setActiveTab} label="Alert views" idBase={TABS_ID} />
 
       <div {...pageTabPanelProps(TABS_ID, activeTab)}>
-        {activeTab === "effective" ? (
-          <Sheet label="Effective policies">
-            <SheetEmpty
-              title="Effective policies live on each project"
-              description="Effective policies are the merged rules generated when a project subscribes to an organization alert policy or applies project-level overrides. This page lists the organization catalog only; subscribe a project and set its overrides from that project's Alert rules tab."
-              action={
-                <UiButton variant="outline" size="lg" onClick={() => setActiveTab("catalog")}>
-                  Browse the catalog
-                </UiButton>
-              }
-            />
-          </Sheet>
-        ) : (
+        {activeTab === "catalog" ? (
           <Sheet
-            label={activeTab === "custom" ? "Custom policies" : "Policy catalog"}
+            label="Global Alert Catalog"
             toolbar={
               <>
                 <SearchField
-                  value={search}
-                  onChange={setSearch}
-                  placeholder="Search by name, slug, or description"
-                  label="Search policies"
+                  value={catalogSearch}
+                  onChange={setCatalogSearch}
+                  placeholder="Search catalog by name, slug, or description"
+                  label="Search catalog"
                 />
-                <FilterSelect label="Category" value={category} onChange={setCategory} options={CATEGORY_FILTER_OPTIONS} />
+                <FilterSelect
+                  label="Category"
+                  value={catalogCategory}
+                  onChange={setCatalogCategory}
+                  options={categoryFilterOptions}
+                />
                 <FilterSelect
                   label="Severity"
-                  value={severityFilter}
-                  onChange={setSeverityFilter}
+                  value={catalogSeverity}
+                  onChange={setCatalogSeverity}
                   options={SEVERITY_FILTER_OPTIONS}
                 />
                 <FilterSelect
                   label="Sort"
-                  value={sortBy}
-                  onChange={(next) => setSortBy(next as SortOption)}
+                  value={catalogSortBy}
+                  onChange={(next) => setCatalogSortBy(next as SortOption)}
                   options={SORT_OPTIONS}
                 />
-                {!loading && !loadFailed && (
+                {!catalogLoading && !catalogError && (
                   <ToolbarCount>
-                    {formatNumber(filteredPolicies.length)} {filteredPolicies.length === 1 ? "policy" : "policies"}
-                    {paged ? " on this page" : ""}
+                    {formatNumber(filteredCatalogPolicies.length)}{" "}
+                    {filteredCatalogPolicies.length === 1 ? "catalog policy" : "catalog policies"}
                   </ToolbarCount>
                 )}
               </>
             }
-            footer={footer}
           >
-            {body}
+            {catalogBody}
+          </Sheet>
+        ) : (
+          <Sheet
+            label="Effective Project Rules"
+            toolbar={
+              <>
+                <SearchField
+                  value={effectiveSearch}
+                  onChange={setEffectiveSearch}
+                  placeholder="Search rules, catalog keys, or projects..."
+                  label="Search effective rules"
+                />
+                <FilterSelect
+                  label="Project"
+                  value={effectiveProject}
+                  onChange={setEffectiveProject}
+                  options={projectFilterOptions}
+                />
+                <FilterSelect
+                  label="Status"
+                  value={effectiveStatus}
+                  onChange={setEffectiveStatus}
+                  options={STATUS_FILTER_OPTIONS}
+                />
+                {!effectiveLoading && !effectiveError && (
+                  <ToolbarCount>
+                    {formatNumber(effectiveItems.length)}{" "}
+                    {effectiveItems.length === 1 ? "effective rule" : "effective rules"}
+                  </ToolbarCount>
+                )}
+                <UiButton
+                  variant="default"
+                  size="sm"
+                  className="ml-auto h-8 text-[12px] font-medium"
+                  onClick={() => handleOpenSubscribeDialog()}
+                >
+                  <Plus className="size-3.5 mr-1" />
+                  Subscribe Rule
+                </UiButton>
+              </>
+            }
+          >
+            {effectiveBody}
           </Sheet>
         )}
       </div>
 
-      <FormDialog
-        open={open}
-        onOpenChange={setOpen}
-        title="Create organization policy"
-        description="Name the metric to evaluate, the condition that breaches it, and how often it can alert."
-        submitLabel={create.isPending ? "Creating policy" : "Create policy"}
-        pending={create.isPending}
-        onSubmit={handleCreate}
-        width="sm:max-w-[680px]"
-      >
-        <div className="grid gap-4 sm:grid-cols-2">
-          <DialogField label="Name" name="policy-name" required>
-            <input
-              id="policy-name"
-              name="policy-name"
-              required
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                setSlug(toSlug(e.target.value));
-              }}
-              placeholder="High API latency p99"
-              className={fieldInputClass}
-            />
-          </DialogField>
+      {/* Project Override / Tuning Modal */}
+      <ProjectOverrideModal
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+        subscription={modalSubscription}
+        policy={modalPolicy}
+        isSaving={isSavingOverride}
+        onSave={handleSaveOverride}
+        onRemoveOverride={handleRemoveOverride}
+      />
 
-          <DialogField label="Slug" name="policy-slug" hint="Filled in from the name. You can edit it." required>
-            <input
-              id="policy-slug"
-              name="policy-slug"
-              required
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-              placeholder="high_api_latency_p99"
-              className={fieldMonoClass}
-            />
-          </DialogField>
-        </div>
+      {/* Subscribe Project to Catalog Rule Dialog */}
+      <Dialog open={isSubscribeOpen} onOpenChange={setIsSubscribeOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Subscribe Project to Alert Rule</DialogTitle>
+            <DialogDescription>
+              Activate an alert rule from the platform global catalog for a project. The rule will start evaluating in real time.
+            </DialogDescription>
+          </DialogHeader>
 
-        <div className="grid gap-4 sm:grid-cols-3">
-          <DialogField label="Category" name="policy-category">
-            <select
-              id="policy-category"
-              name="policy-category"
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className={fieldInputClass}
+          <div className="min-w-0 flex flex-col gap-4 py-2">
+            <div className="min-w-0 flex flex-col gap-1.5">
+              <label className="text-[12px] font-medium text-[var(--text2)]">Target Project</label>
+              <select
+                className="h-11 w-full rounded-[var(--radius-sm)] border border-[var(--border2)] bg-[var(--bg2)] px-3 text-[13px] text-[var(--text)] outline-none focus:border-[var(--focus)]"
+                value={subscribeTargetProjectId}
+                onChange={(e) => setSubscribeTargetProjectId(e.target.value)}
+              >
+                {effectiveProjects.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} ({p.slug})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="min-w-0 flex flex-col gap-1.5">
+              <label className="text-[12px] font-medium text-[var(--text2)]">Catalog Alert Rule</label>
+              <select
+                className="h-11 w-full rounded-[var(--radius-sm)] border border-[var(--border2)] bg-[var(--bg2)] px-3 text-[13px] text-[var(--text)] outline-none focus:border-[var(--focus)]"
+                value={subscribeTargetCatalogKey}
+                onChange={(e) => setSubscribeTargetCatalogKey(e.target.value)}
+              >
+                {policies.map((p) => (
+                  <option key={p.slug || p.id} value={p.slug || p.id}>
+                    {p.name} [{labelize(p.category)}]
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {selectedSubscribePolicy && (
+              <div className="min-w-0 flex flex-col gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg2)]/50 p-3">
+                <div className="min-w-0 flex items-center justify-between">
+                  <span className="text-[12px] font-medium text-[var(--text)]">{selectedSubscribePolicy.name}</span>
+                  <SeverityBadge severity={selectedSubscribePolicy.severity} />
+                </div>
+                <p className="text-[12px] text-[var(--text3)] leading-relaxed">
+                  {selectedSubscribePolicy.description}
+                </p>
+                <div className="min-w-0 flex items-center gap-3 pt-1 text-[11px] font-[family-name:var(--mono)] text-[var(--text3)]">
+                  <span>Category: {labelize(selectedSubscribePolicy.category)}</span>
+                  <span>Cooldown: {formatSeconds(selectedSubscribePolicy.cooldownSeconds)}</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <DialogFooter>
+            <UiButton variant="outline" size="sm" onClick={() => setIsSubscribeOpen(false)}>
+              Cancel
+            </UiButton>
+            <UiButton
+              variant="default"
+              size="sm"
+              disabled={isSubscribing || !subscribeTargetProjectId || !subscribeTargetCatalogKey}
+              onClick={() => void handleConfirmSubscribe()}
             >
-              {POLICY_CATEGORIES.map((item) => (
-                <option key={item.value} value={item.value}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
-          </DialogField>
+              {isSubscribing ? "Subscribing..." : "Subscribe Project"}
+            </UiButton>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
-          <DialogField label="Severity" name="policy-severity">
-            <select
-              id="policy-severity"
-              name="policy-severity"
-              value={severity}
-              onChange={(e) => setSeverity(e.target.value as AlertSeverity)}
-              className={fieldInputClass}
-            >
-              {ALERT_SEVERITIES.map((sev) => (
-                <option key={sev} value={sev}>
-                  {labelize(sev)}
-                </option>
-              ))}
-            </select>
-          </DialogField>
-
-          <DialogField label="Metric source" name="policy-metric" required>
-            <input
-              id="policy-metric"
-              name="policy-metric"
-              required
-              value={metricSource}
-              onChange={(e) => setMetricSource(e.target.value)}
-              placeholder="http.request.duration"
-              className={fieldMonoClass}
-            />
-          </DialogField>
-        </div>
-
-        <DialogField label="Condition expression" name="policy-expression" required>
-          <input
-            id="policy-expression"
-            name="policy-expression"
-            required
-            value={expression}
-            onChange={(e) => setExpression(e.target.value)}
-            placeholder="p99(http.request.duration) > 500ms for 5m"
-            className={fieldMonoClass}
-          />
-        </DialogField>
-
-        <div className="grid gap-4 sm:grid-cols-3">
-          <DialogField label="Threshold" name="policy-threshold">
-            <input
-              id="policy-threshold"
-              name="policy-threshold"
-              value={threshold}
-              onChange={(e) => setThreshold(e.target.value)}
-              type="number"
-              placeholder="500"
-              className={fieldMonoClass}
-            />
-          </DialogField>
-
-          <DialogField label="Cooldown (seconds)" name="policy-cooldown">
-            <input
-              id="policy-cooldown"
-              name="policy-cooldown"
-              value={cooldownSeconds}
-              onChange={(e) => setCooldownSeconds(e.target.value)}
-              type="number"
-              min="0"
-              placeholder="900"
-              className={fieldMonoClass}
-            />
-          </DialogField>
-
-          <DialogField label="Evaluation window (seconds)" name="policy-window">
-            <input
-              id="policy-window"
-              name="policy-window"
-              value={windowSeconds}
-              onChange={(e) => setWindowSeconds(e.target.value)}
-              type="number"
-              min="1"
-              placeholder="300"
-              className={fieldMonoClass}
-            />
-          </DialogField>
-        </div>
-
-        <DialogField
-          label="Documentation"
-          name="policy-documentation"
-          hint="Also used as the description. Left empty, the description names the metric source."
-        >
-          <textarea
-            id="policy-documentation"
-            name="policy-documentation"
-            value={documentation}
-            onChange={(e) => setDocumentation(e.target.value)}
-            rows={3}
-            placeholder="What this rule catches, how to remediate, and runbook links"
-            className={fieldTextareaClass}
-          />
-        </DialogField>
-      </FormDialog>
+      {/* Alert Catalog Detail Read-Only Inspection Dialog */}
+      <AlertCatalogDetailDialog
+        open={Boolean(selectedDetailPolicyId)}
+        onOpenChange={(open) => {
+          if (!open) handleCloseDetailDialog();
+        }}
+        policyId={selectedDetailPolicyId}
+        initialPolicy={selectedDetailPolicy}
+        onSubscribe={(key) => handleOpenSubscribeDialog(key)}
+      />
     </WorkspacePage>
   );
 }

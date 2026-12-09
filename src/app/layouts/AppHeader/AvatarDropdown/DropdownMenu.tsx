@@ -1,3 +1,4 @@
+import type { AccountOverview } from "@/modules/auth/api/account.api";
 import { useEffect, useMemo, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useLocation, useNavigation, Link } from 'react-router';
@@ -53,8 +54,8 @@ function AccountMenuContent({
     staleTime: 60_000,
   });
 
-  const overview = ((rawOverview as any)?.data && (rawOverview as any)?.user === undefined
-    ? (rawOverview as any).data
+  const overview = ((rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)?.data && (rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)?.user === undefined
+    ? (rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)!.data
     : rawOverview);
 
   const mfaEnabled = overview?.mfa_summary?.enabled ?? false;
@@ -104,7 +105,7 @@ function AccountMenuContent({
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
               <span className="truncate text-[13px] font-semibold text-[var(--text)]">
-                {displayName || 'Sentinel Member'}
+                {displayName || 'LynkTrace Member'}
               </span>
               <span className="inline-flex items-center text-[var(--green)]" title="Verified Account">
                 <CheckCircle2 className="size-3 shrink-0" />
@@ -166,7 +167,7 @@ function AccountMenuContent({
       {/* Sign Out Button */}
       <button
         type="button"
-        title="Sign out of Sentinel"
+        title="Sign out of LynkTrace"
         aria-label="Sign out"
         data-avatar-menu-item="true"
         disabled={logout.isPending}

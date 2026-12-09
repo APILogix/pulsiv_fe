@@ -1,3 +1,4 @@
+import { queryClient } from '@/lib/query-client';
 import { apiClient } from '@/infrastructure/api-client/axios';
 import { errorStatus, isNetworkFailure } from '@/infrastructure/api-client/api-error';
 import { tokenService } from '@/modules/auth/services/token.service';
@@ -49,10 +50,10 @@ export class BootstrapService {
 
     inFlightPromise = (async () => {
       try {
-        let response: any;
+        let response: { data: BootstrapData | { success: boolean; data: BootstrapData } };
         try {
           response = await apiClient.get('/me/bootstrap', { headers });
-        } catch (err: any) {
+        } catch (err) {
           // If /me/bootstrap is not deployed, synthesize bootstrap state from organizations
           if (errorStatus(err) === 404) {
             const orgsRes = await orgApi.listOrganizations({ limit: 100 }).catch(() => ({ data: [] }));
@@ -65,7 +66,7 @@ export class BootstrapService {
                 id: o.id,
                 name: o.name,
                 slug: o.slug,
-                role: (o as any).role ?? 'member',
+                role: o.role ?? 'member',
                 isCurrent: o.id === (activeOrg?.id ?? null),
               })),
               projects: [],
@@ -84,13 +85,16 @@ export class BootstrapService {
           }
         }
 
-        const data: BootstrapData = response.data?.data ?? response.data;
+        const data = ((response.data as { data?: BootstrapData })?.data ?? response.data) as BootstrapData;
         if (!data || typeof data !== 'object') {
           throw new Error('Invalid bootstrap response received from backend');
         }
 
         // Atomically replace Zustand bootstrap store
         useBootstrapStore.getState().setBootstrap(data);
+        if (Array.isArray(data.organizations) && data.organizations.length > 0) {
+          queryClient.setQueryData(['organizations', 'list'], { data: data.organizations });
+        }
 
         // Sync tokenService & useOrgStore with authoritative backend state
         if (data.currentOrganizationId) {
@@ -128,11 +132,11 @@ export class BootstrapService {
         }
 
         return data;
-      } catch (error: any) {
+      } catch (error) {
         // ApiError-aware: the old `!error.response` check was true for every
         // failure, so 401/403/500 were all treated as "offline".
         const isNetworkError = isNetworkFailure(error);
-        const errorMessage = error?.message || 'Failed to fetch application bootstrap';
+        const errorMessage = (error as Error | undefined)?.message || 'Failed to fetch application bootstrap';
 
         if (isNetworkError && store.bootstrap) {
           // Retain cached UI snapshot during transient network loss

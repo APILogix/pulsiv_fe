@@ -17,7 +17,7 @@ export default function EmailVerificationStatusPage() {
   const verified = Boolean(status?.verified ?? status?.email_verified ?? user?.email_verified);
 
   return (
-    <div className="flex max-w-[800px] flex-col gap-6">
+    <div className="min-w-0 flex max-w-[800px] flex-col gap-6">
       <div>
         <h1 className="text-xl font-semibold text-[var(--text)]">Email verification</h1>
         <p className="mt-1 text-sm text-[var(--text2)]">Manage the verification status of your account email.</p>
@@ -25,7 +25,7 @@ export default function EmailVerificationStatusPage() {
       <Card className="border-[var(--border)] bg-[var(--bg1)]">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-[var(--text)]">
-            {verified ? <CheckCircle2 className="text-emerald-400" size={18} /> : <MailCheck className="text-amber-400" size={18} />}
+            {verified ? <CheckCircle2 className="text-[var(--green)]" size={18} /> : <MailCheck className="text-[var(--amber)]" size={18} />}
             {isLoading ? 'Checking status…' : verified ? 'Email verified' : 'Email verification required'}
           </CardTitle>
         </CardHeader>

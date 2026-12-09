@@ -46,7 +46,7 @@ export function RolloutStrategyPanel({ environmentName }: RolloutStrategyPanelPr
       title="Rollout strategy"
       description={`How a published revision reaches the SDK instances in ${environmentName}.`}
     >
-      <div className="flex flex-col gap-5">
+      <div className="min-w-0 flex flex-col gap-5">
         <Notice tone="neutral" title="Preview">
           Rollout strategies aren't connected to publishing yet. Today every published revision reaches all SDK
           instances on their next config refresh.
@@ -54,7 +54,7 @@ export function RolloutStrategyPanel({ environmentName }: RolloutStrategyPanelPr
 
         <fieldset disabled className="flex flex-col gap-5">
           <legend className="sr-only">Rollout strategy</legend>
-          <div className="flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)]">
+          <div className="min-w-0 flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)]">
             {STRATEGIES.map((option) => {
               const selected = strategy === option.value;
               return (
@@ -87,8 +87,8 @@ export function RolloutStrategyPanel({ environmentName }: RolloutStrategyPanelPr
           </div>
 
           {strategy !== "full" && (
-            <div className="flex flex-col gap-2 opacity-70">
-              <div className="flex items-baseline justify-between gap-3">
+            <div className="min-w-0 flex flex-col gap-2 opacity-70">
+              <div className="min-w-0 flex items-baseline justify-between gap-3">
                 <label htmlFor={percentageId} className="text-[13px] font-medium text-[var(--text2)]">
                   Target share of instances
                 </label>

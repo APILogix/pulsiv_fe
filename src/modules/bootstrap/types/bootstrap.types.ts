@@ -11,6 +11,7 @@ export interface BootstrapOrganization {
 }
 
 export interface BootstrapProject {
+  publicId?: string;
   id: string;
   name: string;
   slug: string;

@@ -34,7 +34,6 @@ const SIGNALS: SignalDef[] = [
   { key: 'events', label: 'Events', tooltip: 'Percentage of custom business events tracked.', impact: 'Affects conversion funnels and product analytics.' },
   { key: 'messages', label: 'Messages', tooltip: 'Percentage of message queue telemetry retained.', impact: 'Controls broker and queue observability.' },
   { key: 'profiles', label: 'Profiles', tooltip: 'Percentage of requests that trigger CPU and memory profiles.', impact: 'Profiling adds process overhead. Keep at or below 20% in production.' },
-  { key: 'replays', label: 'Session replays', tooltip: 'Percentage of user sessions recorded.', impact: 'High data transfer. Recommended: 10–25%.' },
   { key: 'crons', label: 'Cron check-ins', tooltip: 'Percentage of scheduled job executions tracked.', impact: 'Keep at 100% to avoid false missed check-in alerts.' },
 ];
 
@@ -63,7 +62,7 @@ function RateControl({
   invalid?: boolean;
 }) {
   return (
-    <div className="flex shrink-0 items-center gap-3">
+    <div className="min-w-0 flex shrink-0 items-center gap-3">
       <input
         type="range"
         min={0}
@@ -116,9 +115,9 @@ function SignalRow({
   note?: string;
 }) {
   return (
-    <div className="flex flex-col gap-3 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <div className="min-w-0 flex flex-col gap-3 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+        <div className="min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-1">
           <span className="text-[13px] font-medium text-[var(--text)]">{signal.label}</span>
           <FieldTooltip label={signal.label} definition={signal.tooltip} />
           {note && <span className="text-[12px] text-[var(--text3)]">· {note}</span>}
@@ -171,7 +170,7 @@ export function SamplingTab({ sampling, onChange, errors }: SamplingTabProps) {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <SectionBanner
         title="Sampling"
         definition="Change sampling rates without restarting services, to control network egress and ingestion cost."
@@ -217,7 +216,7 @@ export function SamplingTab({ sampling, onChange, errors }: SamplingTabProps) {
           <label htmlFor={routeInputId} className="text-[13px] font-medium text-[var(--text2)]">
             Route path
           </label>
-          <div className="flex gap-2">
+          <div className="min-w-0 flex gap-2">
             <input
               id={routeInputId}
               type="text"
@@ -249,7 +248,7 @@ export function SamplingTab({ sampling, onChange, errors }: SamplingTabProps) {
           <div className="divide-y divide-[var(--border)]">
             {routeEntries.map(([routePath, signals]) => (
               <section key={routePath} aria-label={`Override for ${routePath}`}>
-                <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg2)]/40 px-5 py-2">
+                <div className="min-w-0 flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg2)]/40 px-5 py-2">
                   <code className="min-w-0 truncate font-[family-name:var(--mono)] text-[12.5px] text-[var(--text)]">{routePath}</code>
                   <UiButton
                     variant="ghost"

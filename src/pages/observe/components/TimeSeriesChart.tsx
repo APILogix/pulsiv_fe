@@ -86,8 +86,8 @@ export function TimeSeriesChart({
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <div className="flex min-h-[18px] flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[12px]">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <div className="min-w-0 flex min-h-[18px] flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[12px]">
+        <div className="min-w-0 flex flex-wrap items-center gap-x-4 gap-y-1">
           {series.map((s) => {
             const reading = readings.find((r) => r.s === s)?.p;
             return (
@@ -110,8 +110,8 @@ export function TimeSeriesChart({
         </span>
       </div>
 
-      <div className="flex gap-2">
-        <div className="flex w-12 shrink-0 flex-col justify-between py-0.5 text-right font-[family-name:var(--mono)] text-[11px] tabular-nums text-[var(--text3)]" style={{ height }}>
+      <div className="min-w-0 flex gap-2">
+        <div className="min-w-0 flex w-12 shrink-0 flex-col justify-between py-0.5 text-right font-[family-name:var(--mono)] text-[11px] tabular-nums text-[var(--text3)]" style={{ height }}>
           <span>{empty || loading ? "" : format(top)}</span>
           <span>{empty || loading ? "" : format(top / 2)}</span>
           <span>{empty || loading ? "" : format(0)}</span>
@@ -162,7 +162,7 @@ export function TimeSeriesChart({
         </div>
       </div>
 
-      <div className="ml-14 flex justify-between font-[family-name:var(--mono)] text-[11px] tabular-nums text-[var(--text3)]">
+      <div className="min-w-0 ml-14 flex justify-between font-[family-name:var(--mono)] text-[11px] tabular-nums text-[var(--text3)]">
         <span>{tick(from, span)}</span>
         <span className="hidden sm:inline">{tick(from + span / 2, span)}</span>
         <span>{tick(to, span)}</span>

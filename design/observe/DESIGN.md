@@ -1,5 +1,7 @@
 # Observe
 
+> Current foundation: [Light/Dark/System contract](../DESIGN.md), Public Sans UI, semantic foreground/fill pairs, 44px controls and bounded transform/opacity motion. This approved contract supersedes historical Mono, zinc-only, Inter or decorative-motion instructions below; existing data sources and domain actions remain intact.
+
 Mode: Operate. Every page under the Observe sidebar group (`/observability/*`): the signal explorers (requests, errors, error groups, traces, logs, replays, crons), the performance pages (latency, metrics, runtime metrics, profiling, event loop, GC), and every detail-by-id page. The overview at `/observability` also follows [dashboards/DESIGN.md](../dashboards/DESIGN.md).
 
 ## Direction contract
@@ -19,7 +21,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 ## Primitives
 
 - Signal sheet (`SignalSheet`): readout cells (12px `--text2` sentence-case label, 22px JetBrains Mono tabular value, 12px sub line) divided by hairlines, histogram below. Hovering a bar shows the bucket time, event count, and error count.
-- Table header: 12px Inter `--text3`, sentence case. Rows 44px, hairline dividers.
+- Table header: 12px Public Sans `--text3`, sentence case. Rows 44px, hairline dividers.
 - Link chips inside rows: trace = violet tint, error group = red tint, 4px radius, mono id.
 - Detail sheet: header on the canvas (breadcrumb, headline, state pills, one meta line, actions right), then a readout band, sticky underline tabs, then panels. Key-value rows put a 12px `--text3` label left of the value, divided by hairlines.
 - Empty and not-configured states teach: they name the SDK signal that feeds the page and what to send.

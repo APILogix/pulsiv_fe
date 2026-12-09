@@ -339,7 +339,7 @@ export default function AlertOverviewPage() {
     rulesBody = (
       <SheetList label="Rules in the catalog">
         {previewRules.map((rule) => (
-          <SheetListItem key={rule.id} to={`/alerts/rules/${rule.id}`} muted={!rule.enabled}>
+          <SheetListItem key={rule.id} to={`/alerts/rules?rule=${encodeURIComponent(rule.id)}`} muted={!rule.enabled}>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-medium text-[var(--text)]">{rule.name}</p>
               <p className="mt-0.5 truncate font-[family-name:var(--mono)] text-[11.5px] tabular-nums text-[var(--text3)]">
@@ -415,7 +415,7 @@ export default function AlertOverviewPage() {
         </SheetTable>
       </Sheet>
 
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Sheet
           title="Recent incidents"
           description="The newest incidents across your monitored projects."

@@ -67,14 +67,14 @@ function formatDate(iso: string | null): string {
 
 function MfaSkeleton() {
   return (
-    <div className="flex w-full flex-col gap-6 animate-pulse text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 animate-pulse text-left">
       <div className="space-y-2">
         <Skeleton className="h-8 w-64 bg-[var(--bg2)]" />
         <Skeleton className="h-4 w-96 bg-[var(--bg2)]" />
       </div>
 
       <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-6">
-        <div className="flex items-center justify-between">
+        <div className="min-w-0 flex items-center justify-between">
           <div className="space-y-2">
             <Skeleton className="h-5 w-40 bg-[var(--bg2)]" />
             <Skeleton className="h-4 w-80 bg-[var(--bg2)]" />
@@ -179,10 +179,10 @@ export function MfaSecurityPanel() {
   }
 
   return (
-    <div className="flex w-full flex-col gap-6 text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 text-left">
       {/* Page Header */}
       <div>
-        <h1 className="text-[24px] font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-[28px]">
+        <h1 className="text-[length:var(--type-title)] font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-[length:var(--type-title)]">
           Two-Factor Authentication
         </h1>
         <p className="mt-1 text-[13px] text-[var(--text2)]">
@@ -192,8 +192,8 @@ export function MfaSecurityPanel() {
 
       {/* Main Status Hero Banner */}
       <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 shadow-xs sm:p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3.5">
+        <div className="min-w-0 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 flex items-start gap-3.5">
             <span
               className={`flex size-10 shrink-0 items-center justify-center rounded-full ${
                 mfaEnabled
@@ -204,8 +204,8 @@ export function MfaSecurityPanel() {
               {mfaEnabled ? <ShieldCheck className="size-5" /> : <Shield className="size-5" />}
             </span>
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-[16px] font-semibold text-[var(--text)]">
+              <div className="min-w-0 flex items-center gap-2">
+                <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">
                   {mfaEnabled ? '2FA Protection Active' : '2FA is Currently Disabled'}
                 </h2>
                 <span
@@ -226,7 +226,7 @@ export function MfaSecurityPanel() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0 sm:self-center">
+          <div className="min-w-0 flex items-center gap-3 shrink-0 sm:self-center">
             <span className="font-mono text-[11px] font-semibold text-[var(--text3)] uppercase">
               {mfaEnabled ? 'Enabled' : 'Disabled'}
             </span>
@@ -243,9 +243,9 @@ export function MfaSecurityPanel() {
       {/* Methods Catalog / Quick Add Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {/* Method 1: Authenticator App */}
-        <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4.5 shadow-xs flex flex-col justify-between">
+        <div className="min-w-0 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4.5 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between">
+            <div className="min-w-0 flex items-center justify-between">
               <span className="flex size-8 items-center justify-center rounded-[var(--radius)] bg-[var(--bg2)] text-[var(--text)]">
                 <Smartphone className="size-4" />
               </span>
@@ -253,7 +253,7 @@ export function MfaSecurityPanel() {
                 Recommended
               </span>
             </div>
-            <h3 className="mt-3 text-[14px] font-semibold text-[var(--text)]">Authenticator App</h3>
+            <h3 className="mt-3 text-[length:var(--type-body)] font-semibold text-[var(--text)]">Authenticator App</h3>
             <p className="mt-1 text-[12px] leading-relaxed text-[var(--text3)]">
               Use Google Authenticator, 1Password, or Authy to generate time-based one-time codes (TOTP).
             </p>
@@ -271,9 +271,9 @@ export function MfaSecurityPanel() {
         </div>
 
         {/* Method 2: Security Key / Passkey */}
-        <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4.5 shadow-xs flex flex-col justify-between">
+        <div className="min-w-0 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4.5 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between">
+            <div className="min-w-0 flex items-center justify-between">
               <span className="flex size-8 items-center justify-center rounded-[var(--radius)] bg-[var(--bg2)] text-[var(--text)]">
                 <Key className="size-4" />
               </span>
@@ -281,7 +281,7 @@ export function MfaSecurityPanel() {
                 FIDO2
               </span>
             </div>
-            <h3 className="mt-3 text-[14px] font-semibold text-[var(--text)]">Security Key / Passkey</h3>
+            <h3 className="mt-3 text-[length:var(--type-body)] font-semibold text-[var(--text)]">Security Key / Passkey</h3>
             <p className="mt-1 text-[12px] leading-relaxed text-[var(--text3)]">
               Sign in with biometric hardware, Touch ID, Face ID, or a physical YubiKey token.
             </p>
@@ -299,9 +299,9 @@ export function MfaSecurityPanel() {
         </div>
 
         {/* Method 3: Email OTP */}
-        <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4.5 shadow-xs flex flex-col justify-between">
+        <div className="min-w-0 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4.5 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between">
+            <div className="min-w-0 flex items-center justify-between">
               <span className="flex size-8 items-center justify-center rounded-[var(--radius)] bg-[var(--bg2)] text-[var(--text)]">
                 <Mail className="size-4" />
               </span>
@@ -309,7 +309,7 @@ export function MfaSecurityPanel() {
                 Fallback
               </span>
             </div>
-            <h3 className="mt-3 text-[14px] font-semibold text-[var(--text)]">Email Verification</h3>
+            <h3 className="mt-3 text-[length:var(--type-body)] font-semibold text-[var(--text)]">Email Verification</h3>
             <p className="mt-1 text-[12px] leading-relaxed text-[var(--text3)]">
               Receive one-time verification tokens sent directly to your verified inbox.
             </p>
@@ -329,9 +329,9 @@ export function MfaSecurityPanel() {
 
       {/* Configured Devices List */}
       <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] shadow-xs">
-        <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4 sm:px-6">
+        <div className="min-w-0 flex items-center justify-between border-b border-[var(--border)] px-5 py-4 sm:px-6">
           <div>
-            <h2 className="text-[15px] font-semibold text-[var(--text)]">
+            <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">
               Configured Verification Devices
             </h2>
             <p className="mt-0.5 text-[13px] text-[var(--text3)]">
@@ -349,7 +349,7 @@ export function MfaSecurityPanel() {
         </div>
 
         {devices.length === 0 ? (
-          <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
+          <div className="min-w-0 flex flex-col items-center justify-center px-6 py-12 text-center">
             <span className="flex size-12 items-center justify-center rounded-full bg-[var(--bg2)] text-[var(--text3)] mb-3">
               <Shield className="size-6 opacity-60" />
             </span>
@@ -365,14 +365,14 @@ export function MfaSecurityPanel() {
               return (
                 <div
                   key={d.id}
-                  className="flex flex-col gap-4 p-5 transition-colors hover:bg-[var(--bg2)]/30 sm:flex-row sm:items-center sm:justify-between"
+                  className="min-w-0 flex flex-col gap-4 p-5 transition-colors hover:bg-[var(--bg2)]/30 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-4 min-w-0">
                     <span className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg2)] text-[var(--text)]">
                       <Icon className="size-5" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="min-w-0 flex flex-wrap items-center gap-2">
                         <span className="truncate text-[14px] font-medium text-[var(--text)]">
                           {d.name}
                         </span>
@@ -388,7 +388,7 @@ export function MfaSecurityPanel() {
                           </span>
                         )}
                       </div>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[12px] text-[var(--text3)]">
+                      <div className="min-w-0 mt-0.5 flex flex-wrap items-center gap-2 text-[12px] text-[var(--text3)]">
                         <span>{TYPE_LABEL[d.type]}</span>
                         <span>•</span>
                         <span className="font-mono">Added {formatDate(d.created_at)}</span>
@@ -402,7 +402,7 @@ export function MfaSecurityPanel() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+                  <div className="min-w-0 flex items-center gap-2 self-end sm:self-center shrink-0">
                     {d.verified && !d.is_primary && (
                       <Button
                         type="button"
@@ -558,11 +558,11 @@ export function MfaSecurityPanel() {
               Disable Two-Factor Authentication?
             </DialogTitle>
             <DialogDescription className="text-[var(--text3)]">
-              Disabling multi-factor authentication will remove the secondary verification requirement when logging in to Sentinel.
+              Disabling multi-factor authentication will remove the secondary verification requirement when logging in to LynkTrace.
             </DialogDescription>
           </DialogHeader>
           <div className="rounded-[var(--radius)] border border-[var(--red)]/20 bg-[var(--red-bg)] p-3.5 text-[12px] leading-relaxed text-[var(--red)]">
-            <div className="flex items-start gap-2.5">
+            <div className="min-w-0 flex items-start gap-2.5">
               <AlertTriangle className="size-4 shrink-0 mt-0.5" />
               <div>
                 Your account security score will decrease. Any configured passkeys and authenticator tokens will be deactivated.

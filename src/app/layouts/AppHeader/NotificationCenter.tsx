@@ -135,7 +135,7 @@ const TONE_BADGE: Record<Tone, { ring: string; text: string; bg: string; dot: st
     ring: 'border-[var(--red)]/30',
     text: 'text-[var(--red)]',
     bg: 'bg-[var(--red-bg)]',
-    dot: 'bg-[var(--red)]',
+    dot: 'bg-[var(--danger-fill)]',
   },
   amber: {
     ring: 'border-[var(--amber)]/30',
@@ -226,15 +226,15 @@ export function NotificationCenter() {
           {unreadCount > 0 && (
             <span
               className={cn(
-                'absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 font-mono text-[9px] font-bold leading-none tabular-nums text-white ring-2 ring-[var(--bg1)] shadow-sm',
-                hasCriticalIncident ? 'bg-[var(--red)]' : 'bg-[var(--brand-fg,#222)]'
+                'absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 font-mono text-[9px] font-bold leading-none tabular-nums text-[var(--danger-fg)] ring-2 ring-[var(--bg1)] shadow-sm',
+                hasCriticalIncident ? 'bg-[var(--danger-fill)]' : 'bg-[var(--brand-fg)]'
               )}
             >
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}
           {hasCriticalIncident && (
-            <span className="absolute -top-0.5 -right-0.5 size-4 rounded-full bg-[var(--red)]/40 animate-ping pointer-events-none" />
+            <span className="absolute -top-0.5 -right-0.5 size-4 rounded-full bg-[var(--danger-fill)]/40 animate-ping pointer-events-none" />
           )}
         </button>
       </DropdownMenuTrigger>
@@ -447,7 +447,7 @@ export function NotificationCenter() {
                           type="button"
                           onClick={(e) => dismissNotification(n.id, e)}
                           title="Dismiss notification"
-                          className="p-1 rounded text-[var(--text3)] hover:text-[var(--red)] hover:bg-[var(--red)]/10 transition-colors"
+                          className="p-1 rounded text-[var(--text3)] hover:text-[var(--red)] hover:bg-[var(--danger-fill)]/10 transition-colors"
                         >
                           <X className="size-3" />
                         </button>

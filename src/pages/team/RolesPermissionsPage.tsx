@@ -51,7 +51,7 @@ const PERMISSIONS_MATRIX: PermissionGroup[] = [
   {
     category: "Users",
     permissions: [
-      { id: "users:read", name: "View users", description: "Can see team members and roles" },
+      { id: "users:read", name: "View users", description: "Can see members and roles" },
       { id: "users:write", name: "Manage users", description: "Can invite, remove, and change roles" },
     ],
   },
@@ -124,7 +124,7 @@ function PermissionTile({
 }) {
   const inputId = `perm-${permission.id}`;
   return (
-    <div className="flex items-start gap-3 rounded-[10px] border border-[var(--border)] bg-[var(--bg2)] p-4 transition-colors hover:border-[var(--border2)]">
+    <div className="min-w-0 flex items-start gap-3 rounded-[10px] border border-[var(--border)] bg-[var(--bg2)] p-4 transition-colors hover:border-[var(--border2)]">
       <input
         id={inputId}
         type="checkbox"
@@ -169,7 +169,7 @@ export default function RolesPermissionsPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Access control"
         title="Roles and permissions"
@@ -187,12 +187,12 @@ export default function RolesPermissionsPage() {
 
       {isSystemRole && (
         <Notice tone="blue" icon={Lock} title="System role">
-          {`${selectedRole.name} is managed by Sentinel and always holds every permission. Create a custom role to grant a narrower scope.`}
+          {`${selectedRole.name} is managed by LynkTrace and always holds every permission. Create a custom role to grant a narrower scope.`}
         </Notice>
       )}
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <div className="flex flex-col gap-4">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div className="min-w-0 flex flex-col gap-4">
           <Toolbar>
             <SearchInput placeholder="Search roles…" defaultValue={search} onSearch={setSearch} />
           </Toolbar>
@@ -204,7 +204,7 @@ export default function RolesPermissionsPage() {
               description="Clear the search to see every role defined for this organization."
             />
           ) : (
-            <div className="flex flex-col gap-2">
+            <div className="min-w-0 flex flex-col gap-2">
               {visibleRoles.map((role) => (
                 <RoleCard
                   key={role.id}
@@ -226,11 +226,11 @@ export default function RolesPermissionsPage() {
             isSystemRole ? <Pill tone="neutral">Read only</Pill> : <Pill tone="brand" dot>Editable</Pill>
           }
         >
-          <div className="flex flex-col gap-8">
+          <div className="min-w-0 flex flex-col gap-8">
             {PERMISSIONS_MATRIX.map((group) => (
-              <div key={group.category} className="flex flex-col gap-4">
+              <div key={group.category} className="min-w-0 flex flex-col gap-4">
                 <SectionHeading title={group.category} />
-                <div className="grid gap-3 xl:grid-cols-2">
+                <div className="min-w-0 grid gap-3 xl:grid-cols-2">
                   {group.permissions.map((permission) => (
                     <PermissionTile
                       key={`${selectedRole.id}-${permission.id}`}

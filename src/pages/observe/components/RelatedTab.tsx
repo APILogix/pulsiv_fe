@@ -9,7 +9,7 @@ export function RelatedTab({ resource, id, relation }: { resource: string; id: s
   // second page-shaped skeleton.
   if (isLoading) {
     return (
-      <div role="status" aria-label={`Loading related ${relation}`} className="flex flex-col gap-2 p-4">
+      <div role="status" aria-label={`Loading related ${relation}`} className="min-w-0 flex flex-col gap-2 p-4">
         {[0, 1, 2, 3].map((row) => (
           <Skeleton key={row} className="h-8 w-full" delay={row * 30} />
         ))}

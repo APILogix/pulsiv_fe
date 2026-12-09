@@ -1,0 +1,92 @@
+
+> lynktrace_fe@0.0.0 typecheck
+> tsc -b --pretty false
+
+src/app/layouts/AppHeader/AvatarDropdown/DropdownMenu.tsx(58,7): error TS2532: Object is possibly 'undefined'.
+src/app/layouts/SettingsLayout.tsx(37,7): error TS2532: Object is possibly 'undefined'.
+src/infrastructure/api-client/refresh.interceptor.ts(49,17): error TS2345: Argument of type 'Promise<AxiosResponse<any, any, {}>>' is not assignable to parameter of type 'AxiosResponse<any, any, {}>'.
+  Type 'Promise<AxiosResponse<any, any, {}>>' is missing the following properties from type 'AxiosResponse<any, any, {}>': data, status, statusText, headers, config
+src/infrastructure/api-client/refresh.interceptor.ts(51,17): error TS2345: Argument of type 'InternalAxiosRequestConfig<any>' is not assignable to parameter of type 'AxiosResponse<any, any, {}>'.
+  Type 'InternalAxiosRequestConfig<any>' is missing the following properties from type 'AxiosResponse<any, any, {}>': status, statusText, config
+src/modules/bootstrap/services/bootstrap.service.ts(88,52): error TS2339: Property 'data' does not exist on type 'BootstrapData | { success: boolean; data: BootstrapData; }'.
+  Property 'data' does not exist on type 'BootstrapData'.
+src/modules/error-groups/services/errorGroupsApi.ts(75,5): error TS2322: Type '{} | undefined' is not assignable to type 'string | undefined'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(76,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(77,5): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(81,7): error TS2322: Type 'unknown' is not assignable to type 'string | null'.
+src/modules/error-groups/services/errorGroupsApi.ts(82,7): error TS2322: Type 'unknown' is not assignable to type 'string | null'.
+src/modules/error-groups/services/errorGroupsApi.ts(90,7): error TS2322: Type '{} | null' is not assignable to type 'string | null'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(93,7): error TS2322: Type '{} | null' is not assignable to type 'string | null'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(94,7): error TS2322: Type '{} | null' is not assignable to type 'string | null'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(97,7): error TS2322: Type '{} | null' is not assignable to type 'string | null'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(98,7): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(99,7): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(100,7): error TS2322: Type '{} | null' is not assignable to type 'number | null'.
+  Type '{}' is not assignable to type 'number'.
+src/modules/error-groups/services/errorGroupsApi.ts(102,9): error TS2322: Type '{} | null' is not assignable to type 'string | null'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(103,9): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(108,5): error TS2322: Type 'unknown' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(109,5): error TS2322: Type 'unknown' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(110,5): error TS2322: Type 'unknown' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(111,5): error TS2322: Type 'unknown' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(112,5): error TS2322: Type 'unknown' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(113,5): error TS2322: Type 'unknown' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(118,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(119,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(120,5): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(121,5): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(122,5): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(123,5): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(124,5): error TS2322: Type '{} | null' is not assignable to type 'number | undefined'.
+  Type 'null' is not assignable to type 'number | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(125,5): error TS2322: Type '{} | null' is not assignable to type 'number | undefined'.
+  Type 'null' is not assignable to type 'number | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(129,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(130,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(131,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(132,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(133,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(134,5): error TS2740: Type '{}' is missing the following properties from type 'StackFrameItem[]': length, pop, push, concat, and 29 more.
+src/modules/error-groups/services/errorGroupsApi.ts(135,5): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(136,5): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(138,5): error TS2322: Type '{} | null' is not assignable to type 'string | null | undefined'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(139,5): error TS2322: Type '{} | null' is not assignable to type 'string | null | undefined'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(140,5): error TS2322: Type '{} | null' is not assignable to type 'string | null | undefined'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(152,5): error TS2322: Type 'unknown' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(153,5): error TS2322: Type 'unknown' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(154,5): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(155,5): error TS2322: Type 'unknown' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(156,5): error TS2322: Type 'unknown' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(159,5): error TS2322: Type '{}' is not assignable to type 'Record<string, unknown>'.
+  Index signature for type 'string' is missing in type '{}'.
+src/modules/error-groups/services/errorGroupsApi.ts(160,5): error TS2322: Type '{} | null' is not assignable to type 'ErrorGroupStatus | null | undefined'.
+  Type '{}' is not assignable to type 'ErrorGroupStatus | null | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(161,5): error TS2322: Type '{} | null' is not assignable to type 'ErrorGroupStatus | null | undefined'.
+  Type '{}' is not assignable to type 'ErrorGroupStatus | null | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(162,5): error TS2322: Type '{} | null' is not assignable to type 'string | null | undefined'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(163,5): error TS2322: Type '{} | null' is not assignable to type 'string | null | undefined'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(164,5): error TS2322: Type '{} | null' is not assignable to type 'string | null | undefined'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(165,5): error TS2322: Type '{} | null' is not assignable to type 'string | null | undefined'.
+  Type '{}' is not assignable to type 'string'.
+src/pages/settings/IntegrationsPage.tsx(200,48): error TS7006: Parameter 't' implicitly has an 'any' type.
+src/pages/settings/SlackSuccessPage.tsx(143,32): error TS2339: Property 'isPrivate' does not exist on type 'SlackChannelView'.

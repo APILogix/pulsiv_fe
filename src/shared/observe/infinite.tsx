@@ -85,7 +85,7 @@ export function InfiniteTable<T>({
 }) {
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]">
-      <div className="sidebar-scroll min-h-0 flex-1 overflow-y-auto">
+      <div className="sidebar-scroll min-h-0 flex-1 overflow-y-auto" data-table-scroll="" tabIndex={0} role="region" aria-label="Data table, scroll for more columns">
         <table className="w-full text-[13px]">
           <thead className="sticky top-0 z-10 bg-[var(--bg2)]">
             <tr className="border-b border-[var(--border)] text-left">

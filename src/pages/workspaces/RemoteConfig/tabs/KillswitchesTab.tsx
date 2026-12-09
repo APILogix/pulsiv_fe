@@ -97,7 +97,7 @@ export function KillswitchesTab({ killswitches, onChange }: KillswitchesTabProps
   const armedCount = SWITCHES.filter((item) => killswitches[item.key]).length;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <SectionBanner title="Killswitches" type="danger">
         Emergency overrides for incident mitigation. An armed killswitch takes precedence over every other telemetry
         setting and suppresses matching telemetry across all connected SDKs.
@@ -122,9 +122,9 @@ export function KillswitchesTab({ killswitches, onChange }: KillswitchesTabProps
           {SWITCHES.map(({ key, label, desc, impact }) => {
             const isArmed = killswitches[key];
             return (
-              <div key={key} className="flex items-center justify-between gap-6 px-5 py-3.5">
+              <div key={key} className="min-w-0 flex items-center justify-between gap-6 px-5 py-3.5">
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="min-w-0 flex flex-wrap items-center gap-2">
                     <span className="text-[13px] font-medium text-[var(--text)]">{label}</span>
                     {isArmed && (
                       <Pill tone="red" dot>

@@ -1,0 +1,47 @@
+
+> lynktrace_fe@0.0.0 typecheck
+> tsc -b --pretty false
+
+src/app/layouts/AppHeader/AvatarDropdown/DropdownMenu.tsx(58,7): error TS2532: Object is possibly 'undefined'.
+src/app/layouts/SettingsLayout.tsx(37,7): error TS2532: Object is possibly 'undefined'.
+src/infrastructure/api-client/refresh.interceptor.ts(49,17): error TS2345: Argument of type 'Promise<AxiosResponse<any, any, {}>>' is not assignable to parameter of type 'AxiosResponse<any, any, {}>'.
+  Type 'Promise<AxiosResponse<any, any, {}>>' is missing the following properties from type 'AxiosResponse<any, any, {}>': data, status, statusText, headers, config
+src/infrastructure/api-client/refresh.interceptor.ts(51,17): error TS2345: Argument of type 'InternalAxiosRequestConfig<any>' is not assignable to parameter of type 'AxiosResponse<any, any, {}>'.
+  Type 'InternalAxiosRequestConfig<any>' is missing the following properties from type 'AxiosResponse<any, any, {}>': status, statusText, config
+src/modules/bootstrap/services/bootstrap.service.ts(88,52): error TS2339: Property 'data' does not exist on type 'BootstrapData | { success: boolean; data: BootstrapData; }'.
+  Property 'data' does not exist on type 'BootstrapData'.
+src/modules/error-groups/services/errorGroupsApi.ts(47,25): error TS2339: Property 'firstSeenAt' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(48,24): error TS2339: Property 'lastSeenAt' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(49,38): error TS2339: Property 'count' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(52,36): error TS2339: Property 'highest' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(53,35): error TS2339: Property 'latest' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(56,41): error TS2339: Property 'count' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(57,34): error TS2339: Property 'lastRegressedAt' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(60,32): error TS2339: Property 'latest' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(61,34): error TS2339: Property 'resolvedIn' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(64,27): error TS2339: Property 'trace' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(64,50): error TS2339: Property 'trace' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(64,78): error TS2339: Property 'trace' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(65,32): error TS2339: Property 'errorName' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(66,35): error TS2339: Property 'message' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(67,33): error TS2339: Property 'statusCode' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(74,5): error TS2322: Type '{} | undefined' is not assignable to type 'string | undefined'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(76,5): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(96,24): error TS2339: Property 'publicId' does not exist on type 'object'.
+src/modules/error-groups/services/errorGroupsApi.ts(129,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(130,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(131,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(132,5): error TS2322: Type '{} | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/modules/error-groups/services/errorGroupsApi.ts(133,5): error TS2740: Type '{}' is missing the following properties from type 'StackFrameItem[]': length, pop, push, concat, and 29 more.
+src/modules/error-groups/services/errorGroupsApi.ts(134,5): error TS2322: Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(137,5): error TS2322: Type '{} | null' is not assignable to type 'string | null | undefined'.
+  Type '{}' is not assignable to type 'string'.
+src/modules/error-groups/services/errorGroupsApi.ts(139,5): error TS2322: Type '{} | null' is not assignable to type 'string | null | undefined'.
+  Type '{}' is not assignable to type 'string'.
+src/pages/workspaces/ProjectShellPage.tsx(98,16): error TS2339: Property 'publicId' does not exist on type 'BootstrapProject'.
+src/pages/workspaces/ProjectUuidRedirect.tsx(33,66): error TS2339: Property 'publicId' does not exist on type 'BootstrapProject'.

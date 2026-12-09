@@ -1,5 +1,7 @@
+import type { ConnectorInstance, ConnectorTypeView } from "@/modules/organizations/types/connector-views";
 import { useActionState, useState } from "react";
 import { useNavigate } from "react-router";
+import { toast } from "sonner";
 import { ArrowLeft, Cable, Mail, Plug, Plus, ScrollText, Slack, TriangleAlert, Webhook } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useConnectors, useConnectorTypes, useConnectorMutations } from "@/modules/organizations/hooks/useConnectors";
@@ -14,7 +16,7 @@ import {
   fieldInputClass,
   type HeroFact,
 } from "@/shared/ui/pulse";
-import { Button, CardSkeleton, Field, StatusBadge, SubmitButton, Timestamp, demoSuccess } from "@/shared/observe";
+import { Button, CardSkeleton, Field, StatusBadge, SubmitButton, Timestamp } from "@/shared/observe";
 import { ConnectorIcon } from "@/shared/ui/connector-icon";
 import { apiErrorMessage } from "@/infrastructure/api-client/api-error";
 
@@ -56,7 +58,7 @@ function ConnectorTile({ type }: { type: string }) {
 }
 
 function CardGrid({ children }: { children: React.ReactNode }) {
-  return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">{children}</div>;
+  return <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">{children}</div>;
 }
 
 function GridSkeleton() {
@@ -81,26 +83,26 @@ function ConnectedConnectorCard({
   connector,
   onConfigure,
 }: {
-  connector: any;
+  connector: ConnectorInstance;
   onConfigure: (id: string) => void;
 }) {
   return (
     <ConnectorCardShell>
-      <div className="flex flex-col gap-3">
-        <div className="flex items-start justify-between gap-3">
+      <div className="min-w-0 flex flex-col gap-3">
+        <div className="min-w-0 flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
             <ConnectorTile type={connector.type} />
             <div className="min-w-0">
               <p className="font-[family-name:var(--mono)] text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[var(--text3)]">
                 {connector.type}
               </p>
-              <h3 className="mt-1 truncate text-[14px] font-semibold text-[var(--text)]">{connector.name}</h3>
+              <h3 className="mt-1 truncate text-[length:var(--type-body)] font-semibold text-[var(--text)]">{connector.name}</h3>
             </div>
           </div>
           <StatusBadge status={connector.status} />
         </div>
         <dl className="flex flex-col gap-1.5 border-t border-[var(--border)] pt-3 text-[12.5px]">
-          <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0 flex items-center justify-between gap-3">
             <dt className="text-[var(--text3)]">Last delivery</dt>
             <dd>
               {connector.health?.lastSuccessfulDeliveryAt ? (
@@ -110,7 +112,7 @@ function ConnectedConnectorCard({
               )}
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0 flex items-center justify-between gap-3">
             <dt className="text-[var(--text3)]">Connected</dt>
             <dd>
               <Timestamp value={connector.createdAt} />
@@ -130,21 +132,21 @@ function CatalogConnectorCard({
   pending,
   onConnect,
 }: {
-  connectorType: any;
+  connectorType: ConnectorTypeView;
   pending: boolean;
-  onConnect: (connectorType: any) => void;
+  onConnect: (connectorType: ConnectorTypeView) => void;
 }) {
   return (
     <ConnectorCardShell>
-      <div className="flex flex-col gap-3">
-        <div className="flex items-start justify-between gap-3">
+      <div className="min-w-0 flex flex-col gap-3">
+        <div className="min-w-0 flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
             <ConnectorTile type={connectorType.type} />
             <div className="min-w-0">
               <p className="font-[family-name:var(--mono)] text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[var(--text3)]">
                 {connectorType.type}
               </p>
-              <h3 className="mt-1 truncate text-[14px] font-semibold text-[var(--text)]">{connectorType.displayName}</h3>
+              <h3 className="mt-1 truncate text-[length:var(--type-body)] font-semibold text-[var(--text)]">{connectorType.displayName}</h3>
             </div>
           </div>
           <Pill tone="neutral">Available</Pill>
@@ -167,7 +169,7 @@ export default function IntegrationsPage() {
   const { data: types, isLoading: loadingTypes } = useConnectorTypes();
   const { createConnector, startSlackOAuth } = useConnectorMutations();
 
-  const [selectedType, setSelectedType] = useState<any | null>(null);
+  const [selectedType, setSelectedType] = useState<ConnectorTypeView | null>(null);
 
   const [createState, createAction] = useActionState(async (_prev: CreateState, form: FormData) => {
     if (!selectedType) return { error: "Select a connector first." };
@@ -185,20 +187,20 @@ export default function IntegrationsPage() {
         config,
       });
 
-      demoSuccess(`${selectedType.displayName} integration created`);
+      toast.success(`${selectedType.displayName} integration created`);
       setSelectedType(null);
       return INITIAL_CREATE_STATE;
-    } catch (err: any) {
-      return { error: apiErrorMessage(err) || err?.message || "Failed to create the integration." };
+    } catch (err) {
+      return { error: apiErrorMessage(err) || (err as Error | undefined)?.message || "Failed to create the integration." };
     }
   }, INITIAL_CREATE_STATE);
 
   // Compute available integrations by filtering out those already installed
-  const installedTypes = new Set((integrations || []).map((i: any) => i.type));
-  const availableTypes = (types || []).filter((t: any) => !installedTypes.has(t.type));
+  const installedTypes = new Set((integrations || []).map((i) => i.type));
+  const availableTypes = (types || []).filter((t) => !installedTypes.has(t.type));
 
   const installed = integrations ?? [];
-  const connectedCount = installed.filter((i: any) => i.status === HEALTHY_STATUS).length;
+  const connectedCount = installed.filter((i) => i.status === HEALTHY_STATUS).length;
   const attentionCount = installed.length - connectedCount;
 
   const facts: HeroFact[] = [
@@ -207,13 +209,13 @@ export default function IntegrationsPage() {
     { label: "Available", value: availableTypes.length, tone: "brand" },
   ];
 
-  const handleConnect = async (connectorType: any) => {
+  const handleConnect = async (connectorType: ConnectorTypeView) => {
     if (connectorType.type === "slack") {
       try {
         const res = await startSlackOAuth.mutateAsync();
-        window.location.href = res.data.data.url;
+        window.location.assign(res.data.data.url);
       } catch (err) {
-        console.error(err);
+        toast.error(apiErrorMessage(err));
       }
       return;
     }
@@ -227,7 +229,7 @@ export default function IntegrationsPage() {
   if (selectedType) {
     const SelectedGlyph = glyphFor(selectedType.type);
     return (
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         <PageHero
           eyebrow="Connectors"
           title={`Connect ${selectedType.displayName}`}
@@ -255,7 +257,7 @@ export default function IntegrationsPage() {
                 </Notice>
               )}
 
-              <Field label="Integration name" hint="A friendly name for this connection inside Sentinel.">
+              <Field label="Integration name" hint="A friendly name for this connection inside LynkTrace.">
                 <input
                   name="name"
                   required
@@ -264,7 +266,7 @@ export default function IntegrationsPage() {
                 />
               </Field>
 
-              {(selectedType.configFields ?? []).map((field: any) => (
+              {(selectedType.configFields ?? []).map((field) => (
                 <Field key={field.key} label={field.label}>
                   <input
                     name={field.key}
@@ -276,7 +278,7 @@ export default function IntegrationsPage() {
                 </Field>
               ))}
 
-              <div className="flex items-center gap-2 border-t border-[var(--border)] pt-4">
+              <div className="min-w-0 flex items-center gap-2 border-t border-[var(--border)] pt-4">
                 <SubmitButton>Save integration</SubmitButton>
                 <Button variant="ghost" onClick={() => setSelectedType(null)}>
                   Cancel
@@ -290,11 +292,11 @@ export default function IntegrationsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Connectors"
         title="Integrations"
-        description="Route alerts, incidents, and delivery events from Sentinel into the tools your team already runs on."
+        description="Route alerts, incidents, and delivery events from LynkTrace into the tools your organization already runs on."
         icon={Cable}
         actions={
           <Button onClick={() => navigate("/connectors/audit")}>
@@ -314,7 +316,7 @@ export default function IntegrationsPage() {
           <EmptyPanel
             icon={Plug}
             title="No connectors yet"
-            description="Connect Slack, a webhook endpoint, or email to start routing alerts out of Sentinel."
+            description="Connect Slack, a webhook endpoint, or email to start routing alerts out of LynkTrace."
             action={
               <Button variant="primary" onClick={scrollToCatalog}>
                 Browse the catalog
@@ -323,7 +325,7 @@ export default function IntegrationsPage() {
           />
         ) : (
           <CardGrid>
-            {installed.map((connector: any) => (
+            {installed.map((connector) => (
               <ConnectedConnectorCard
                 key={connector.id}
                 connector={connector}
@@ -335,7 +337,7 @@ export default function IntegrationsPage() {
       </section>
 
       <section id={CATALOG_ANCHOR} className="flex flex-col gap-4">
-        <SectionHeading title="Available connectors" description="Everything else Sentinel can deliver to." />
+        <SectionHeading title="Available connectors" description="Everything else LynkTrace can deliver to." />
         {loadingTypes ? (
           <GridSkeleton />
         ) : availableTypes.length === 0 ? (
@@ -346,7 +348,7 @@ export default function IntegrationsPage() {
           />
         ) : (
           <CardGrid>
-            {availableTypes.map((connectorType: any) => (
+            {availableTypes.map((connectorType: ConnectorTypeView) => (
               <CatalogConnectorCard
                 key={connectorType.type}
                 connectorType={connectorType}

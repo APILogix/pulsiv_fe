@@ -57,7 +57,7 @@ export function AIInvestigationSection({
   onRunAnalysis,
 }: {
   detail: TraceDetailData;
-  aiResult: any;
+  aiResult: { summary?: string; rootCause?: string; model?: string; findings?: string[]; recommendations?: string[] } | null;
   analyzing: boolean;
   onRunAnalysis: (intent: AIIntent, question?: string) => Promise<void>;
 }) {
@@ -117,9 +117,9 @@ export function AIInvestigationSection({
         ) : undefined
       }
     >
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         {/* Quick action triggers */}
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="min-w-0 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {QUICK_INTENTS.map((item) => {
             const Icon = item.icon;
             const isSelected = selectedIntent === item.id;
@@ -136,7 +136,7 @@ export function AIInvestigationSection({
                     : "border-[var(--border)] bg-[var(--bg)] hover:border-[var(--ai)]/50 hover:bg-[var(--bg2)]",
                 )}
               >
-                <div className="flex items-center gap-2">
+                <div className="min-w-0 flex items-center gap-2">
                   <div
                     className={cn(
                       "flex size-6 items-center justify-center rounded-[4px]",
@@ -164,7 +164,7 @@ export function AIInvestigationSection({
             value={customQuestion}
             onChange={(e) => setCustomQuestion(e.target.value)}
             placeholder="Ask a specific question about this trace (e.g. 'Why did database queries take 120ms?')..."
-            className="h-10 min-w-0 flex-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] px-4 text-[13px] text-[var(--text)] placeholder-[var(--text3)] outline-none focus:border-[var(--ai)] transition-colors"
+            className="h-10 min-w-0 flex-1 rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg)] px-4 text-[13px] text-[var(--text)] placeholder-[var(--text3)] outline-none focus:border-[var(--ai)] transition-colors"
           />
           <Button
             type="submit"
@@ -180,13 +180,13 @@ export function AIInvestigationSection({
         {/* AI Result Card */}
         {aiResult ? (
           <div className="rounded-[var(--radius-lg)] border border-[var(--ai)]/30 bg-[var(--ai-bg)]/20 p-6">
-            <div className="flex items-start justify-between gap-4 border-b border-[var(--ai)]/20 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="flex size-9 items-center justify-center rounded-[var(--radius)] bg-[var(--ai)] text-[var(--ai-fg)]">
+            <div className="min-w-0 flex items-start justify-between gap-4 border-b border-[var(--ai)]/20 pb-4">
+              <div className="min-w-0 flex items-center gap-3">
+                <div className="min-w-0 flex size-9 items-center justify-center rounded-[var(--radius)] bg-[var(--ai)] text-[var(--ai-fg)]">
                   <Brain className="size-5" />
                 </div>
                 <div>
-                  <h3 className="text-[15px] font-semibold text-[var(--text)]">
+                  <h3 className="text-[length:var(--type-body)] font-semibold text-[var(--text)]">
                     Findings
                   </h3>
                   <div className="text-[11.5px] text-[var(--text3)]">
@@ -256,7 +256,7 @@ export function AIInvestigationSection({
           /* Context facts preview when no AI result has been run yet */
           facts.length > 0 && (
             <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-5">
-              <div className="flex items-center gap-2 text-[12px] font-medium text-[var(--text3)]">
+              <div className="min-w-0 flex items-center gap-2 text-[12px] font-medium text-[var(--text3)]">
                 <Brain className="size-3.5 text-[var(--ai)]" />
                 Trace Context Facts Assembled ({facts.length})
               </div>

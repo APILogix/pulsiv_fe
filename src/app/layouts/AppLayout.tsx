@@ -6,7 +6,7 @@ import { AppHeader } from './AppHeader';
 import { AppDualSidebar } from './AppDualSidebar';
 import { PostLoginSetup } from '@/modules/auth/components/PostLoginSetup';
 import { LoginMetricsTransition } from '@/modules/auth/components/LoginMetricsTransition';
-import { ScrollToTop, useScrollRestoration } from '@/shared/motion';
+import { ScrollToTop, useScrollRestoration } from "@/shared/motion/scroll";
 
 const PulseCommandPalette = lazy(() =>
   import('@/modules/search/components/PulseCommandPalette').then((m) => ({ default: m.PulseCommandPalette }))
@@ -31,7 +31,7 @@ export function AppLayout() {
   return (
     <div
       id="sentinel-root"
-      className="flex h-screen overflow-hidden w-full bg-[var(--bg)] font-sans relative z-0"
+      className="app-shell flex h-[100dvh] overflow-hidden w-full bg-[var(--bg)] font-sans relative z-0"
     >
       <a
         href="#main-content"
@@ -40,7 +40,7 @@ export function AppLayout() {
         Skip to main content
       </a>
       <AppDualSidebar />
-      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden transition-opacity duration-200">
+      <div className="flex-1 min-w-0 flex flex-col h-[100dvh] overflow-hidden transition-opacity duration-200">
         <AppHeader onMenuClick={handleMenuClick} />
         <main
           id="main-content"

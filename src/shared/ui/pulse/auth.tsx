@@ -3,7 +3,7 @@ import { useFormStatus } from "react-dom";
 import { Loader2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { IconChip, type SurfaceTone } from "./surfaces";
+import { IconChip, type SurfaceTone } from "./chips";
 
 // ── Auth heading ─────────────────────────────────────────────
 // The heading carries the page. No eyebrow, no icon chip, no centering: the
@@ -18,8 +18,8 @@ export function AuthHeading({
   description?: React.ReactNode;
 }) {
   return (
-    <header className="mb-8">
-      <h1 className="text-[28px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--text)]">
+    <header className="journal-auth-heading mb-8">
+      <h1 className="text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.03em] text-[var(--text)]">
         {title}
       </h1>
       {description && (
@@ -250,7 +250,7 @@ function authButtonClass(variant: AuthButtonVariant) {
     variant === "ghost"
       ? "border border-[var(--border2)] bg-transparent text-[var(--text)] hover:border-[var(--text3)] hover:bg-[var(--bg2)]"
       : variant === "danger"
-        ? "bg-[var(--red)] text-white hover:bg-[var(--red-d)]"
+        ? "bg-[var(--danger-fill)] text-[var(--danger-fg)] hover:bg-[var(--danger-hover)]"
         : "bg-[var(--brand)] text-[var(--brand-fg)] hover:bg-[var(--brand-d)]";
   return cn(
     "inline-flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius)] text-[13px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:cursor-not-allowed disabled:opacity-55",

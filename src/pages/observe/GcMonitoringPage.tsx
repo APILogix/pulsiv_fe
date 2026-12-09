@@ -56,10 +56,9 @@ export default function GcMonitoringPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="min-w-0 flex flex-col gap-4">
       <PageHeader
         title="GC monitoring"
-        description="V8 garbage collection pauses. Every pause stops JavaScript, so long or frequent collections show up directly as request latency."
         actions={<TimeRangePicker />}
       />
 
@@ -83,9 +82,9 @@ export default function GcMonitoringPage() {
             />
           </Panel>
 
-          <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="min-w-0 grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <Panel title="Collection pressure" description="Collections per bucket and the total time they paused the process.">
-              <div className="flex flex-col gap-6">
+              <div className="min-w-0 flex flex-col gap-6">
                 <TimeSeriesChart
                   window={window}
                   height={120}

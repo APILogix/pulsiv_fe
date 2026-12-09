@@ -22,26 +22,26 @@ const SLOS: SloItem[] = [
 
 export default function ServiceSlosPage() {
   return (
-    <div className="flex flex-col gap-6 pb-10">
+    <div className="min-w-0 flex flex-col gap-6 pb-10">
       <PageHeader 
         title="Service Level Objectives" 
         description="Establish and monitor performance budgets, SLA compliance targets, and alert warnings."
         actions={<Button variant="primary" onClick={() => toast.info("SLO creation flow coming soon")}><Plus className="size-4 mr-2" /> Define SLO</Button>}
       />
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-4 md:grid-cols-2">
         {SLOS.map((slo) => (
           <SectionCard key={slo.id} className="flex flex-col justify-between min-h-[160px]">
             <div>
-              <div className="flex items-center justify-between">
+              <div className="min-w-0 flex items-center justify-between">
                 <span className="text-[12px] font-semibold font-mono uppercase text-[var(--text3)]">{slo.service}</span>
                 <StatusBadge status={slo.status === "active" ? "active" : slo.status === "warning" ? "warning" : "suspended"} />
               </div>
-              <h3 className="font-semibold text-[15px] text-[var(--text)] mt-2">{slo.name}</h3>
+              <h3 className="font-semibold text-[length:var(--type-body)] text-[var(--text)] mt-2">{slo.name}</h3>
               <p className="text-xs text-[var(--text3)] mt-1">Measured via: {slo.metric}</p>
             </div>
 
-            <div className="flex items-end justify-between border-t border-[var(--border)] pt-3 mt-4">
+            <div className="min-w-0 flex items-end justify-between border-t border-[var(--border)] pt-3 mt-4">
               <div>
                 <div className="text-[10px] uppercase text-[var(--text3)] tracking-wider">Target</div>
                 <div className="text-sm font-medium text-[var(--text2)] mt-0.5">{slo.target}</div>

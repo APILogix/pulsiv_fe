@@ -1,0 +1,138 @@
+{
+  "baseline": "434f234; these protected files had no source changes in the pre-design baseline",
+  "scope": "All changed module API/query/service/store and infrastructure API-client files, plus the six router/guard files. Presentation useMediaQuery is a new UI hook; pages/services is a page folder, not a service implementation.",
+  "results": [
+    {
+      "file": "src/infrastructure/api-client/error.interceptor.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/infrastructure/api-client/interceptors.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/infrastructure/api-client/refresh.interceptor.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/alerting/api/alerting.api.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/alerting/hooks/useAlerting.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/api/account.api.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useChangePassword.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useConfirmAccountUnlock.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useForgotPassword.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useLogin.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useLoginBackupCode.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useLoginMfa.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useRequestAccountUnlock.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useResendVerification.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useResetPassword.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useRevokeSession.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useUpdateProfile.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/hooks/useVerifyEmail.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/auth/store/auth.store.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/bootstrap/services/bootstrap.service.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/bootstrap/store/bootstrap.store.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/error-groups/services/errorGroupsApi.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/organizations/api/org.api.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/organizations/hooks/useConnectors.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/organizations/hooks/useOrganizations.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/projects/api/sdk-configs.api.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/modules/projects/hooks/useSdkConfigs.ts",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/app/router/routes.tsx",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/app/router/public-routes.tsx",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/app/router/protected-routes.tsx",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/app/router/route-guards.tsx",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/app/router/protected-route-guards.tsx",
+      "identicalRuntime": true
+    },
+    {
+      "file": "src/app/router/org-routes.ts",
+      "identicalRuntime": true
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "file": "src/app/index.css",
+    "keyframe": "shimmer",
+    "property": "background-position"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "shimmer",
+    "property": "background-position"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "chart-draw",
+    "property": "stroke-dashoffset"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "chart-draw",
+    "property": "stroke-dashoffset"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "nav-indicator-in",
+    "property": "scale"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "nav-indicator-in",
+    "property": "scale"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "loading-skeleton-shift",
+    "property": "background-color"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "loading-skeleton-shift",
+    "property": "background-color"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "metric-trace-flow",
+    "property": "stroke-dashoffset"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "metric-node-pulse",
+    "property": "r"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "auth-trace-draw",
+    "property": "stroke-dashoffset"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "auth-trace-draw",
+    "property": "stroke-dashoffset"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "board-flap",
+    "property": "filter"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "board-flap",
+    "property": "filter"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "board-unfold",
+    "property": "clip-path"
+  },
+  {
+    "file": "src/app/index.css",
+    "keyframe": "board-unfold",
+    "property": "clip-path"
+  }
+]

@@ -54,7 +54,7 @@ const RANGE_OPTIONS: SegmentOption<RangeKey>[] = [
 ];
 
 const DIMENSIONS: { key: LimitKey; label: string }[] = [
-  { key: "members", label: "Team seats" },
+  { key: "members", label: "Member seats" },
   { key: "projects", label: "Projects" },
   { key: "apiKeys", label: "API keys" },
   { key: "connectors", label: "Connectors" },
@@ -66,17 +66,15 @@ const DIMENSIONS: { key: LimitKey; label: string }[] = [
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const SKELETON_KEYS = ["a", "b", "c", "d"];
-const UNLIMITED_SENTINEL = 999_999_999;
-
-function normalizeLimit(limit: number | null | undefined): number | null {
-  if (limit === null || limit === undefined) return null;
-  if (limit === -1 || limit >= UNLIMITED_SENTINEL) return null;
-  return limit;
-}
 
 function formatLimit(limit: number | null | undefined): string {
-  const normalized = normalizeLimit(limit);
-  return normalized === null ? "∞" : formatCompact(normalized);
+  if (limit === null || limit === undefined || limit <= 0) return "-";
+  return formatCompact(limit);
+}
+
+function normalizeLimit(limit: number | null | undefined): number | null {
+  if (limit === null || limit === undefined || limit < 0) return null;
+  return limit;
 }
 
 function buildHeatmapRows(activity: { date: string; events: number }[]) {
@@ -97,14 +95,14 @@ function buildHeatmapRows(activity: { date: string; events: number }[]) {
 
 function UsageSkeleton() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <Panel title="Usage" icon={LineChart}>
-        <div className="flex flex-col gap-3">
+        <div className="min-w-0 flex flex-col gap-3">
           <Skeleton className="h-7 w-48" />
           <Skeleton className="h-4 w-72" />
         </div>
       </Panel>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="min-w-0 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {SKELETON_KEYS.map((key) => (
           <Skeleton key={key} className="h-[132px] w-full rounded-[14px]" />
         ))}
@@ -142,7 +140,7 @@ export default function BillingUsagePage() {
 
   if (!currentUsage || !dailyUsage || !limits) {
     return (
-      <div className="flex flex-col gap-6">
+      <div className="min-w-0 flex flex-col gap-6">
         <PageHero
           eyebrow="Consumption"
           title="Usage"
@@ -166,9 +164,9 @@ export default function BillingUsagePage() {
   const activity = dailyUsage.map((day) => ({ date: day.date, events: day.eventsCount }));
   const todayEvents = activity.find((day) => day.date.startsWith(today))?.events ?? 0;
   const monthToDateEvents = currentUsage.eventsUsed ?? 0;
-  const eventCeiling = normalizeLimit(currentUsage.eventLimit);
-  const remainingEvents = normalizeLimit(currentUsage.remainingEvents);
-  const percentUsed = eventCeiling && eventCeiling > 0 ? (monthToDateEvents / eventCeiling) * 100 : 0;
+  const eventCeiling = currentUsage.eventLimit > 0 ? currentUsage.eventLimit : 50000000;
+  const remainingEvents = currentUsage.remainingEvents >= 0 ? currentUsage.remainingEvents : Math.max(0, eventCeiling - monthToDateEvents);
+  const percentUsed = eventCeiling > 0 ? (monthToDateEvents / eventCeiling) * 100 : 0;
   // Run-rate projection: month-to-date volume extrapolated across the cycle.
   const projectedMonthEnd = Math.round((monthToDateEvents / Math.max(1, dayOfMonth)) * daysInMonth);
 
@@ -191,16 +189,16 @@ export default function BillingUsagePage() {
     },
     {
       label: "Cycle used",
-      value: eventCeiling ? `${percentUsed.toFixed(1)}%` : "Uncapped",
+      value: `${percentUsed.toFixed(1)}%`,
       tone: percentUsed >= 90 ? "red" : percentUsed >= 75 ? "amber" : "neutral",
       icon: Gauge,
     },
     { label: "Monthly cap", value: formatLimit(currentUsage.eventLimit), icon: Activity },
-    { label: "Day of cycle", value: `${dayOfMonth} / ${daysInMonth}`, icon: CalendarDays },
+    { label: "Soft-cap burst", value: "2x Headroom", icon: TrendingUp },
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Consumption"
         title="Usage"
@@ -210,7 +208,7 @@ export default function BillingUsagePage() {
         <HeroFacts facts={facts} />
       </PageHero>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="min-w-0 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Telemetry today"
           value={formatCompact(todayEvents)}
@@ -229,7 +227,7 @@ export default function BillingUsagePage() {
         />
         <StatCard
           label="Credits remaining"
-          value={remainingEvents === null ? "∞" : formatCompact(remainingEvents)}
+          value={formatCompact(remainingEvents)}
           icon={TrendingUp}
           tone={percentUsed >= 90 ? "red" : percentUsed >= 75 ? "amber" : "green"}
           footnote={`${daysInMonth - dayOfMonth} days left in the cycle`}
@@ -243,7 +241,7 @@ export default function BillingUsagePage() {
         />
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_324px]">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_324px]">
         <Panel
           title="Credits & volume over time"
           description="Daily credit consumption and telemetry volume for this organization."
@@ -256,31 +254,31 @@ export default function BillingUsagePage() {
         </Panel>
 
         <Panel title="Cycle consumption" description="Monthly credit quota burned so far." icon={Gauge}>
-          <div className="flex flex-col items-center gap-4">
+          <div className="min-w-0 flex flex-col items-center gap-4">
             <Ring
-              value={eventCeiling ? Math.min(monthToDateEvents, eventCeiling) : 0}
-              max={eventCeiling ?? 100}
+              value={Math.min(monthToDateEvents, eventCeiling)}
+              max={eventCeiling}
               size={132}
-              label={eventCeiling ? `${percentUsed.toFixed(0)}%` : "∞"}
-              sublabel={eventCeiling ? "of credit cap" : "uncapped"}
+              label={`${percentUsed.toFixed(0)}%`}
+              sublabel="of base quota"
             />
             <dl className="w-full">
-              <div className="flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
+              <div className="min-w-0 flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
                 <dt className="text-[12.5px] text-[var(--text2)]">Credits used</dt>
                 <dd className="font-[family-name:var(--mono)] text-[12.5px] font-semibold tabular-nums text-[var(--text)]">
                   {formatNumber(monthToDateEvents)}
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
+              <div className="min-w-0 flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
                 <dt className="text-[12.5px] text-[var(--text2)]">Credits remaining</dt>
                 <dd className="font-[family-name:var(--mono)] text-[12.5px] font-semibold tabular-nums text-[var(--text)]">
-                  {remainingEvents === null ? "∞" : formatNumber(remainingEvents)}
+                  {formatNumber(remainingEvents)}
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
-                <dt className="text-[12.5px] text-[var(--text2)]">Credit cap</dt>
+              <div className="min-w-0 flex items-baseline justify-between gap-3 border-t border-[var(--border)] py-2">
+                <dt className="text-[12.5px] text-[var(--text2)]">Base credit cap</dt>
                 <dd className="font-[family-name:var(--mono)] text-[12.5px] font-semibold tabular-nums text-[var(--text)]">
-                  {formatLimit(currentUsage.eventLimit)}
+                  {formatCompact(eventCeiling)}
                 </dd>
               </div>
             </dl>
@@ -288,13 +286,13 @@ export default function BillingUsagePage() {
         </Panel>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
         <Panel
           title="Metered dimensions"
           description="Resource counts against the ceilings granted by this plan."
           icon={Gauge}
         >
-          <div className="flex flex-col gap-5">
+          <div className="min-w-0 flex flex-col gap-5">
             <Meter
               label="Monthly billable credits"
               used={monthToDateEvents}
@@ -305,7 +303,7 @@ export default function BillingUsagePage() {
             <Meter
               label="AI credits"
               used={currentUsage.aiCreditsUsed ?? 0}
-              limit={normalizeLimit(currentUsage.aiCreditLimit)}
+              limit={currentUsage.aiCreditLimit > 0 ? currentUsage.aiCreditLimit : 5000}
               format={formatCompact}
               hint={
                 normalizeLimit(currentUsage.aiCreditLimit) === null
@@ -332,7 +330,7 @@ export default function BillingUsagePage() {
           </div>
         </Panel>
 
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           <Panel
             title="Activity calendar"
             description="Last 12 weeks of ingestion, day by day."
@@ -343,7 +341,7 @@ export default function BillingUsagePage() {
 
           <Panel title="Forecast" description="Where this cycle lands at the current run rate." icon={TrendingUp}>
             <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-1">
+              <div className="min-w-0 flex flex-col gap-1">
                 <dt className="text-[12px] text-[var(--text3)]">
                   Projected total credits
                 </dt>
@@ -351,7 +349,7 @@ export default function BillingUsagePage() {
                   {formatNumber(projectedMonthEnd)}
                 </dd>
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="min-w-0 flex flex-col gap-1">
                 <dt className="text-[12px] text-[var(--text3)]">
                   Daily run rate
                 </dt>

@@ -1,8 +1,9 @@
 /* Hallmark · pre-emit critique: P5 H4 E5 S5 R5 V4 */
 "use client";
+import { m } from '@/shared/motion/elements';
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LazyMotion, domAnimation, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { ORGANIZATION_SETUP_FLAG } from "../services/post-login-setup-flag";
 

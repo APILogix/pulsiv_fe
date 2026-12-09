@@ -1,0 +1,97 @@
+/* LynkTrace reliability console. All UI palettes and metrics live here.
+   The document loads this before React; portals inherit from html. */
+:root {
+  --sans: 'Public Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: var(--sans);
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --space-0: 0; --space-1: 4px; --space-2: 8px; --space-3: 12px;
+  --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --type-micro: 11px; --type-caption: 12px; --type-ui: 13px; --type-body: 14px;
+  --type-section: 16px; --type-title: 26px; --type-metric: 30px;
+  --leading-caption: 1.5; --leading-body: 1.5; --leading-title: 1.23;
+  --photo-scrim: rgba(0,0,0,.6); --photo-fg: #ffffff;
+  --logo-white: #ffffff; --logo-ink: #e4e4e7; --logo-muted: #a1a1aa;
+  --logo-edge: #71717a; --logo-bg: #09090b; --logo-border: #27272a;
+  --radius: 8px; --radius-lg: 12px; --radius-modal: 16px;
+  --z-base: 0; --z-sticky: 10; --z-navigation: 30; --z-overlay: 100; --z-popover: 110; --z-toast: 120;
+  --duration-fast: 120ms; --duration-base: 160ms; --duration-enter: 200ms; --duration-exit: 160ms; --duration-slow: 240ms;
+  --ease-enter: cubic-bezier(.22,1,.36,1); --ease-exit: cubic-bezier(.4,0,1,1);
+  --ease-product: var(--ease-enter); --duration-product: var(--duration-base);
+  --app-header-height: 60px; --control-size: 44px; --header-height: 60px; --rail-width: 64px; --flyout-width: 232px;
+  --sidebar-width: 232px; --sidebar-rail: 64px; --project-nav-width: 232px; --project-nav-rail: 60px;
+  --focus-rail: min(100% - 48px, 720px); --data-rail: 1440px;
+  --row-height: 48px; --nav-item-height: 36px; --page-gutter: 24px;
+}
+:root, :root[data-theme="light"] {
+  --bg: #f4f2ee; --bg1: #fffefa; --bg2: #efede7; --bg3: #eae7df;
+  --border: #dedbd3; --border2: #788aa3;
+  --text: #172333; --text2: #485b73; --text3: #50637b;
+  --brand: #315fc5; --brand-d: #244da7; --brand-fg: #ffffff;
+  --brand-bg: #e5edfc; --brand-glow: #b5c8f3;
+  --ai: #076b79; --ai-d: #075665; --ai-fg: #ffffff; --ai-bg: #e0f2f4;
+  --green: #08744f; --green-d: #05623f; --green-bg: #e1f3e9;
+  --red: #b52d43; --red-d: #952338; --red-bg: #fce9ed;
+  --amber: #805400; --amber-bg: #fff1d3;
+  --blue: #315fc5; --blue-bg: #e5edfc; --violet: #6d49a5; --violet-bg: #eee8f8;
+  --danger-fill: #b52d43; --danger-hover: #952338; --danger-fg: #ffffff;
+  --success-fill: #08744f; --success-fg: #ffffff;
+  --sidebar: #ebe9e3;
+  --provider-slack: #4a154b; --provider-teams: #6264a7; --provider-discord: #5865f2; --provider-whatsapp: #08744f;
+  --shadow-card: 0 2px 4px rgba(23,35,51,.035);
+  --shadow-modal: 0 24px 72px -12px rgba(23,35,51,.24), 0 4px 12px rgba(23,35,51,.07);
+  --shadow-toast: 0 8px 28px rgba(23,35,51,.16);
+  --overlay: rgba(16,25,38,.42);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #17191c; --bg1: #202327; --bg2: #292d32; --bg3: #343a41;
+  --border: #3b4148; --border2: #8492a4;
+  --text: #eef3fb; --text2: #bfcbde; --text3: #a5b5cd;
+  --brand: #a6bfff; --brand-d: #bed0ff; --brand-fg: #17294d;
+  --brand-bg: #2c3d61; --brand-glow: #4c6596;
+  --ai: #7ad9e2; --ai-d: #5bc7d2; --ai-fg: #12323a; --ai-bg: #173c43;
+  --green: #7ce0b4; --green-d: #57cb99; --green-bg: #1b3c31;
+  --red: #ffa1b1; --red-d: #ffbdc7; --red-bg: #482a38;
+  --amber: #f2d18a; --amber-bg: #453a22;
+  --blue: #a6bfff; --blue-bg: #2c3d61; --violet: #d0b7ff; --violet-bg: #3b3055;
+  --danger-fill: #b52d43; --danger-hover: #952338; --danger-fg: #ffffff;
+  --success-fill: #08744f; --success-fg: #ffffff;
+  --sidebar: #1c1f22;
+  --provider-slack: #ed7ca5; --provider-teams: #b7b9f0; --provider-discord: #a6b4ff; --provider-whatsapp: #7ce0b4;
+  --shadow-card: 0 1px 3px rgba(0,0,0,.12);
+  --shadow-modal: 0 24px 72px -12px rgba(0,0,0,.65);
+  --shadow-toast: 0 8px 28px rgba(0,0,0,.4);
+  --overlay: rgba(4,9,17,.7);
+  color-scheme: dark;
+}
+/* Canonical roles plus compatibility aliases used by existing pages. */
+:root[data-theme], :root {
+  --canvas: var(--bg); --surface: var(--bg1); --surface-raised: var(--bg2);
+  --ink: var(--text); --text-muted: var(--text2);
+  --success: var(--green); --warning: var(--amber); --danger: var(--red);
+  --background: var(--bg); --foreground: var(--text);
+  --card: var(--bg1); --card-foreground: var(--text);
+  --popover: var(--bg1); --popover-foreground: var(--text);
+  --secondary: var(--bg2); --secondary-foreground: var(--text);
+  --muted: var(--bg2); --muted-foreground: var(--text2);
+  --accent: var(--bg3); --accent-foreground: var(--text);
+  --primary: var(--brand); --primary-foreground: var(--brand-fg);
+  --destructive: var(--red); --destructive-foreground: var(--danger-fg);
+  --input: var(--border2); --ring: var(--brand);
+  --sidebar-foreground: var(--text); --sidebar-primary: var(--brand); --sidebar-primary-foreground: var(--brand-fg);
+  --sidebar-accent: var(--bg2); --sidebar-accent-foreground: var(--text); --sidebar-border: var(--border); --sidebar-ring: var(--brand);
+  --chart-1: var(--brand); --chart-2: var(--ai); --chart-3: var(--green);
+  --chart-4: var(--amber); --chart-5: var(--violet); --chart-6: var(--blue); --get: var(--blue);
+  --provider-slack-bg: color-mix(in srgb, var(--provider-slack) 10%, var(--bg1));
+  --provider-teams-bg: color-mix(in srgb, var(--provider-teams) 10%, var(--bg1));
+  --provider-discord-bg: color-mix(in srgb, var(--provider-discord) 10%, var(--bg1));
+  --provider-whatsapp-bg: color-mix(in srgb, var(--provider-whatsapp) 10%, var(--bg1));
+  accent-color: var(--brand);
+}
+@media (prefers-contrast: more) {
+  :root[data-theme="light"] { --text2: #263c58; --text3: #354d6c; --border: #7f8ea4; }
+  :root[data-theme="dark"] { --text2: #e6eefb; --text3: #d2e0f5; --border: #8598b4; }
+}
+@media (max-width: 767px) {
+  :root[data-theme] { --type-title: 22px; --app-header-height: 104px; --header-height: 56px; --page-gutter: 16px; --focus-rail: min(100% - 32px,720px); }
+}

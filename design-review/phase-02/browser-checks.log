@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Stored light preference before React, despite dark OS",
+    "passed": true,
+    "actual": {
+      "theme": "light",
+      "scheme": "light",
+      "background": "rgb(245, 247, 250)",
+      "boot": true
+    }
+  },
+  {
+    "name": "Manual toggle persists",
+    "passed": true
+  },
+  {
+    "name": "Manual selection survives reload",
+    "passed": true
+  },
+  {
+    "name": "System preference responds to OS changes",
+    "passed": true
+  },
+  {
+    "name": "Manual choice stays independent of OS preference",
+    "passed": true
+  },
+  {
+    "name": "A real sibling-tab storage change updates the theme",
+    "passed": true
+  },
+  {
+    "name": "Disabled storage falls back to the current OS theme",
+    "passed": true
+  },
+  {
+    "name": "Manual toggle still works with disabled storage",
+    "passed": true
+  }
+]

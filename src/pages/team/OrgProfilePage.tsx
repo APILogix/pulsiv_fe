@@ -424,7 +424,7 @@ export default function OrgProfilePage() {
   if (isError && !org) {
     return (
       <WorkspacePage>
-        <ProjectPageHeader title="Organization" description="Access, security, and usage for this organization." />
+        <ProjectPageHeader title="Organization" />
         <Sheet label="Organization">
           <SheetError
             title="Could not load this organization"
@@ -439,7 +439,7 @@ export default function OrgProfilePage() {
   if (isLoading || !org) {
     return (
       <WorkspacePage>
-        <ProjectPageHeader title="Organization" description="Access, security, and usage for this organization." />
+        <ProjectPageHeader title="Organization" />
         <Readouts
           loading
           cells={[
@@ -461,7 +461,11 @@ export default function OrgProfilePage() {
   const controlsInPlace = controls.filter((control) => control.state === "enforced" || control.state === "active").length;
   const controlsNeedingAttention = controls.filter((control) => control.state === "partial").length;
 
-  const memberCount = limits?.limits?.members?.used || billing?.usage?.activeMembers || 0;
+  const rawActiveMembers =
+    typeof billing?.usage?.activeMembers === "object"
+      ? billing?.usage?.activeMembers?.used
+      : billing?.usage?.activeMembers;
+  const memberCount = limits?.limits?.members?.used || rawActiveMembers || 0;
   const memberLimit = limits?.limits?.members?.limit ?? null;
   const pendingInvites = billing?.usage?.pendingInvitations ?? 0;
   const eventsUsed = limits?.limits?.eventsMonthly?.used ?? 0;
@@ -535,7 +539,6 @@ export default function OrgProfilePage() {
             {org.status}
           </Pill>
         }
-        description="Access, security, and usage for this organization."
         meta={[
           { label: "Slug", value: `@${org.slug}`, mono: true },
           planLabel ? { label: "Plan", value: <span className="first-letter:uppercase">{planLabel}</span> } : null,
@@ -549,7 +552,7 @@ export default function OrgProfilePage() {
               <Link to={href("settings")}>Settings</Link>
             </UiButton>
             <UiButton asChild size="lg">
-              <Link to={href("team")}>Manage team</Link>
+              <Link to={href("members")}>Manage members</Link>
             </UiButton>
           </>
         }
@@ -557,7 +560,7 @@ export default function OrgProfilePage() {
 
       <Readouts cells={readouts} label="Organization summary" />
 
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Sheet
           title="Access controls"
           description="Every control that decides who gets in and what is recorded. Each row links to the page that changes it."
@@ -612,13 +615,13 @@ export default function OrgProfilePage() {
           }
         >
           {limitsLoading ? (
-            <div role="status" aria-label="Loading plan usage" className="flex flex-col gap-5">
+            <div role="status" aria-label="Loading plan usage" className="min-w-0 flex flex-col gap-5">
               {Array.from({ length: 4 }, (_, index) => (
                 <span key={index} aria-hidden="true" className="loading-skeleton block h-8 w-full rounded-[4px]" />
               ))}
             </div>
           ) : limits ? (
-            <div className="flex flex-col gap-5">
+            <div className="min-w-0 flex flex-col gap-5">
               <Meter
                 label="Credits"
                 used={eventsUsed}
@@ -637,7 +640,7 @@ export default function OrgProfilePage() {
         </Panel>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         <Sheet
           title="Recent activity"
           description="Latest privileged actions in the audit log."
@@ -671,7 +674,7 @@ export default function OrgProfilePage() {
                       {` · ${entry.entityName || entry.entityType}`}
                     </p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-3">
+                  <div className="min-w-0 flex shrink-0 items-center gap-3">
                     <Pill tone={auditTone(entry.status)}>{entry.status}</Pill>
                     <span className="hidden font-[family-name:var(--mono)] text-[11.5px] tabular-nums text-[var(--text3)] sm:inline">
                       <Timestamp value={entry.createdAt} />
@@ -715,7 +718,7 @@ export default function OrgProfilePage() {
                       {event.ipAddress ?? "No IP recorded"}
                     </p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-3">
+                  <div className="min-w-0 flex shrink-0 items-center gap-3">
                     <Pill tone={SEVERITY_TONE[event.severity] ?? "neutral"} dot={event.severity === "critical"}>
                       {event.severity}
                     </Pill>
@@ -732,7 +735,7 @@ export default function OrgProfilePage() {
 
       <section aria-labelledby="org-profile-heading" className={`${SETTINGS_COLUMN} flex flex-col gap-6 pt-2`}>
         <div>
-          <h2 id="org-profile-heading" className="text-[15px] font-semibold tracking-[-0.015em] text-[var(--text)]">
+          <h2 id="org-profile-heading" className="text-[length:var(--type-section)] font-semibold tracking-[-0.02em] text-[var(--text)]">
             Profile and ownership
           </h2>
           <p className="mt-1 text-[13px] text-[var(--text2)]">How the organization appears to members and on billing documents.</p>

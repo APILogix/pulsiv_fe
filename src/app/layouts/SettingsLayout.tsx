@@ -1,3 +1,4 @@
+import type { AccountOverview } from "@/modules/auth/api/account.api";
 import { useRef } from 'react';
 import { Outlet, useLocation, Link, NavLink } from 'react-router';
 import { CheckCircle2, ChevronRight, ShieldCheck, User } from 'lucide-react';
@@ -5,14 +6,18 @@ import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 
 import { findAvatarMenuItem, accountNavGroups } from './AppHeader/AvatarDropdown';
-import { RouteBoundary, useScrollRestoration } from '@/shared/motion';
+import { RouteBoundary } from "@/shared/motion/LoadingBoundary";
+import { useScrollRestoration } from "@/shared/motion/scroll";
 
 import { useAuth } from '@/modules/auth/hooks/useAuth';
 import { accountApi } from '@/modules/auth/api/account.api';
+import { ThemeSwitcher } from '@/theme/ThemeSwitcher';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function SettingsLayout() {
   const location = useLocation();
+  const sections = location.pathname.split('/').filter(Boolean);
+  const showAppearance = sections.at(-2) === 'account' && ['overview', 'profile'].includes(sections.at(-1) ?? '');
   const breadcrumb = findAvatarMenuItem(location.pathname);
   const scrollRef = useRef<HTMLDivElement>(null);
   useScrollRestoration(scrollRef);
@@ -32,14 +37,14 @@ export default function SettingsLayout() {
     staleTime: 60_000,
   });
 
-  const overview = ((rawOverview as any)?.data && (rawOverview as any)?.user === undefined
-    ? (rawOverview as any).data
+  const overview = ((rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)?.data && (rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)?.user === undefined
+    ? (rawOverview as (AccountOverview & { data?: AccountOverview }) | undefined)!.data
     : rawOverview);
 
   const mfaEnabled = overview?.mfa_summary?.enabled ?? false;
   const sessionsCount = overview?.sessions?.active_count;
   const backupCodesRemaining = overview?.backup_codes?.remaining ?? overview?.security_health?.checks?.backup_codes_remaining;
-  const passkeyCount = overview?.passkeys?.count ?? overview?.mfa_summary?.methods?.filter((m: any) => m?.method === 'security_key')?.length;
+  const passkeyCount = overview?.passkeys?.count ?? overview?.mfa_summary?.methods?.filter((m) => m?.method === 'security_key')?.length;
 
   return (
     <div ref={scrollRef} className="scroll-region flex-1 overflow-y-auto">
@@ -73,7 +78,7 @@ export default function SettingsLayout() {
                   key={item.path}
                   to={item.path}
                   className={clsx(
-                    'flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors',
+                    'flex min-h-11 shrink-0 items-center gap-2 rounded-[var(--radius)] px-3.5 py-1.5 text-[12px] font-medium transition-colors',
                     isActive
                       ? 'bg-[var(--brand)] text-[var(--brand-fg)]'
                       : 'bg-[var(--bg2)] text-[var(--text2)] hover:bg-[var(--bg3)] hover:text-[var(--text)]',
@@ -88,7 +93,7 @@ export default function SettingsLayout() {
         </div>
 
         {/* Two-Column Master / Detail Layout */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[280px_minmax(0,1fr)] xl:gap-10">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[232px_minmax(0,1fr)] xl:gap-10">
           {/* Left Column: Account Navigation Sidebar */}
           <aside className="sticky top-6 hidden lg:flex lg:flex-col lg:gap-5">
             {/* Identity Card */}
@@ -103,7 +108,7 @@ export default function SettingsLayout() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className="truncate text-[14px] font-semibold text-[var(--text)]">
-                      {fullName || 'Sentinel Member'}
+                      {fullName || 'LynkTrace Member'}
                     </span>
                     <CheckCircle2 className="size-3.5 shrink-0 text-[var(--green)]" />
                   </div>
@@ -211,9 +216,11 @@ export default function SettingsLayout() {
 
           {/* Right Column: Main Content Canvas */}
           <main className="min-w-0 flex-1">
+
             <RouteBoundary scope="page">
               <Outlet />
             </RouteBoundary>
+            {showAppearance && (<section className="mt-6 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4" aria-label="Appearance"><h2 className="mb-3 text-sm font-medium">Appearance</h2><ThemeSwitcher variant="cards" /></section>)}
           </main>
         </div>
       </div>

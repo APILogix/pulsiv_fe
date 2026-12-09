@@ -1,6 +1,7 @@
 import { apiClient } from "@/infrastructure/api-client/axios";
 import type {
   ErrorGroup,
+  ErrorGroupSeverity,
   ErrorGroupHistoryItem,
   RelatedErrorEvent,
   ErrorGroupFilterState,
@@ -8,7 +9,7 @@ import type {
   ErrorGroupDetail,
 } from "../types/error-group";
 
-function isRecord(value: unknown): value is Record<string, any> {
+function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
@@ -35,7 +36,7 @@ function pickArrayPayload(payload: unknown): unknown[] {
   return [];
 }
 
-function normalizeErrorGroup(raw: any): ErrorGroup {
+function normalizeErrorGroup(raw: unknown): ErrorGroup {
   if (!isRecord(raw)) {
     throw new Error("Invalid error-group response");
   }
@@ -43,25 +44,25 @@ function normalizeErrorGroup(raw: any): ErrorGroup {
   if (!id) throw new Error("Invalid error-group response");
 
   const publicId = raw.publicId ?? raw.public_id ?? undefined;
-  const occ = raw.occurrences && typeof raw.occurrences === "object" ? raw.occurrences : {};
+  const occ = (raw.occurrences && typeof raw.occurrences === "object" ? raw.occurrences : {}) as Record<string, unknown>;
   const firstSeen = occ.firstSeenAt ?? raw.firstSeen ?? raw.firstSeenAt ?? raw.first_seen_at;
   const lastSeen = occ.lastSeenAt ?? raw.lastSeen ?? raw.lastSeenAt ?? raw.last_seen_at;
   const occurrenceCount = Number(occ.count ?? raw.occurrenceCount ?? raw.occurrence_count ?? 1);
 
-  const sevObj = raw.severity && typeof raw.severity === "object" ? raw.severity : {};
-  const highestSev = String(sevObj.highest ?? raw.highestSeverity ?? raw.highest_severity ?? "error").toLowerCase() as any;
-  const latestSev = String(sevObj.latest ?? raw.latestSeverity ?? raw.latest_severity ?? "error").toLowerCase() as any;
+  const sevObj = (raw.severity && typeof raw.severity === "object" ? raw.severity : {}) as Record<string, unknown>;
+  const highestSev = String(sevObj.highest ?? raw.highestSeverity ?? raw.highest_severity ?? "error").toLowerCase() as ErrorGroupSeverity;
+  const latestSev = String(sevObj.latest ?? raw.latestSeverity ?? raw.latest_severity ?? "error").toLowerCase() as ErrorGroupSeverity;
 
-  const regObj = raw.regression && typeof raw.regression === "object" ? raw.regression : {};
+  const regObj = (raw.regression && typeof raw.regression === "object" ? raw.regression : {}) as Record<string, unknown>;
   const regressionCount = Number(regObj.count ?? raw.regressionCount ?? raw.regression_count ?? 0);
   const lastRegressedAt = regObj.lastRegressedAt ?? raw.lastRegressedAt ?? raw.last_regressed_at ?? null;
 
-  const relObj = raw.release && typeof raw.release === "object" ? raw.release : {};
+  const relObj = (raw.release && typeof raw.release === "object" ? raw.release : {}) as Record<string, unknown>;
   const latestRelease = relObj.latest ?? raw.latestRelease ?? raw.latest_release ?? null;
   const resolvedRelease = relObj.resolvedIn ?? raw.resolvedRelease ?? raw.resolved_release ?? null;
 
-  const evtObj = raw.latestEvent && typeof raw.latestEvent === "object" ? raw.latestEvent : {};
-  const traceObj = evtObj.trace && typeof evtObj.trace === "object" ? evtObj.trace : {};
+  const evtObj = (raw.latestEvent && typeof raw.latestEvent === "object" ? raw.latestEvent : {}) as Record<string, unknown>;
+  const traceObj = (evtObj.trace && typeof evtObj.trace === "object" ? evtObj.trace : {}) as Record<string, unknown>;
   const lastErrorName = evtObj.errorName ?? raw.lastErrorName ?? raw.last_error_name ?? "Error";
   const lastErrorMessage = evtObj.message ?? raw.lastErrorMessage ?? raw.last_error_message ?? "";
   const lastStatusCode = evtObj.statusCode ?? raw.lastStatusCode ?? raw.last_status_code ?? null;
@@ -138,34 +139,34 @@ function normalizeErrorGroup(raw: any): ErrorGroup {
     resolvedRelease,
     mergedInto: raw.mergedInto ?? raw.merged_into ?? null,
     isMerged: Boolean(raw.isMerged ?? raw.is_merged),
-  };
+  } as ErrorGroup;
 }
 
-function normalizeHistoryItem(raw: any): ErrorGroupHistoryItem {
-  if (!raw || typeof raw !== "object" || typeof raw.id !== "string") {
+function normalizeHistoryItem(raw: unknown): ErrorGroupHistoryItem {
+  if (!raw || typeof raw !== "object" || typeof (raw as { id?: unknown }).id !== "string") {
     throw new Error("Invalid error-group history response");
   }
   return {
-    ...raw,
-    id: raw.id,
-    groupId: raw.groupId ?? raw.group_id,
-    actor: raw.actor ?? raw.actor_id ?? "System",
-    timestamp: raw.timestamp ?? raw.created_at,
-    action: raw.action,
-    oldValue: raw.oldValue ?? raw.old_value,
-    newValue: raw.newValue ?? raw.new_value,
-    metadata: raw.metadata ?? {},
-    previousStatus: raw.previousStatus ?? raw.previous_status ?? null,
-    newStatus: raw.newStatus ?? raw.new_status ?? null,
-    eventId: raw.eventId ?? raw.event_id ?? null,
-    release: raw.release ?? null,
-    occurredAt: raw.occurredAt ?? raw.occurred_at ?? null,
-    reason: raw.reason ?? null,
-  };
+    ...(raw as Record<string, unknown>),
+    id: (raw as Record<string, unknown>).id,
+    groupId: (raw as Record<string, unknown>).groupId ?? (raw as Record<string, unknown>).group_id,
+    actor: (raw as Record<string, unknown>).actor ?? (raw as Record<string, unknown>).actor_id ?? "System",
+    timestamp: (raw as Record<string, unknown>).timestamp ?? (raw as Record<string, unknown>).created_at,
+    action: (raw as Record<string, unknown>).action,
+    oldValue: (raw as Record<string, unknown>).oldValue ?? (raw as Record<string, unknown>).old_value,
+    newValue: (raw as Record<string, unknown>).newValue ?? (raw as Record<string, unknown>).new_value,
+    metadata: (raw as Record<string, unknown>).metadata ?? {},
+    previousStatus: (raw as Record<string, unknown>).previousStatus ?? (raw as Record<string, unknown>).previous_status ?? null,
+    newStatus: (raw as Record<string, unknown>).newStatus ?? (raw as Record<string, unknown>).new_status ?? null,
+    eventId: (raw as Record<string, unknown>).eventId ?? (raw as Record<string, unknown>).event_id ?? null,
+    release: (raw as Record<string, unknown>).release ?? null,
+    occurredAt: (raw as Record<string, unknown>).occurredAt ?? (raw as Record<string, unknown>).occurred_at ?? null,
+    reason: (raw as Record<string, unknown>).reason ?? null,
+  } as ErrorGroupHistoryItem;
 }
 
-function listPayload(response: any): any[] {
-  const items = pickArrayPayload(response?.data ?? response);
+function listPayload(response: unknown): unknown[] {
+  const items = pickArrayPayload((response as { data?: unknown })?.data ?? response);
   return items;
 }
 

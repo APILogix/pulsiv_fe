@@ -86,7 +86,7 @@ export function InstrumentationTab({ instrumentation, onChange }: Instrumentatio
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <SectionBanner
         title="Auto-instrumentation"
         definition="The SDK patches HTTP frameworks, database drivers, and ORMs when the process starts, so they emit tracing spans without manual instrumentation code."
@@ -94,7 +94,7 @@ export function InstrumentationTab({ instrumentation, onChange }: Instrumentatio
         Choose which Node.js modules, web frameworks, and database drivers the SDK patches.
       </SectionBanner>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="min-w-0 flex flex-wrap items-center gap-2">
         <SearchField
           value={search}
           onChange={setSearch}
@@ -149,9 +149,9 @@ export function InstrumentationTab({ instrumentation, onChange }: Instrumentatio
               {visible.map((item) => {
                 const isActive = instrumentation[item.key];
                 return (
-                  <div key={item.key} className="flex items-center justify-between gap-6 px-5 py-3.5">
+                  <div key={item.key} className="min-w-0 flex items-center justify-between gap-6 px-5 py-3.5">
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                      <div className="min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-1">
                         <span className="text-[13px] font-medium text-[var(--text)]">{item.label}</span>
                         <FieldTooltip label={item.label} definition={item.tooltip} />
                         <code className="font-[family-name:var(--mono)] text-[11.5px] text-[var(--text3)]">{item.key}</code>

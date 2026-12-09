@@ -42,8 +42,8 @@ const ALL_FEATURES: FeatureToggleDef[] = [
   {
     key: 'logging',
     label: 'Structured logging',
-    tooltip: "Ships your application's structured log entries (info, warn, error, debug) to Pulse for centralized search and alerting.",
-    onDesc: 'Structured log events are shipped to Pulse.',
+    tooltip: "Ships your application's structured log entries (info, warn, error, debug) to LynkTrace for centralized search and alerting.",
+    onDesc: 'Structured log events are shipped to LynkTrace.',
     offDesc: 'Logs are only printed locally to stdout/stderr.',
     cost: '~ 0.1% CPU',
     sdkReq: 'Node/Web/Python v1.2+',
@@ -52,7 +52,7 @@ const ALL_FEATURES: FeatureToggleDef[] = [
   {
     key: 'metrics',
     label: 'Metrics collection',
-    tooltip: 'Collects custom counters, gauges, histograms, and system-level metrics (CPU, memory, disk) and ships them to Pulse.',
+    tooltip: 'Collects custom counters, gauges, histograms, and system-level metrics (CPU, memory, disk) and ships them to LynkTrace.',
     onDesc: 'Runtime and custom telemetry metrics are collected.',
     offDesc: 'Metrics collection is disabled.',
     cost: '~ 0.05% CPU',
@@ -88,17 +88,6 @@ const ALL_FEATURES: FeatureToggleDef[] = [
     cost: '~ 1.8% CPU',
     sdkReq: 'Node/Python/iOS v2.0+',
     requires: 'tracing',
-    category: 'advanced',
-  },
-  {
-    key: 'sessionReplay',
-    label: 'Session replay',
-    tooltip: 'Records and replays user browser sessions (frontend SDK only). Captures DOM mutations and network requests.',
-    onDesc: 'Browser DOM mutations and clicks are recorded.',
-    offDesc: 'Session replay is disabled.',
-    cost: '~ 2.5% CPU',
-    sdkReq: 'Web browser SDK v2.0+',
-    requires: 'requestCapture',
     category: 'advanced',
   },
   {
@@ -160,9 +149,9 @@ function FeatureRow({
   const unmet = Boolean(def.requires && isEnabled && !features[def.requires]);
 
   return (
-    <div className="flex items-start justify-between gap-6 px-5 py-3.5">
+    <div className="min-w-0 flex items-start justify-between gap-6 px-5 py-3.5">
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+        <div className="min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-1">
           <span className="text-[13px] font-medium text-[var(--text)]">{def.label}</span>
           <FieldTooltip label={def.label} definition={def.tooltip} />
           {requiredLabel && (
@@ -205,7 +194,7 @@ export function FeaturesTab({ features, onChange }: FeaturesTabProps) {
   const countOn = (list: FeatureToggleDef[]) => list.filter((f) => features[f.key]).length;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <SectionBanner
         title="Features"
         definition="Selectively activate telemetry engines without modifying code. Settings take effect upon SDK cache refresh."
@@ -213,7 +202,7 @@ export function FeaturesTab({ features, onChange }: FeaturesTabProps) {
         Primary capture switches for errors, logs, traces, and metrics.
       </SectionBanner>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="min-w-0 flex flex-wrap items-center gap-2">
         <SearchField value={filter} onChange={setFilter} placeholder="Filter features" label="Filter telemetry features" />
         <ToolbarCount>
           {countOn(ALL_FEATURES)} of {ALL_FEATURES.length} on

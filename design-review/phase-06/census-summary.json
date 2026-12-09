@@ -1,0 +1,30 @@
+{
+  "samples": 1152,
+  "distinctCandidates": 144,
+  "expectedCandidates": 144,
+  "missing": [],
+  "screenshots": 576,
+  "widths": [
+    1440,
+    1024,
+    768,
+    360
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "themeFailures": 0,
+  "documentOverflow": 0,
+  "mainOverflow": 0,
+  "hiddenRoutes": 0,
+  "undersizedPrimaryControls": 0,
+  "unexpectedBoundary": 0,
+  "recordedExceptions": 0,
+  "redirectedCandidates": [
+    "CreateProjectWizardPage",
+    "WebhooksPage",
+    "WebhookDetailPage",
+    "AccountUnlockConfirmPage"
+  ]
+}

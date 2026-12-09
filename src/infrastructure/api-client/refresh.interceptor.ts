@@ -23,7 +23,7 @@ const LOGIN_ENDPOINTS = ['/auth/login', '/auth/login/mfa', '/auth/login/backup-c
 let isRefreshing = false;
 let signedOutToastShown = false;
 let queuedRequests: Array<{
-  resolve: (value: any) => void;
+  resolve: (value: unknown) => void;
   reject: (error: unknown) => void;
   config: InternalAxiosRequestConfig;
 }> = [];

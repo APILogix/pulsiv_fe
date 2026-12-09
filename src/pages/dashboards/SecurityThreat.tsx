@@ -80,7 +80,7 @@ const PATTERN_STATE: Record<Pattern, State> = { "Credential stuffing": "bad", "T
 
 function SourceDetail({ s }: { s: Source }) {
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="min-w-0 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0">
         <Facts
           items={[
@@ -101,7 +101,7 @@ function SourceDetail({ s }: { s: Source }) {
           />
         </div>
       </div>
-      <div className="flex flex-col gap-3">
+      <div className="min-w-0 flex flex-col gap-3">
         {s.state === "bad" && (
           <ModelNote
             title="Same password list, two networks"
@@ -111,7 +111,7 @@ function SourceDetail({ s }: { s: Source }) {
             {s.ip} and its pair try the same 1,900 email addresses in the same order, 40ms apart. No attempt has succeeded.
           </ModelNote>
         )}
-        <div className="flex flex-wrap gap-2">
+        <div className="min-w-0 flex flex-wrap gap-2">
           <BoardButton onClick={() => toast(`${s.ip} ${s.blocked ? "unblocked" : "blocked for 24h"} (sample)`)}>
             {s.blocked ? "Unblock" : "Block for 24h"}
           </BoardButton>
@@ -178,7 +178,7 @@ export default function SecurityThreat() {
         />
       </Panel>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Panel title="Sensitive endpoints" meta="Failed attempts, 24h">
           <RankList
             label="Sensitive endpoints ranked by failed attempts"

@@ -1,111 +1,68 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { themeRuntime, type ThemePreference } from './runtime';
 
-/**
- * Sentinel theming model — sentinel-design.md §1.
- *
- * The product ships TWO DARK developer themes of one identity:
- *   • indigo (default, flagship) — brand channel = #7c6cf5
- *   • mono   ("Null")           — brand channel = #fafafa
- *
- * There is no light theme and no `prefers-color-scheme` behaviour: both themes
- * are dark, so there is no system light to respect. Readability for
- * sunlight/low-vision is handled by the `prefers-contrast: more` block in
- * index.css, not by a third palette.
- *
- * Theme flips are INSTANT HARD CUTS — transitions are suppressed for one frame
- * while the tokens swap (§9), because a mid-swap colour fade reads as a glitch.
- */
-
-/* ── Types ────────────────────────────────────────────── */
-export type SentinelTheme = 'indigo' | 'mono';
-
-/** Legacy values still accepted by setTheme(); they normalise to `indigo`. */
-type LegacyTheme = 'dark' | 'light' | 'system';
-export type Theme = SentinelTheme | LegacyTheme;
-
+export type SentinelTheme = 'light' | 'dark';
+export type Theme = SentinelTheme | 'system' | 'indigo' | 'mono';
 interface ThemeContextValue {
-  /** The active Sentinel theme. */
   theme: SentinelTheme;
-  /** Set the theme. Legacy values ('dark' | 'light' | 'system') → 'indigo'. */
   setTheme: (theme: Theme) => void;
-  /** Flip between the two dark themes. */
   toggleTheme: () => void;
-  /**
-   * @deprecated Sentinel is dark-only; this always returns 'dark'.
-   * Use `theme` ('indigo' | 'mono') instead.
-   */
-  resolvedTheme: 'dark' | 'light';
+  resolvedTheme: SentinelTheme;
+  preference: ThemePreference;
 }
-
-/* ── Context ───────────────────────────────────────────── */
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
-
-export const THEME_STORAGE_KEY = 'sentinel-theme';
-export const SENTINEL_THEMES: SentinelTheme[] = ['mono'];
-export const DEFAULT_THEME: SentinelTheme = 'mono';
-
+export const THEME_STORAGE_KEY = 'lynktrace-theme';
+export const LEGACY_THEME_STORAGE_KEY = 'sentinel-theme';
+export const LYNKTRACE_THEMES: SentinelTheme[] = ['light', 'dark'];
+export const SENTINEL_THEMES = LYNKTRACE_THEMES;
+export const DEFAULT_THEME: SentinelTheme = 'light';
 export const THEME_META: Record<SentinelTheme, { label: string; swatch: string; description: string }> = {
-  indigo: {
-    label: 'Indigo',
-    swatch: '#7c6cf5',
-    description: 'The flagship. Deep blue-charcoal, glowing AI channel.',
-  },
-  mono: {
-    label: 'Mono',
-    swatch: '#fafafa',
-    description: 'Chrome drained to zinc; the product channel speaks in white.',
-  },
+  light: { label: 'Light', swatch: 'var(--bg1)', description: 'Clear paper surfaces for work in daylight.' },
+  dark: { label: 'Dark', swatch: 'var(--bg)', description: 'Layered slate for focused work after hours.' },
 };
 
-export function normalizeTheme(_value?: string | null): SentinelTheme {
-  return 'mono';
+export function normalizeTheme(value?: string | null): SentinelTheme {
+  return themeRuntime().resolve(value);
 }
-
-/**
- * Apply the theme as a hard cut: set data-theme to mono.
- */
-export function applyTheme(_next: SentinelTheme = 'mono') {
+export function applyTheme(next: SentinelTheme = DEFAULT_THEME) {
   if (typeof document === 'undefined') return;
-  const root = document.documentElement;
-
-  root.setAttribute('data-theme', 'mono');
-  document.getElementById('sentinel-root')?.setAttribute('data-theme', 'mono');
-  root.style.colorScheme = 'dark';
+  themeRuntime().apply(next);
+  // Portals and newly mounted route roots inherit the one theme on html.
+  document.querySelectorAll('#lynktrace-root[data-theme], #sentinel-root[data-theme]').forEach((el) => el.removeAttribute('data-theme'));
 }
-
-/* ── Provider ──────────────────────────────────────────── */
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme] = useState<SentinelTheme>('mono');
-
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [preference, setPreference] = useState<ThemePreference>(() => themeRuntime().read());
+  const [theme, updateTheme] = useState(() => normalizeTheme(preference));
   useEffect(() => {
-    applyTheme('mono');
+    const update = () => { const next = normalizeTheme(preference); applyTheme(next); updateTheme(next); };
+    update();
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, [preference]);
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key === THEME_STORAGE_KEY || event.key === LEGACY_THEME_STORAGE_KEY || event.key === null) setPreference(themeRuntime().read());
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
   }, []);
-
-  const setTheme = useCallback((_next: Theme) => {
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, 'mono');
-    } catch {
-      /* storage disabled */
-    }
-    applyTheme('mono');
+  const setTheme = useCallback((next: Theme) => {
+    const normalized = themeRuntime().normalize(next);
+    setPreference(normalized);
+    const resolved = normalizeTheme(next);
+    updateTheme(resolved);
+    applyTheme(resolved);
+    try { localStorage.setItem(THEME_STORAGE_KEY, normalized); } catch { /* Storage is optional. */ }
   }, []);
-
-  const toggleTheme = useCallback(() => {
-    setTheme('mono');
-  }, [setTheme]);
-
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, resolvedTheme: 'dark' }}>
-      {children}
-    </ThemeContext.Provider>
-  );
-};
-
-/* ── Hook ─────────────────────────────────────────────── */
-export function useTheme(): ThemeContextValue {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error('useTheme must be used within ThemeProvider');
-  return ctx;
+  const toggleTheme = useCallback(() => setTheme(theme === 'dark' ? 'light' : 'dark'), [theme, setTheme]);
+  const value = useMemo(() => ({ theme, preference, setTheme, toggleTheme, resolvedTheme: theme }), [theme, preference, setTheme, toggleTheme]);
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
-
+export function useTheme() {
+  const context = useContext(ThemeContext);
+  if (!context) throw new Error('useTheme must be used within ThemeProvider');
+  return context;
+}
 export default ThemeProvider;
+

@@ -9,7 +9,7 @@ export function useResendVerification() {
     onSuccess: () => {
       toast.success('Verification email sent! Check your inbox.');
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Failed to resend verification email';
       toast.error(message);
     }

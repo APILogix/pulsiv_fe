@@ -90,7 +90,7 @@ function NodeDetail({ x }: { x: InfraNode }) {
   const state = nodeState(x);
   const idle = x.cpu < 20;
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="min-w-0 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         <Facts
           items={[
@@ -205,7 +205,7 @@ export default function InfrastructureCost() {
         />
       </Panel>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Panel title="Cost by service" meta="Per month">
           <SplitBar
             label="Monthly cost by service"

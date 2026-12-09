@@ -18,7 +18,7 @@ export function toPairs(raw: unknown): Array<{ key: string; value: string }> {
 export function PairTable({ title, rows, empty, maxHeight = 288 }: { title: string; rows: { key: string; value: string }[]; empty: string; maxHeight?: number }) {
   return (
     <div className="min-w-0">
-      <h3 className="mb-1.5 text-[13px] font-medium text-[var(--text)]">
+      <h3 className="mb-1.5 text-[length:var(--type-body)] font-medium text-[var(--text)]">
         {title} <span className="font-[family-name:var(--mono)] text-[11px] text-[var(--text3)]">{rows.length}</span>
       </h3>
       {rows.length === 0 ? (
@@ -26,7 +26,7 @@ export function PairTable({ title, rows, empty, maxHeight = 288 }: { title: stri
       ) : (
         <dl className="sidebar-scroll overflow-y-auto border-t border-[var(--border)]" style={{ maxHeight }}>
           {rows.map((r) => (
-            <div key={r.key} className="group grid grid-cols-[minmax(0,200px)_minmax(0,1fr)_20px] items-baseline gap-3 border-b border-[var(--border)] py-2">
+            <div key={r.key} className="min-w-0 group grid grid-cols-[minmax(0,200px)_minmax(0,1fr)_20px] items-baseline gap-3 border-b border-[var(--border)] py-2">
               <dt className="truncate font-[family-name:var(--mono)] text-[12px] text-[var(--text3)]" title={r.key}>{r.key}</dt>
               <dd className="break-all font-[family-name:var(--mono)] text-[12px] text-[var(--text)]">{r.value}</dd>
               <CopyButton value={r.value} label="" className="h-5 w-5 justify-center border-0 p-0 text-[var(--text3)] opacity-0 group-hover:opacity-100 focus-visible:opacity-100" />
@@ -43,7 +43,7 @@ export function RelatedPanel({ id, title = "Related", description, children }: {
   return (
     <section id={id} className="min-w-0 scroll-mt-16 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]">
       <div className="border-b border-[var(--border)] px-5 py-3.5">
-        <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--text)]">{title}</h2>
+        <h2 className="text-[length:var(--type-section)] font-semibold tracking-[-0.02em] text-[var(--text)]">{title}</h2>
         {description && <p className="mt-0.5 text-[12px] text-[var(--text3)]">{description}</p>}
       </div>
       <div className="divide-y divide-[var(--border)]">{children}</div>
@@ -72,7 +72,7 @@ export function RelatedRow({ icon: Icon, tone, label, primary, secondary, href }
   return href ? (
     <Link to={href} className="flex items-center gap-3 px-5 py-2.5 transition-colors hover:bg-[var(--bg2)] focus-visible:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand)]">{body}</Link>
   ) : (
-    <div className="flex items-center gap-3 px-5 py-2.5">{body}</div>
+    <div className="min-w-0 flex items-center gap-3 px-5 py-2.5">{body}</div>
   );
 }
 
@@ -94,7 +94,7 @@ export function AiAnalysisBody({ parsed, analyzing, onAnalyze, subject, reads }:
 }) {
   if (!parsed) {
     return (
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="min-w-0 flex flex-wrap items-center justify-between gap-4">
         <p className="max-w-[60ch] text-[13px] leading-[1.6] text-[var(--text2)]">No analysis yet. The model reads {reads}, then suggests a likely cause.</p>
         <button type="button" className={aiButtonClass} onClick={onAnalyze} disabled={analyzing}>
           <Sparkles className="size-3.5" aria-hidden="true" />
@@ -104,23 +104,23 @@ export function AiAnalysisBody({ parsed, analyzing, onAnalyze, subject, reads }:
     );
   }
   return (
-    <div className="flex flex-col gap-5">
+    <div className="min-w-0 flex flex-col gap-5">
       {parsed.summary && <p className="max-w-[80ch] text-[14px] leading-[1.65] text-[var(--text)]">{parsed.summary}</p>}
       {parsed.rootCause && (
         <div className="rounded-[var(--radius)] bg-[var(--amber-bg)] px-4 py-3">
-          <h3 className="text-[12px] font-medium text-[var(--amber)]">Likely cause</h3>
+          <h3 className="text-[length:var(--type-body)] font-medium text-[var(--amber)]">Likely cause</h3>
           <p className="mt-1 text-[13px] leading-[1.6] text-[var(--text)]">{parsed.rootCause}</p>
         </div>
       )}
       {parsed.recommendations.length > 0 && (
         <div>
-          <h3 className="text-[13px] font-medium text-[var(--text)]">Recommendations</h3>
+          <h3 className="text-[length:var(--type-body)] font-medium text-[var(--text)]">Recommendations</h3>
           <ol className="mt-2 flex list-decimal flex-col gap-1.5 pl-5 text-[13px] leading-[1.6] text-[var(--text2)] marker:font-[family-name:var(--mono)] marker:text-[var(--text3)]">
             {parsed.recommendations.map((item) => <li key={item}>{item}</li>)}
           </ol>
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-3 text-[12px] text-[var(--text3)]">
+      <div className="min-w-0 flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-3 text-[12px] text-[var(--text3)]">
         {parsed.confidence != null && (
           <span>
             Confidence{" "}
@@ -147,7 +147,7 @@ export function AiRerunButton({ analyzing, onAnalyze }: { analyzing: boolean; on
 export function TagChips({ tags, empty }: { tags: { key: string; label?: string; value: string }[]; empty: string }) {
   if (tags.length === 0) return <EmptyNote>{empty}</EmptyNote>;
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="min-w-0 flex flex-wrap gap-1.5">
       {tags.map((tag) => (
         <button
           key={`${tag.key}:${tag.value}`}

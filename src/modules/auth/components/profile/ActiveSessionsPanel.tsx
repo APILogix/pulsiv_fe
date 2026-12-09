@@ -63,7 +63,7 @@ function getDeviceIcon(nameOrType: string | null) {
 
 function ActiveSessionsSkeleton() {
   return (
-    <div className="flex w-full flex-col gap-6 animate-pulse text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 animate-pulse text-left">
       <div className="space-y-2">
         <Skeleton className="h-8 w-64 bg-[var(--bg2)]" />
         <Skeleton className="h-4 w-96 bg-[var(--bg2)]" />
@@ -71,9 +71,9 @@ function ActiveSessionsSkeleton() {
 
       <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-6 space-y-4">
         <Skeleton className="h-5 w-44 bg-[var(--bg2)]" />
-        <div className="flex items-center gap-4">
+        <div className="min-w-0 flex items-center gap-4">
           <Skeleton className="h-14 w-14 rounded-full bg-[var(--bg2)]" />
-          <div className="space-y-2 flex-1">
+          <div className="min-w-0 space-y-2 flex-1">
             <Skeleton className="h-4 w-48 bg-[var(--bg2)]" />
             <Skeleton className="h-3 w-64 bg-[var(--bg2)]" />
           </div>
@@ -116,12 +116,12 @@ export function ActiveSessionsPanel() {
   }
 
   return (
-    <div className="flex w-full flex-col gap-6 text-left">
+    <div className="min-w-0 flex w-full flex-col gap-6 text-left">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[var(--border)]">
+      <div className="min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[var(--border)]">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-[20px] font-semibold text-[var(--text)] tracking-tight">
+          <div className="min-w-0 flex items-center gap-2">
+            <h1 className="text-[length:var(--type-title)] font-semibold text-[var(--text)] tracking-tight">
               Active Sessions
             </h1>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--bg2)] text-[var(--text2)] border border-[var(--border)] tabular-nums">
@@ -148,14 +148,14 @@ export function ActiveSessionsPanel() {
       {/* Current Session Hero Card */}
       {currentSession && (
         <div className="rounded-[var(--radius-lg)] border border-[var(--green)]/30 bg-[var(--bg1)] p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-              <div className="w-12 h-12 rounded-[var(--radius-md)] bg-[var(--green)]/10 border border-[var(--green)]/20 flex items-center justify-center text-[var(--green)] shrink-0">
+              <div className="min-w-0 w-12 h-12 rounded-[var(--radius-md)] bg-[var(--green)]/10 border border-[var(--green)]/20 flex items-center justify-center text-[var(--green)] shrink-0">
                 {getDeviceIcon(currentSession.device_type || currentSession.device_name)}
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-[15px] font-semibold text-[var(--text)] truncate">
+                <div className="min-w-0 flex items-center gap-2 flex-wrap">
+                  <h3 className="text-[length:var(--type-body)] font-semibold text-[var(--text)] truncate">
                     {currentSession.device_name || currentSession.device_type || 'Current Device'}
                   </h3>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--green)]/10 text-[var(--green)] border border-[var(--green)]/30 tracking-wide">
@@ -163,7 +163,7 @@ export function ActiveSessionsPanel() {
                     THIS DEVICE
                   </span>
                 </div>
-                <div className="flex items-center gap-3 text-[12px] text-[var(--text2)] mt-1 flex-wrap">
+                <div className="min-w-0 flex items-center gap-3 text-[12px] text-[var(--text2)] mt-1 flex-wrap">
                   <span className="flex items-center gap-1">
                     <Globe size={13} className="text-[var(--text3)]" />
                     {currentSession.ip_geo_country || 'Local network'}
@@ -186,7 +186,7 @@ export function ActiveSessionsPanel() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+            <div className="min-w-0 flex items-center gap-2 self-end sm:self-auto shrink-0">
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-[var(--radius-md)] text-[12px] font-medium bg-[var(--bg2)] text-[var(--text2)] border border-[var(--border)]">
                 <CheckCircle2 size={13} className="text-[var(--green)]" /> Active session
               </span>
@@ -197,9 +197,9 @@ export function ActiveSessionsPanel() {
 
       {/* Other Sessions List */}
       <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] overflow-hidden">
-        <div className="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
+        <div className="min-w-0 px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
           <div>
-            <h2 className="text-[14px] font-semibold text-[var(--text)]">
+            <h2 className="text-[length:var(--type-section)] font-semibold text-[var(--text)]">
               Other Active Devices ({otherSessions.length})
             </h2>
             <p className="text-[12px] text-[var(--text2)] mt-0.5">
@@ -209,11 +209,11 @@ export function ActiveSessionsPanel() {
         </div>
 
         {otherSessions.length === 0 ? (
-          <div className="p-10 text-center flex flex-col items-center justify-center">
-            <div className="w-12 h-12 rounded-full bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center mb-3 text-[var(--green)]">
+          <div className="min-w-0 p-10 text-center flex flex-col items-center justify-center">
+            <div className="min-w-0 w-12 h-12 rounded-full bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center mb-3 text-[var(--green)]">
               <ShieldCheck size={22} />
             </div>
-            <h3 className="text-[14px] font-semibold text-[var(--text)] mb-1">
+            <h3 className="text-[length:var(--type-body)] font-semibold text-[var(--text)] mb-1">
               No other active sessions
             </h3>
             <p className="text-[12px] text-[var(--text2)] max-w-sm leading-relaxed">
@@ -225,17 +225,17 @@ export function ActiveSessionsPanel() {
             {otherSessions.map((s) => (
               <div
                 key={s.id}
-                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--bg2)]/40 transition-colors"
+                className="min-w-0 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--bg2)]/40 transition-colors"
               >
                 <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-[var(--radius-md)] bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center text-[var(--text)] shrink-0">
+                  <div className="min-w-0 w-10 h-10 rounded-[var(--radius-md)] bg-[var(--bg2)] border border-[var(--border)] flex items-center justify-center text-[var(--text)] shrink-0">
                     {getDeviceIcon(s.device_type || s.device_name)}
                   </div>
                   <div className="min-w-0">
                     <h4 className="text-[13px] font-medium text-[var(--text)] truncate">
                       {s.device_name || s.device_type || 'Unknown device'}
                     </h4>
-                    <div className="flex items-center gap-3 text-[12px] text-[var(--text2)] mt-1 flex-wrap">
+                    <div className="min-w-0 flex items-center gap-3 text-[12px] text-[var(--text2)] mt-1 flex-wrap">
                       <span className="flex items-center gap-1">
                         <Globe size={13} className="text-[var(--text3)]" />
                         {s.ip_geo_country || 'Unknown location'}
@@ -257,7 +257,7 @@ export function ActiveSessionsPanel() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                <div className="min-w-0 flex items-center gap-2 self-end sm:self-auto shrink-0">
                   <Button
                     variant="ghost"
                     size="sm"
@@ -280,7 +280,7 @@ export function ActiveSessionsPanel() {
       </div>
 
       {/* Security Tip Banner */}
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 flex items-start gap-3">
+      <div className="min-w-0 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-5 flex items-start gap-3">
         <AlertTriangle size={18} className="text-[var(--amber)] shrink-0 mt-0.5" />
         <div className="space-y-1 text-[12px] text-[var(--text2)] leading-relaxed">
           <p className="font-medium text-[var(--text)] text-[13px]">
@@ -325,7 +325,7 @@ export function ActiveSessionsPanel() {
                 });
               }}
               disabled={revokeOthers.isPending}
-              className="bg-[var(--red)] text-white hover:brightness-110 font-medium text-[12px] flex items-center gap-1.5"
+              className="bg-[var(--danger-fill)] text-[var(--danger-fg)] hover:brightness-110 font-medium text-[12px] flex items-center gap-1.5"
             >
               {revokeOthers.isPending && <Loader2 size={13} className="animate-spin" />}
               Sign Out All Others

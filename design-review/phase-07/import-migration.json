@@ -1,0 +1,16 @@
+{
+  "changed": [
+    "src/app/layouts/AppLayout.tsx",
+    "src/app/layouts/ModuleLayout.tsx",
+    "src/app/layouts/PrimaryRail.tsx",
+    "src/app/layouts/SettingsLayout.tsx",
+    "src/modules/projects/components/project-ui.tsx",
+    "src/pages/services/ServiceCatalogPage.tsx",
+    "src/pages/workspaces/ProjectApiKeysPage.tsx",
+    "src/pages/workspaces/ProjectShellPage.tsx",
+    "src/shared/components/EmptyState.tsx",
+    "src/shared/observe/InfiniteCards.tsx",
+    "src/shared/observe/InfiniteTable.tsx"
+  ],
+  "scope": "Imports only; exported binding and owning module preserved"
+}

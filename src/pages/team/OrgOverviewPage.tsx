@@ -51,10 +51,10 @@ export default function OrgOverviewPage() {
     enabled: !!activeOrgId,
   });
 
-  const eventLimit = currentUsage?.eventLimit ?? billing?.plan.eventLimitMonthly ?? 0;
+  const eventLimit = currentUsage?.eventLimit ?? billing?.plan?.eventLimitMonthly ?? 0;
   const eventsUsed = Number(currentUsage?.eventsUsed ?? 0);
   const quotaPercent = eventLimit > 0 ? Math.min(100, Math.round((eventsUsed / eventLimit) * 100)) : 0;
-  const planLabel = billing?.plan.tier || billing?.plan.key || "active";
+  const planLabel = billing?.plan?.tier || billing?.plan?.key || "active";
   const activeSso = useMemo(() => (sso || []).find((provider) => provider.isActive), [sso]);
 
   if (orgLoading || !org) {
@@ -62,13 +62,13 @@ export default function OrgOverviewPage() {
   }
 
   return (
-    <div className="flex w-full max-w-[1120px] flex-col gap-5">
+    <div className="min-w-0 flex w-full max-w-[1120px] flex-col gap-5">
       <PageHeader
         title="Organization Dashboard"
         description="Organization health, access, security, and usage at a glance."
         actions={
-          <div className="flex gap-2">
-            <Link to="/admin/team">
+          <div className="min-w-0 flex gap-2">
+            <Link to="/admin/members">
               <Button variant="primary">
                 <UserPlus className="size-4" />
                 Invite member
@@ -85,24 +85,25 @@ export default function OrgOverviewPage() {
       />
 
       <SectionCard>
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="min-w-0 flex flex-wrap items-center gap-4">
           {org.logoUrl ? (
             <img
               src={org.logoUrl}
               alt={org.name || "Organization logo"}
               width={40}
               height={40}
-              loading="lazy"
+              fetchPriority="high"
+              loading="eager"
               decoding="async"
-              className="size-10 rounded-[8px] object-cover"
+              className="size-10 rounded-[8px] object-cover aspect-square"
             />
           ) : (
-            <div className="flex size-10 items-center justify-center rounded-[8px] bg-[var(--brand-bg)] text-sm font-semibold text-[var(--brand)]">
+            <div className="min-w-0 flex size-10 items-center justify-center rounded-[8px] bg-[var(--brand-bg)] text-sm font-semibold text-[var(--brand)]">
               {initials(org.name)}
             </div>
           )}
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="min-w-0 flex flex-wrap items-center gap-2">
               <h2 className="truncate text-lg font-semibold text-[var(--text)]">{org.name}</h2>
               <StatusBadge status={planLabel} />
             </div>
@@ -111,53 +112,60 @@ export default function OrgOverviewPage() {
         </div>
       </SectionCard>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]">
+      <div className="min-w-0 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]">
         <SectionCard title="Usage Quotas">
-          <div className="flex flex-col gap-4">
+          <div className="min-w-0 flex flex-col gap-4">
             <div className="rounded-[8px] border border-[var(--border)] bg-transparent p-4">
-              <div className="mb-3 flex items-center justify-between font-[family-name:var(--mono)]">
+              <div className="min-w-0 mb-3 flex items-center justify-between font-[family-name:var(--mono)]">
                 <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--text3)]">Credits Quota</span>
                 <span className="text-sm font-bold text-[var(--text)]">{quotaPercent}%</span>
               </div>
               <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg3)]">
                 <div className="h-full rounded-full bg-[var(--brand)]" style={{ width: `${quotaPercent}%` }} />
               </div>
-              <div className="mt-3 flex items-center justify-between text-[12px] text-[var(--text3)]">
+              <div className="min-w-0 mt-3 flex items-center justify-between text-[12px] text-[var(--text3)]">
                 <span>{(eventsUsed / 1000).toFixed(1)}k / {(eventLimit / 1000).toFixed(0)}k credits</span>
                 <span>resets in current period</span>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <KpiCard label="Members" value={billing?.usage.activeMembers ?? "-"} />
-              <KpiCard label="Pending invites" value={billing?.usage.pendingInvitations ?? "-"} />
-              <KpiCard label="API keys" value={billing?.usage.apiKeys ?? "-"} />
-              <KpiCard label="Monitors" value={billing?.usage.environments ?? "-"} />
+            <div className="min-w-0 grid grid-cols-2 gap-3">
+              <KpiCard
+                label="Members"
+                value={
+                  (typeof billing?.usage?.activeMembers === "object"
+                    ? billing?.usage?.activeMembers?.used
+                    : billing?.usage?.activeMembers) ?? "-"
+                }
+              />
+              <KpiCard label="Pending invites" value={billing?.usage?.pendingInvitations ?? "-"} />
+              <KpiCard label="API keys" value={billing?.usage?.apiKeys ?? "-"} />
+              <KpiCard label="Monitors" value={billing?.usage?.environments ?? "-"} />
             </div>
           </div>
         </SectionCard>
 
         <SectionCard title="Security Status">
-          <div className="grid gap-3">
-            <div className="flex items-center justify-between rounded-[8px] bg-[var(--bg2)] px-3 py-2.5">
+          <div className="min-w-0 grid gap-3">
+            <div className="min-w-0 flex items-center justify-between rounded-[8px] bg-[var(--bg2)] px-3 py-2.5">
               <span className="flex items-center gap-2 text-sm text-[var(--text2)]">
                 {activeSso ? <CheckCircle2 className="size-4 text-[var(--green)]" /> : <ShieldAlert className="size-4 text-[var(--amber)]" />}
                 SSO
               </span>
               <span className="text-sm font-medium text-[var(--text)]">{activeSso ? `Active: ${activeSso.providerName}` : "Off"}</span>
             </div>
-            <div className="flex items-center justify-between rounded-[8px] bg-[var(--bg2)] px-3 py-2.5">
+            <div className="min-w-0 flex items-center justify-between rounded-[8px] bg-[var(--bg2)] px-3 py-2.5">
               <span className="flex items-center gap-2 text-sm text-[var(--text2)]">
                 {settings?.enforceMfa ? <CheckCircle2 className="size-4 text-[var(--green)]" /> : <ShieldAlert className="size-4 text-[var(--amber)]" />}
                 MFA required
               </span>
               <span className="text-sm font-medium text-[var(--text)]">{settings?.enforceMfa ? "Yes" : "No"}</span>
             </div>
-            <div className="flex items-center justify-between rounded-[8px] bg-[var(--bg2)] px-3 py-2.5">
+            <div className="min-w-0 flex items-center justify-between rounded-[8px] bg-[var(--bg2)] px-3 py-2.5">
               <span className="flex items-center gap-2 text-sm text-[var(--text2)]">
                 <Clock className="size-4 text-[var(--text3)]" />
                 Pending invites
               </span>
-              <span className="text-sm font-medium text-[var(--text)]">{billing?.usage.pendingInvitations ?? 0}</span>
+              <span className="text-sm font-medium text-[var(--text)]">{billing?.usage?.pendingInvitations ?? 0}</span>
             </div>
           </div>
         </SectionCard>
@@ -167,7 +175,7 @@ export default function OrgOverviewPage() {
         {(auditLogs?.data ?? []).length > 0 ? (
           <div className="divide-y divide-[var(--border)]">
             {auditLogs!.data.map((event) => (
-              <div key={event.id} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
+              <div key={event.id} className="min-w-0 flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
                 <div className="min-w-0">
                   <div className="truncate text-sm font-medium text-[var(--text)]">{event.action}</div>
                   <div className="truncate text-[13px] text-[var(--text2)]">
@@ -179,7 +187,7 @@ export default function OrgOverviewPage() {
             ))}
           </div>
         ) : (
-          <div className="flex items-center gap-2 text-sm text-[var(--text2)]">
+          <div className="min-w-0 flex items-center gap-2 text-sm text-[var(--text2)]">
             <Activity className="size-4 text-[var(--text3)]" />
             No recent activity
           </div>

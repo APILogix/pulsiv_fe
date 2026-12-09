@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "name": "All filter choices fit within the mobile viewport",
+      "passed": true
+    },
+    {
+      "name": "Keyboard probe state",
+      "passed": true,
+      "actual": "{\"active\":\"<button type=\\\"button\\\" role=\\\"tab\\\" aria-selected=\\\"true\\\" tabindex=\\\"0\\\" class=\\\"inline-flex items-center gap-1.5 min-h-11 rounded-[var(--radius)] px-3 py-2 text-[12px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--brand-bg)] bg-[var(--brand-bg)] text-[var(--brand)]\\\">Archived<span class=\\\"rounded-full px-1.5 py-px font-mono text-[10px] font-medium tabular-nums bg-[var(--brand-bg)] text-[var(--brand)]\\\">0</span></button>\",\"tabs\":[{\"text\":\"All0\",\"selected\":\"false\"},{\"text\":\"Active0\",\"selected\":\"false\"},{\"text\":\"Paused0\",\"selected\":\"false\"},{\"text\":\"Archived0\",\"selected\":\"true\"}]}"
+    },
+    {
+      "name": "End selects and focuses Archived",
+      "passed": true
+    },
+    {
+      "name": "Touch selects All",
+      "passed": true
+    }
+  ]
+}

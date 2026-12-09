@@ -50,7 +50,7 @@ function ReleaseDetail({ r, curve }: { r: Release; curve: number[] }) {
   const issues = ERROR_GROUPS.filter((e) => e.service === r.service && e.release === r.id && (e.status === "New" || e.status === "Regressed"));
   const mult = r.errorBefore ? r.errorAfter / r.errorBefore : 1;
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="min-w-0 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0">
         <Facts
           items={[
@@ -72,7 +72,7 @@ function ReleaseDetail({ r, curve }: { r: Release; curve: number[] }) {
           />
         </div>
       </div>
-      <div className="flex flex-col gap-3">
+      <div className="min-w-0 flex flex-col gap-3">
         {r.state !== "ok" && (
           <ModelNote
             title={r.state === "bad" ? "This release caused the incident" : "Latency rose, errors did not"}
@@ -99,7 +99,7 @@ function ReleaseDetail({ r, curve }: { r: Release; curve: number[] }) {
             </ul>
           </div>
         )}
-        <div className="flex flex-wrap gap-2">
+        <div className="min-w-0 flex flex-wrap gap-2">
           <BoardButton onClick={() => toast(`Diff for ${r.id} opened (sample)`)}>View diff</BoardButton>
           <BoardButton onClick={() => toast(`${r.id} marked as reviewed (sample)`)}>Mark reviewed</BoardButton>
         </div>
@@ -190,7 +190,7 @@ export default function ReleaseQuality() {
         detail={(r) => <ReleaseDetail r={r} curve={curves[key(r)]} />}
       />
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="min-w-0 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <Panel title="Crash-free sessions by release" meta="Latest release per service">
           <RankList
             label="Crash-free session rate by release"

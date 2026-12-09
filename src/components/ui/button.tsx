@@ -36,24 +36,24 @@ const buttonVariants = cva(
         ghost:
           "bg-transparent text-[var(--text2)] hover:bg-[var(--bg2)] hover:text-[var(--text)] aria-expanded:bg-[var(--bg2)] aria-expanded:text-[var(--text)]",
         destructive:
-          "border-[rgba(239,68,68,0.35)] bg-[var(--red-bg)] text-[var(--red)] hover:bg-[rgba(239,68,68,0.16)] focus-visible:ring-[var(--red-bg)] focus-visible:border-[var(--red)]",
+          "border-[var(--red)] bg-[var(--red-bg)] text-[var(--red)] hover:bg-[var(--red-bg)] focus-visible:ring-[var(--red-bg)] focus-visible:border-[var(--red)]",
         /** Destructive confirm inside modals — solid red. */
         "destructive-solid":
-          "bg-[var(--red)] text-white font-semibold hover:bg-[var(--red-d)]",
+          "bg-[var(--danger-fill)] text-[var(--danger-fg)] font-semibold hover:bg-[var(--danger-hover)]",
         /** AI channel action. Reserved for model-suggested actions only (§7). */
         ai: "border-[var(--ai-d)] bg-[var(--ai-bg)] text-[var(--ai)] hover:bg-[var(--ai)] hover:text-[var(--ai-fg)] focus-visible:ring-[var(--ai-bg)] focus-visible:border-[var(--ai)]",
         link: "text-[var(--brand)] underline-offset-4 hover:underline",
       },
       size: {
         default:
-          "h-8 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        xs: "h-6 gap-1 px-2 text-[11px] [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 px-2.5 text-[12px] [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-9 px-3.5",
-        icon: "size-8",
-        "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm": "size-7",
-        "icon-lg": "size-9",
+          "h-11 px-4 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        xs: "h-11 gap-1 px-2 text-[11px] [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-11 gap-1 px-2.5 text-[12px] [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-12 px-3.5",
+        icon: "size-11",
+        "icon-xs": "size-11 [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm": "size-11",
+        "icon-lg": "size-12",
       },
     },
     defaultVariants: {

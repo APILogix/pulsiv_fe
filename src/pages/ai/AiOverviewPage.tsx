@@ -12,7 +12,7 @@ import {
   Settings2,
   Sparkles,
 } from "lucide-react";
-import { PageHero, Panel, Ring, StatCard, EmptyPanel, Notice, Pill } from "@/shared/ui/pulse";
+import { PageHero, Panel, Ring, EmptyPanel, Notice, Pill } from "@/shared/ui/pulse";
 import { Button, formatNumber, Timestamp } from "@/shared/observe";
 import { AiLoadingBlock } from "@/modules/ai/components/states";
 import { useAiCreditUsage } from "@/modules/ai/hooks/useAi";
@@ -61,7 +61,7 @@ export default function AiOverviewPage() {
     .slice(0, 6);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="AI core"
         title="AI overview"
@@ -79,26 +79,23 @@ export default function AiOverviewPage() {
       {usage.isLoading ? (
         <AiLoadingBlock rows={1} />
       ) : (
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <StatCard
-            label="Credits remaining"
-            value={credit ? formatNumber(credit.remaining) : "—"}
-            icon={CreditCard}
-            tone="ai"
-            footnote={credit ? `${formatNumber(credit.limit)} monthly allowance` : "Usage unavailable"}
-          />
-          <StatCard
-            label="Credits used"
-            value={credit ? formatNumber(credit.used) : "—"}
-            icon={Gauge}
-            tone="brand"
-          />
-          <StatCard label="Conversations" value={formatNumber(conversations.length)} icon={MessagesSquare} tone="violet" />
-          <StatCard label="Reports generated" value={formatNumber(reports.length)} icon={FileBarChart} tone="brand" />
-        </div>
+        <dl className="journal-ai-readouts grid min-w-0 grid-cols-2 border-y border-[var(--border)] lg:grid-cols-4">
+          {[
+            { label: "Credits remaining", value: credit ? formatNumber(credit.remaining) : "—", note: credit ? `${formatNumber(credit.limit)} monthly allowance` : "Usage unavailable" },
+            { label: "Credits used", value: credit ? formatNumber(credit.used) : "—" },
+            { label: "Conversations", value: formatNumber(conversations.length) },
+            { label: "Reports generated", value: formatNumber(reports.length) },
+          ].map((item) => (
+            <div key={item.label} className="min-w-0 border-b border-r border-[var(--border)] px-5 py-5">
+              <dt className="text-[12px] font-semibold text-[var(--text2)]">{item.label}</dt>
+              <dd className="mt-3 font-mono text-[26px] font-medium tabular-nums text-[var(--text)]">{item.value}</dd>
+              {item.note && <dd className="mt-2 text-[12px] text-[var(--text3)]">{item.note}</dd>}
+            </div>
+          ))}
+        </dl>
       )}
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+      <div className="min-w-0 grid grid-cols-1 items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
         {/* Health score */}
         <Panel title="AI Health" icon={Gauge} tone="ai">
           {headroom === null ? (
@@ -108,7 +105,7 @@ export default function AiOverviewPage() {
               description="Health reflects available AI credit headroom for the current cycle."
             />
           ) : (
-            <div className="flex flex-col items-center gap-3 py-2">
+            <div className="min-w-0 flex flex-col items-center gap-3 py-2">
               <Ring
                 value={headroom}
                 max={100}
@@ -130,7 +127,7 @@ export default function AiOverviewPage() {
 
         {/* Recommendations (derived from real signals, no fabricated data) */}
         <Panel title="AI recommendations" icon={Lightbulb} tone="ai">
-          <div className="flex flex-col gap-3">
+          <div className="min-w-0 flex flex-col gap-3">
             {headroom !== null && headroom < 20 && (
               <Notice icon={CreditCard} tone="amber" title="Credits running low">
                 Only {credit ? formatNumber(credit.remaining) : "a few"} credits remain. Raise the budget or limits in{" "}
@@ -165,18 +162,20 @@ export default function AiOverviewPage() {
       </div>
 
       {/* Quick actions */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-label="AI tools" className="min-w-0 border-y border-[var(--border)] bg-[var(--bg1)]">
+        <h2 className="border-b border-[var(--border)] px-5 py-4 text-[16px] font-semibold text-[var(--text)]">AI tools</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {QUICK_ACTIONS.map((a) => (
           <Link
             key={a.to}
             to={a.to}
-            className="group flex items-start gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)] p-4 transition-colors duration-150 hover:border-[var(--ai-d)]"
+            className="group flex min-h-20 items-start gap-3 border-b border-r border-[var(--border)] px-5 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand)]"
           >
-            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-[var(--radius)] bg-[var(--ai-bg)] text-[var(--ai)] ring-1 ring-inset ring-[var(--ai)]/25">
+            <span className="inline-flex size-8 shrink-0 items-center justify-center text-[var(--ai)]">
               <a.icon className="size-4" />
             </span>
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[var(--text)]">
+              <div className="min-w-0 flex items-center gap-1.5 text-[14px] font-semibold text-[var(--text)]">
                 {a.title}
                 <ArrowRight className="size-3.5 text-[var(--text3)] transition-transform group-hover:translate-x-0.5" />
               </div>
@@ -184,7 +183,8 @@ export default function AiOverviewPage() {
             </div>
           </Link>
         ))}
-      </div>
+        </div>
+      </section>
 
       {/* Recent activity */}
       <Panel title="Recent activity" icon={Sparkles}>

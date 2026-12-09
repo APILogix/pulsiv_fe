@@ -30,7 +30,7 @@ export default function SettingsGeneralPage() {
         });
         queryClient.invalidateQueries({ queryKey: orgQueryKeys.settings(activeOrgId) });
         return { ok: true };
-      } catch (err: any) {
+      } catch (err) {
         return { ok: false, error: apiErrorMessage(err) || "Failed to update settings" };
       }
     },

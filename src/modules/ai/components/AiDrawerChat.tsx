@@ -242,7 +242,7 @@ export function AiDrawerChat() {
                   className={cn(
                     "max-w-[85%] rounded-[var(--radius-lg)] p-3.5 leading-relaxed shadow-sm",
                     isUser
-                      ? "bg-[var(--brand)] text-white font-medium"
+                      ? "bg-[var(--brand)] text-[var(--brand-fg)] font-medium"
                       : "border border-[var(--border)] bg-[var(--bg1)] text-[var(--text)]"
                   )}
                 >
@@ -313,7 +313,7 @@ export function AiDrawerChat() {
           <button
             type="submit"
             disabled={!input.trim() || chatMutation.isPending}
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--radius)] bg-[var(--ai)] text-[#032a33] font-semibold transition-opacity hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--radius)] bg-[var(--ai)] text-[var(--ai-fg)] font-semibold transition-opacity hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed"
           >
             {chatMutation.isPending ? (
               <Loader2 className="size-4 animate-spin" />
@@ -323,7 +323,7 @@ export function AiDrawerChat() {
           </button>
         </form>
         <p className="mt-1.5 text-center text-[10.5px] text-[var(--text3)]">
-          Pulse AI is grounded in real-time telemetry from your active project.
+          LynkTrace AI is grounded in real-time telemetry from your active project.
         </p>
       </div>
     </div>

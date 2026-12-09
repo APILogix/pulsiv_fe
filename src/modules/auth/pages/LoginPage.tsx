@@ -19,7 +19,7 @@ import { authApi } from '../api/auth.api';
 import type { SsoDiscoveryResult } from '../types/auth.types';
 import { getErrorMessage } from '@/infrastructure/api-client/error.interceptor';
 import { Link } from 'react-router';
-import { AuthDivider, AuthLink } from '@/shared/ui/pulse';
+import { AuthDivider, AuthLink } from '@/shared/ui/pulse/auth';
 import { useAuthFocus } from '@/app/layouts/auth-shell';
 
 export default function LoginPage() {
@@ -109,8 +109,8 @@ export default function LoginPage() {
   return (
     <div className="w-full">
       <header className="mb-8">
-        <h1 className="text-[28px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--text)]">
-          Sign in to Sentinel
+        <h1 className="text-[length:var(--type-title)] font-semibold leading-[1.15] tracking-[-0.02em] text-[var(--text)]">
+          Sign in to LynkTrace
         </h1>
         <p className="mt-2 text-[14px] leading-[1.55] text-[var(--text2)]">
           New here? <AuthLink to="/auth/register">Create an account</AuthLink>
@@ -134,7 +134,7 @@ export default function LoginPage() {
 
       <AuthDivider>or</AuthDivider>
 
-      <div className="flex flex-col gap-2">
+      <div className="min-w-0 flex flex-col gap-2">
         <SocialProviderButtons
           onSelect={startSocialLogin}
           pendingProvider={socialProvider}
@@ -152,7 +152,7 @@ export default function LoginPage() {
       </div>
 
       <p className="mt-8 text-[12px] leading-[1.6] text-[var(--text3)]">
-        By continuing, you agree to Sentinel&apos;s Terms and Conditions and Privacy Policy.
+        By continuing, you agree to LynkTrace&apos;s Terms and Conditions and Privacy Policy.
       </p>
     </div>
   );
@@ -191,7 +191,7 @@ function WorkspaceHint({
   }
 
   return (
-    <div className="flex items-start gap-3 rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg1)] px-3.5 py-3" role="status">
+    <div className="min-w-0 flex items-start gap-3 rounded-[var(--radius)] border border-[var(--border2)] bg-[var(--bg1)] px-3.5 py-3" role="status">
       <KeyRound className="mt-0.5 size-4 shrink-0 text-[var(--text)]" aria-hidden="true" />
       <div className="min-w-0 flex-1">
         <p className="text-[12px] font-medium leading-[1.5] text-[var(--text)]">

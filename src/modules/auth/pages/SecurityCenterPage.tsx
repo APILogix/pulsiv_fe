@@ -110,7 +110,7 @@ function ActionCard({ action }: { action: QuickAction }) {
       to={action.href}
       className="pulse-edge pulse-lift group flex h-full flex-col gap-3 rounded-[14px] border border-[var(--border)] bg-[var(--bg1)] p-4 transition-colors hover:border-[var(--border2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
     >
-      <div className="flex items-start justify-between gap-2">
+      <div className="min-w-0 flex items-start justify-between gap-2">
         <IconChip icon={action.icon} tone={action.tone} />
         <ChevronRight className="mt-1 size-4 text-[var(--text3)]" aria-hidden="true" />
       </div>
@@ -162,7 +162,7 @@ export default function SecurityCenterPage() {
   const facts = summary ? heroFacts(summary) : null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Account security"
         title="Security center"
@@ -173,7 +173,7 @@ export default function SecurityCenterPage() {
       </PageHero>
 
       {isLoading ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="min-w-0 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {SKELETON_SLOTS.map((slot) => (
             <CardSkeleton key={slot} />
           ))}
@@ -271,9 +271,9 @@ export default function SecurityCenterPage() {
         </Panel>
       ) : null}
 
-      <div className="flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         <SectionHeading title="Manage" description="Account and security settings grouped by what they control." />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="min-w-0 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {ACTIONS.map((action) => (
             <ActionCard key={action.title} action={action} />
           ))}

@@ -16,7 +16,7 @@ export type SdkConfigView = {
   publishedRevisionId: string;
   revision: number;
   revisionHash: string;
-  compiledSnapshot: Record<string, any>;
+  compiledSnapshot: Record<string, unknown>;
   schemaVersion: number;
   publishedAt: string;
   createdAt: string;
@@ -35,7 +35,7 @@ export type SdkConfigVersionView = {
   changeType?: string;
   changeSummary?: string | null;
   rolledBackToRevision?: number | null;
-  compiledSnapshot?: Record<string, any>;
+  compiledSnapshot?: Record<string, unknown>;
   publishedAt: string;
 };
 

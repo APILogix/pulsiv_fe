@@ -404,7 +404,7 @@ export const ProjectOverrideModal: React.FC<ProjectOverrideModalProps> = ({
               <span className="text-[10px] uppercase tracking-wider font-semibold text-[var(--text3)]">
                 Base Org Default
               </span>
-              <div className="font-semibold text-emerald-400 font-mono">{defaultThresholdStr}</div>
+              <div className="font-semibold text-[var(--green)] font-mono">{defaultThresholdStr}</div>
             </div>
           </div>
 
@@ -505,7 +505,7 @@ export const ProjectOverrideModal: React.FC<ProjectOverrideModalProps> = ({
             ) : (
               <div className="rounded-lg bg-[var(--bg2)]/50 p-2.5 text-xs text-[var(--text3)] flex items-center justify-between">
                 <span>Currently using organization default threshold:</span>
-                <span className="font-mono font-semibold text-emerald-400">{defaultThresholdStr}</span>
+                <span className="font-mono font-semibold text-[var(--green)]">{defaultThresholdStr}</span>
               </div>
             )}
           </div>
@@ -761,8 +761,8 @@ export const ProjectOverrideModal: React.FC<ProjectOverrideModalProps> = ({
           </div>
 
           {/* 5. LIVE COMPARISON PREVIEW */}
-          <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3.5 space-y-2">
-            <div className="flex items-center justify-between text-xs text-amber-400 font-semibold">
+          <div className="rounded-xl border border-[var(--amber)] bg-[var(--amber-bg)] p-3.5 space-y-2">
+            <div className="flex items-center justify-between text-xs text-[var(--amber)] font-semibold">
               <span className="flex items-center gap-1.5">
                 <Sparkles className="size-3.5" />
                 Live Effective Policy Preview
@@ -782,7 +782,7 @@ export const ProjectOverrideModal: React.FC<ProjectOverrideModalProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
               <div className="rounded-lg bg-[var(--bg1)]/80 border border-[var(--border)] p-2">
                 <span className="text-[10px] text-[var(--text3)] uppercase block font-semibold">Threshold</span>
-                <span className={cn("font-mono font-medium", overrideThresholdEnabled ? "text-amber-400 font-semibold" : "text-[var(--text)]")}>
+                <span className={cn("font-mono font-medium", overrideThresholdEnabled ? "text-[var(--amber)] font-semibold" : "text-[var(--text)]")}>
                   {overrideThresholdEnabled
                     ? `${thresholdValue || "0"} ${thresholdUnit || ""}`
                     : defaultThresholdStr}
@@ -791,7 +791,7 @@ export const ProjectOverrideModal: React.FC<ProjectOverrideModalProps> = ({
 
               <div className="rounded-lg bg-[var(--bg1)]/80 border border-[var(--border)] p-2">
                 <span className="text-[10px] text-[var(--text3)] uppercase block font-semibold">Cooldown</span>
-                <span className={cn("font-mono font-medium", overrideCooldownEnabled ? "text-amber-400 font-semibold" : "text-[var(--text)]")}>
+                <span className={cn("font-mono font-medium", overrideCooldownEnabled ? "text-[var(--amber)] font-semibold" : "text-[var(--text)]")}>
                   {overrideCooldownEnabled
                     ? formatDuration(Number(cooldownSeconds))
                     : formatDuration(policy.cooldownSeconds)}
@@ -800,7 +800,7 @@ export const ProjectOverrideModal: React.FC<ProjectOverrideModalProps> = ({
 
               <div className="rounded-lg bg-[var(--bg1)]/80 border border-[var(--border)] p-2">
                 <span className="text-[10px] text-[var(--text3)] uppercase block font-semibold">Window</span>
-                <span className={cn("font-mono font-medium", overrideWindowEnabled ? "text-amber-400 font-semibold" : "text-[var(--text)]")}>
+                <span className={cn("font-mono font-medium", overrideWindowEnabled ? "text-[var(--amber)] font-semibold" : "text-[var(--text)]")}>
                   {overrideWindowEnabled
                     ? formatDuration(Number(windowSeconds))
                     : formatDuration(policy.evaluationWindowSeconds)}
@@ -823,7 +823,7 @@ export const ProjectOverrideModal: React.FC<ProjectOverrideModalProps> = ({
                 <button
                   type="button"
                   onClick={() => onRemoveOverride(subscription.id)}
-                  className="inline-flex items-center gap-1 text-xs text-rose-400 hover:text-rose-300 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--red)] hover:text-[var(--red)] transition-colors cursor-pointer"
                 >
                   <Trash2 className="size-3.5" />
                   Clear all overrides

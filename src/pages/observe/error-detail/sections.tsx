@@ -1,12 +1,10 @@
 import { Globe, GitBranch, Layers, ScrollText } from "lucide-react";
-import { useState } from "react";
 import { MethodBadge, StatusCodeBadge, formatAbsoluteTime } from "@/shared/observe";
-import { ghostButtonClass } from "@/shared/observe/form";
-import { hasJsonValue, normalizeAiResponse, sectionDomId } from "./helpers";
+import { hasJsonValue, sectionDomId } from "./helpers";
 import { EmptyInline, KeyValueGrid, SectionShell } from "./ui";
 import { StackTraceViewer } from "./StackTraceViewer";
 import { BreadcrumbsTimeline } from "./BreadcrumbsTimeline";
-import { AiAnalysisBody, AiRerunButton, PairTable, RelatedPanel, RelatedRow, TagChips, toPairs } from "../components/detail-kit";
+import { PairTable, RelatedPanel, RelatedRow, TagChips, toPairs } from "../components/detail-kit";
 import type { ErrorDetailResponse } from "./types";
 
 export function OverviewSection({ detail }: { detail: ErrorDetailResponse }) {
@@ -16,7 +14,7 @@ export function OverviewSection({ detail }: { detail: ErrorDetailResponse }) {
 
   return (
     <SectionShell id={sectionDomId("overview")} title="Overview" description="What was thrown, how it was caught, and where it ran.">
-      <div className="flex flex-col gap-5">
+      <div className="min-w-0 flex flex-col gap-5">
         <div className="rounded-[var(--radius)] bg-[var(--red-bg)] px-4 py-3.5">
           <div className="font-[family-name:var(--mono)] text-[14px] font-medium text-[var(--red)]">{detail.error?.name ?? "Error"}</div>
           <p className="mt-1 break-words font-[family-name:var(--mono)] text-[13px] leading-[1.6] text-[var(--text)]">
@@ -83,13 +81,13 @@ export function HttpSection({ detail }: { detail: ErrorDetailResponse }) {
       title="HTTP"
       description="The request that was being served when the error was thrown."
       action={
-        <div className="flex items-center gap-1.5">
+        <div className="min-w-0 flex items-center gap-1.5">
           {http.method && <MethodBadge method={http.method} />}
           {http.statusCode && <StatusCodeBadge code={http.statusCode} />}
         </div>
       }
     >
-      <div className="flex flex-col gap-5">
+      <div className="min-w-0 flex flex-col gap-5">
         <KeyValueGrid
           columns={2}
           items={[
@@ -137,7 +135,7 @@ export function MetadataSection({ detail }: { detail: ErrorDetailResponse }) {
       {meta.length === 0 && extra.length === 0 ? (
         <EmptyInline message="No metadata or extra context was attached to this error." />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="min-w-0 grid gap-6 lg:grid-cols-2">
           <PairTable title="Metadata" rows={meta} empty="None attached." />
           <PairTable title="Extra" rows={extra} empty="None attached." />
         </div>
@@ -146,40 +144,6 @@ export function MetadataSection({ detail }: { detail: ErrorDetailResponse }) {
   );
 }
 
-export function AISection({ aiResponse, analyzing, onAnalyze }: { aiResponse: unknown; analyzing: boolean; onAnalyze: () => void }) {
-  const parsed = normalizeAiResponse(aiResponse);
-  const [copied, setCopied] = useState(false);
-
-  const copyReport = () => {
-    if (!parsed) return;
-    const lines: string[] = [];
-    if (parsed.summary) lines.push(`Summary: ${parsed.summary}`, "");
-    if (parsed.rootCause) lines.push(`Likely cause: ${parsed.rootCause}`, "");
-    if (parsed.recommendations.length) lines.push("Recommendations:", ...parsed.recommendations.map((r) => `- ${r}`));
-    navigator.clipboard.writeText(lines.join("\n")).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    });
-  };
-
-  return (
-    <SectionShell
-      id={sectionDomId("ai")}
-      title="AI analysis"
-      description="Likely root cause and fixes from the stack, breadcrumbs, and HTTP context."
-      action={
-        parsed ? (
-          <>
-            <button type="button" className={ghostButtonClass} onClick={copyReport}>{copied ? "Copied" : "Copy report"}</button>
-            <AiRerunButton analyzing={analyzing} onAnalyze={onAnalyze} />
-          </>
-        ) : undefined
-      }
-    >
-      <AiAnalysisBody parsed={parsed} analyzing={analyzing} onAnalyze={onAnalyze} subject="error" reads="the stack frames, breadcrumbs, and HTTP context" />
-    </SectionShell>
-  );
-}
 
 export function RelatedSection({ detail }: { detail: ErrorDetailResponse }) {
   const issueId = detail.errorGroup?.publicId ?? detail.related?.errorGroup?.publicId;

@@ -1,6 +1,7 @@
+import { m } from '@/shared/motion/elements';
 /* Hallmark · pre-emit critique: P5 H4 E5 S5 R5 V5 */
 import { useEffect, useState } from "react";
-import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LazyMotion, domAnimation, useReducedMotion } from "framer-motion";
 import { MetricLoader } from "@/shared/ui/loading";
 import { LOGIN_METRICS_FLAG } from "../services/post-login-setup-flag";
 

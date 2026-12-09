@@ -1,5 +1,6 @@
+import { motion } from '@/shared/motion/elements';
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+
 
 import { cn } from "@/lib/utils";
 import { DURATION, EASE, STAGGER } from "./tokens";

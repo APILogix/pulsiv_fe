@@ -24,7 +24,7 @@ function downloadJson(data: UserDataExport): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `sentinel-account-export-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `lynktrace-account-export-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -56,22 +56,22 @@ export function PrivacyAndDeletionPanel() {
   });
 
   return (
-    <div className="flex w-full max-w-[900px] flex-col gap-6 animate-in fade-in duration-300">
+    <div className="min-w-0 flex w-full max-w-[900px] flex-col gap-6 animate-in fade-in duration-300">
       <div>
-        <h1 className="mb-2 text-[24px] font-semibold text-foreground tracking-normal">Privacy & deletion</h1>
+        <h1 className="mb-2 text-[length:var(--type-title)] font-semibold text-foreground tracking-normal">Privacy & deletion</h1>
         <p className="text-[14px] leading-relaxed text-muted-foreground">
           Export your account data or start the verified account deletion process.
         </p>
       </div>
 
       <section className="rounded-lg border border-border bg-card">
-        <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-5">
-          <div className="flex gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-input bg-background text-primary">
+        <div className="min-w-0 flex items-start justify-between gap-4 border-b border-border px-6 py-5">
+          <div className="min-w-0 flex gap-4">
+            <div className="min-w-0 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-input bg-background text-primary">
               <FileJson size={18} />
             </div>
             <div>
-              <h2 className="text-[16px] font-semibold text-foreground">Account data export</h2>
+              <h2 className="text-[length:var(--type-section)] font-semibold text-foreground">Account data export</h2>
               <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
                 Download your profile, MFA devices, and active session history as JSON.
               </p>
@@ -80,7 +80,7 @@ export function PrivacyAndDeletionPanel() {
           <Button
             onClick={() => exportData.mutate()}
             disabled={exportData.isPending}
-            className="shrink-0 bg-white text-black hover:bg-[#e8e8e8]"
+            className="shrink-0 bg-[var(--brand)] text-[var(--brand-fg)] hover:bg-[var(--brand-d)]"
           >
             {exportData.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
             Export data
@@ -88,15 +88,15 @@ export function PrivacyAndDeletionPanel() {
         </div>
       </section>
 
-      <section className="rounded-lg border border-[#3a1d1d] bg-[#171111]">
-        <div className="flex items-start justify-between gap-4 px-6 py-5">
-          <div className="flex gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#4b2222] bg-[#2a1313] text-[#ef4444]">
+      <section className="rounded-lg border border-[var(--red)]/30 bg-[var(--red-bg)]">
+        <div className="min-w-0 flex items-start justify-between gap-4 px-6 py-5">
+          <div className="min-w-0 flex gap-4">
+            <div className="min-w-0 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--red)]/30 bg-[var(--red-bg)] text-[var(--red)]">
               <Trash2 size={18} />
             </div>
             <div>
-              <h2 className="text-[16px] font-semibold text-foreground">Delete account</h2>
-              <p className="mt-1 text-[13px] leading-relaxed text-[#b78b8b]">
+              <h2 className="text-[length:var(--type-section)] font-semibold text-foreground">Delete account</h2>
+              <p className="mt-1 text-[13px] leading-relaxed text-[var(--text2)]">
                 Deletion starts only after you confirm the email link. Until then, your account remains active.
               </p>
             </div>
@@ -125,7 +125,7 @@ export function PrivacyAndDeletionPanel() {
         <DialogContent className="sm:max-w-lg bg-card border-border text-foreground">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              {deleteRequested ? <Mail size={18} className="text-primary" /> : <AlertTriangle size={18} className="text-[#ef4444]" />}
+              {deleteRequested ? <Mail size={18} className="text-primary" /> : <AlertTriangle size={18} className="text-[var(--red)]" />}
               {deleteRequested ? 'Check your email' : 'Confirm account deletion request'}
             </DialogTitle>
             <DialogDescription className="text-muted-foreground">
@@ -150,11 +150,11 @@ export function PrivacyAndDeletionPanel() {
             </div>
           )}
 
-          <DialogFooter className="bg-[#111111] border-border">
+          <DialogFooter className="bg-[var(--bg2)] border-border">
             <Button
               variant="outline"
               onClick={() => setDeleteOpen(false)}
-              className="border-border bg-transparent text-foreground hover:bg-[#1a1a1a]"
+              className="border-border bg-transparent text-foreground hover:bg-[var(--bg2)]"
             >
               {deleteRequested ? 'Close' : 'Cancel'}
             </Button>

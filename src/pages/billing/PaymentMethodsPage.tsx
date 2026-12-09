@@ -72,7 +72,7 @@ export default function PaymentMethodsPage() {
       await orgApi.addPaymentMethod(activeOrgId, data);
       queryClient.invalidateQueries({ queryKey: orgQueryKeys.paymentMethods(activeOrgId) });
       return { ok: true, error: null };
-    } catch (err: any) {
+    } catch (err) {
       return { ok: false, error: apiErrorMessage(err) || "Failed to add payment method" };
     }
   }, INITIAL_ADD_STATE);
@@ -83,7 +83,7 @@ export default function PaymentMethodsPage() {
       toast.success("Default payment method updated");
       queryClient.invalidateQueries({ queryKey: orgQueryKeys.paymentMethods(activeOrgId!) });
     },
-    onError: (err: any) => toast.error(apiErrorMessage(err) || "Failed to set default payment method"),
+    onError: (err) => toast.error(apiErrorMessage(err) || "Failed to set default payment method"),
   });
 
   const removeMutation = useMutation({
@@ -92,7 +92,7 @@ export default function PaymentMethodsPage() {
       toast.success("Payment method removed");
       queryClient.invalidateQueries({ queryKey: orgQueryKeys.paymentMethods(activeOrgId!) });
     },
-    onError: (err: any) => toast.error(apiErrorMessage(err) || "Failed to remove payment method"),
+    onError: (err) => toast.error(apiErrorMessage(err) || "Failed to remove payment method"),
   });
 
   useEffect(() => {
@@ -121,7 +121,7 @@ export default function PaymentMethodsPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHero
         eyebrow="Payments"
         title="Payment methods"
@@ -133,7 +133,7 @@ export default function PaymentMethodsPage() {
 
       {isLoading ? (
         <Panel title="Stored methods" icon={CreditCard}>
-          <div className="flex flex-col gap-3">
+          <div className="min-w-0 flex flex-col gap-3">
             {SKELETON_ROWS.map((row) => (
               <Skeleton key={row} className="h-14 w-full rounded-[9px]" />
             ))}

@@ -148,7 +148,7 @@ export default function LoginMfaPage() {
     <div className="w-full">
       <AuthHeading title="Two-step verification" description={methodDescription(current.type)} />
 
-      <div className="flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         <ActiveMethodFact type={current.type} name={current.name} hint={current.display_hint ?? undefined} />
 
         {isCodeMethod && (
@@ -183,9 +183,9 @@ export default function LoginMfaPage() {
       {alternativeMethods.length > 0 && (
         <section className="mt-8 border-t border-[var(--border)] pt-6" aria-labelledby="mfa-alternatives">
           {showPicker ? (
-            <div className="flex flex-col gap-3">
-              <div className="flex items-baseline justify-between gap-3">
-                <h2 id="mfa-alternatives" className="text-[13px] font-medium text-[var(--text)]">
+            <div className="min-w-0 flex flex-col gap-3">
+              <div className="min-w-0 flex items-baseline justify-between gap-3">
+                <h2 id="mfa-alternatives" className="text-[length:var(--type-section)] font-medium text-[var(--text)]">
                   Other ways to verify
                 </h2>
                 <AuthTextButton onClick={() => setShowPicker(false)}>Hide</AuthTextButton>

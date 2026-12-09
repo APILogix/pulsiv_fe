@@ -17,11 +17,9 @@ import {
 } from "@/components/ui/dialog";
 import { Button as UiButton } from "@/components/ui/button";
 import { Notice, Panel, Toggle } from "@/shared/ui/pulse";
-import {
-  WorkflowInline,
-  type WorkflowState,
-  type WorkflowStepDef,
-} from "@/shared/motion";
+import { WorkflowInline } from "@/shared/motion/WorkflowProgress";
+import { type WorkflowState } from "@/shared/motion/useWorkflow";
+import { type WorkflowStepDef } from "@/shared/motion/workflow-presets";
 import { cn } from "@/lib/utils";
 
 import { ApiKeyRevealModal, type RevealedSecret } from "./ApiKeyRevealModal";

@@ -1,0 +1,4 @@
+
+> lynktrace_fe@0.0.0 build
+> tsc -b && vite build --outDir design-review/phase-02/build
+

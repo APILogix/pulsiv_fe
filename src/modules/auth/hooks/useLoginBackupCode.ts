@@ -17,7 +17,7 @@ export function useLoginBackupCode() {
       queryClient.invalidateQueries({ queryKey: ['auth'] });
       completeLogin(session, { setAuth, queryClient, navigate });
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Invalid backup code';
       toast.error(message);
     }

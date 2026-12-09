@@ -1,3 +1,4 @@
+import { EmptyStateView } from '@/shared/components/EmptyStateView';
 import { Link } from "react-router";
 import { Check, ChevronRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -6,33 +7,8 @@ import { Switch } from "@/components/ui/switch";
 
 // ── module-level constants (rules.md §1.2 — no inline objects in JSX) ──
 
-// Known tones. The type was historically derived from a Record<string, …>, so
-// it has always accepted any string; `(string & {})` keeps that contract while
-// still autocompleting the named tones.
-export type SurfaceTone =
-  | "brand"
-  | "ai"
-  | "green"
-  | "amber"
-  | "red"
-  | "blue"
-  | "violet"
-  | "neutral"
-  | (string & {});
-
-// Icon chips carry colour only when the tone is a state (truth channel) or the
-// model (ai). Brand, blue, and violet collapse to neutral so chips never
-// decorate chrome (design/dashboards/DESIGN.md).
-const ICON_CHIP_TONE: Record<SurfaceTone, string> = {
-  brand: "bg-[var(--bg2)] text-[var(--text2)] ring-[var(--border)]",
-  ai: "bg-[var(--ai-bg)] text-[var(--ai)] ring-[var(--ai)]/20",
-  green: "bg-[var(--green-bg)] text-[var(--green)] ring-[var(--green)]/20",
-  amber: "bg-[var(--amber-bg)] text-[var(--amber)] ring-[var(--amber)]/20",
-  red: "bg-[var(--red-bg)] text-[var(--red)] ring-[var(--red)]/20",
-  blue: "bg-[var(--bg2)] text-[var(--text2)] ring-[var(--border)]",
-  violet: "bg-[var(--bg2)] text-[var(--text2)] ring-[var(--border)]",
-  neutral: "bg-[var(--bg2)] text-[var(--text2)] ring-[var(--border)]",
-};
+import { type SurfaceTone, ICON_CHIP_TONE, IconChip } from "./chips";
+export { type SurfaceTone, ICON_CHIP_TONE, IconChip };
 
 // Status pills: sentence case, 4px radius, a flat tint of the state colour.
 const PILL_TONE: Record<SurfaceTone, string> = {
@@ -98,30 +74,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-// ── Icon chip ────────────────────────────────────────────────
 
-export function IconChip({
-  icon: Icon,
-  tone = "brand",
-  size = "md",
-  className,
-}: {
-  icon: LucideIcon;
-  tone?: SurfaceTone;
-  size?: "sm" | "md" | "lg";
-  className?: string;
-}) {
-  const box = size === "sm" ? "size-7 rounded-[var(--radius)]" : size === "lg" ? "size-10 rounded-[var(--radius-lg)]" : "size-8 rounded-[var(--radius)]";
-  const glyph = size === "sm" ? "size-3.5" : size === "lg" ? "size-[18px]" : "size-4";
-  return (
-    <span
-      aria-hidden="true"
-      className={cn("inline-flex shrink-0 items-center justify-center ring-1 ring-inset", box, ICON_CHIP_TONE[tone], className)}
-    >
-      <Icon className={glyph} />
-    </span>
-  );
-}
 
 // ── Live dot ─────────────────────────────────────────────────
 
@@ -190,7 +143,7 @@ export function PageHero({
   className?: string;
 }) {
   return (
-    <header className={cn("flex flex-col gap-5", className)}>
+    <header className={cn("page-heading flex flex-col gap-6", className)}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           {breadcrumbs && breadcrumbs.length > 0 && (
@@ -198,11 +151,11 @@ export function PageHero({
               <Breadcrumbs items={breadcrumbs} />
             </div>
           )}
-          <h1 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">
+          <h1 className="text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text)]">
             {title}
           </h1>
           {description && (
-            <p className="mt-1.5 max-w-[72ch] text-[13px] leading-[1.6] text-[var(--text2)]">{description}</p>
+            <p className="mt-2 max-w-[64ch] text-[14px] leading-[1.6] text-[var(--text2)]">{description}</p>
           )}
         </div>
         {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -225,7 +178,7 @@ export interface HeroFact {
 export function HeroFacts({ facts }: { facts: HeroFact[] }) {
   if (facts.length === 0) return null;
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--border)] lg:grid-cols-4">
+    <dl className="hero-facts grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--border)] lg:grid-cols-4">
       {facts.map((fact) => (
         <div key={fact.label} className="flex min-w-0 flex-col gap-2.5 bg-[var(--bg1)] px-5 py-4">
           <dt className="truncate text-[12px] text-[var(--text2)]">{fact.label}</dt>
@@ -277,7 +230,7 @@ export function Panel({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--bg1)]",
+        "surface-panel min-w-0 overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--bg1)]",
         danger ? "border-[var(--red)]/30" : "border-[var(--border)]",
         className
       )}
@@ -293,8 +246,8 @@ export function Panel({
             {/* Only a danger panel keeps its glyph: it is state, not decoration. */}
             {danger && icon && <DangerGlyph icon={icon} />}
             <div className="min-w-0">
-              {title && <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--text)]">{title}</h2>}
-              {description && <p className="mt-1 max-w-[76ch] text-[12px] leading-[1.55] text-[var(--text2)]">{description}</p>}
+              {title && <h2 className="text-[16px] font-semibold tracking-[-0.01em] text-[var(--text)]">{title}</h2>}
+              {description && <p className="mt-1 max-w-[76ch] text-[14px] leading-[1.55] text-[var(--text2)]">{description}</p>}
             </div>
           </div>
           {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -376,21 +329,7 @@ export function EmptyPanel({
   description?: string;
   action?: React.ReactNode;
   className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex flex-col items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-[var(--border)] px-8 py-14 text-center",
-        className
-      )}
-    >
-      <Icon className="mb-4 size-5 text-[var(--text3)]" aria-hidden="true" />
-      <h3 className="text-[14px] font-semibold text-[var(--text)]">{title}</h3>
-      {description && <p className="mt-1.5 max-w-[46ch] text-[13px] leading-[1.6] text-[var(--text2)]">{description}</p>}
-      {action && <div className="mt-5">{action}</div>}
-    </div>
-  );
-}
+}) { return <EmptyStateView icon={Icon} title={title} description={description} action={action} className={cn("rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)} />; }
 
 // ── Notice ───────────────────────────────────────────────────
 
@@ -551,7 +490,7 @@ export function SplitShell({
   className?: string;
 }) {
   return (
-    <div className={cn("grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_324px]", className)}>
+    <div className={cn("grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_280px]", className)}>
       <div className="flex min-w-0 flex-col gap-7">{children}</div>
       <div className="flex flex-col gap-7">{rail}</div>
     </div>

@@ -46,7 +46,7 @@ export default function SdkConfigPage() {
       toast.success('SDK configuration published');
       setIsCreating(false);
       setConfigKey('');
-    } catch (error: any) {
+    } catch (error) {
       toast.error(apiErrorMessage(error) ?? 'Unable to publish configuration');
     } finally {
       setIsSaving(false);
@@ -58,13 +58,13 @@ export default function SdkConfigPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <PageHeader
         title="Organization SDK Configuration"
         description="Versioned organization-level configuration delivered to supported SDKs."
         actions={
           !isCreating && (
-            <Button onClick={() => setIsCreating(true)} className="bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)]">
+            <Button onClick={() => setIsCreating(true)} className="bg-[var(--brand)] text-[var(--brand-fg)] hover:bg-[var(--brand-hover)]">
               <Plus className="mr-1.5 size-4" />
               New Configuration
             </Button>
@@ -73,9 +73,9 @@ export default function SdkConfigPage() {
       />
 
       {isCreating && (
-        <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-top-4 duration-300">
+        <div className="min-w-0 flex flex-col gap-6 animate-in fade-in slide-in-from-top-4 duration-300">
           <SectionCard title="Configuration Details">
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="min-w-0 grid gap-4 lg:grid-cols-2">
               <Field label="Configuration key">
                 <input
                   value={configKey}
@@ -97,7 +97,7 @@ export default function SdkConfigPage() {
           </SectionCard>
 
           <div className="rounded-[10px] border border-[var(--border)] bg-[var(--bg1)] shadow-sm p-4">
-             <div className="mb-4 flex items-center gap-2 text-[14px] font-semibold text-[var(--text)]">
+             <div className="min-w-0 mb-4 flex items-center gap-2 text-[14px] font-semibold text-[var(--text)]">
                 <Settings2 className="size-4 text-[var(--brand)]" />
                 Configuration Values
              </div>
@@ -116,13 +116,13 @@ export default function SdkConfigPage() {
         <SectionCard title="Published configurations">
           <div className="divide-y divide-[var(--border)]">
             {configs.map((config) => (
-              <div className="flex items-center justify-between gap-4 py-3" key={config.id}>
+              <div className="min-w-0 flex items-center justify-between gap-4 py-3" key={config.id}>
                 <div>
                   <div className="font-mono text-[13px] font-semibold text-[var(--text)]">{config.configKey}</div>
-                  <div className="mt-1 flex items-center gap-2 text-[12px] text-[var(--text3)]">
+                  <div className="min-w-0 mt-1 flex items-center gap-2 text-[12px] text-[var(--text3)]">
                     <span className="rounded-full bg-[var(--bg2)] px-2 py-0.5 border border-[var(--border)]">v{config.version}</span>
                     <span className="rounded-full bg-[var(--bg2)] px-2 py-0.5 border border-[var(--border)]">{config.environment}</span>
-                    <span className={`rounded-full px-2 py-0.5 font-medium ${config.isActive ? 'bg-emerald-500/10 text-emerald-500' : 'bg-[var(--bg2)] text-[var(--text3)]'}`}>
+                    <span className={`rounded-full px-2 py-0.5 font-medium ${config.isActive ? 'bg-[var(--green-bg)] text-[var(--green)]' : 'bg-[var(--bg2)] text-[var(--text3)]'}`}>
                       {config.isActive ? 'Active' : 'Inactive'}
                     </span>
                   </div>

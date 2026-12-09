@@ -1,0 +1,24 @@
+{"page":"login","theme":"light","width":360,"resolved":"/auth/login","heading":"Application bundle update available","overflow":false,"smallTargets":5,"errors":0}
+{"page":"login","theme":"light","width":1440,"resolved":"/auth/login","heading":"Application bundle update available","overflow":false,"smallTargets":8,"errors":0}
+{"page":"login","theme":"dark","width":360,"resolved":"/auth/login","heading":"Application bundle update available","overflow":false,"smallTargets":5,"errors":0}
+{"page":"login","theme":"dark","width":1440,"resolved":"/auth/login","heading":"Application bundle update available","overflow":false,"smallTargets":8,"errors":0}
+{"page":"dashboard","theme":"light","width":360,"resolved":"/acme/dashboard","heading":"Application bundle update available","overflow":false,"smallTargets":5,"errors":0}
+{"page":"dashboard","theme":"light","width":1440,"resolved":"/acme/dashboard","heading":"Application bundle update available","overflow":false,"smallTargets":8,"errors":0}
+{"page":"dashboard","theme":"dark","width":360,"resolved":"/acme/dashboard","heading":"Application bundle update available","overflow":false,"smallTargets":5,"errors":0}
+{"page":"dashboard","theme":"dark","width":1440,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"observe","theme":"light","width":360,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":6,"errors":0}
+{"page":"observe","theme":"light","width":1440,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":9,"errors":0}
+{"page":"observe","theme":"dark","width":360,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":5,"errors":0}
+{"page":"observe","theme":"dark","width":1440,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":4,"errors":0}
+{"page":"projects","theme":"light","width":360,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"projects","theme":"light","width":1440,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"projects","theme":"dark","width":360,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"projects","theme":"dark","width":1440,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"incidents","theme":"light","width":360,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":1,"errors":0}
+{"page":"incidents","theme":"light","width":1440,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":1,"errors":0}
+{"page":"incidents","theme":"dark","width":360,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":1,"errors":0}
+{"page":"incidents","theme":"dark","width":1440,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":1,"errors":0}
+{"page":"settings","theme":"light","width":360,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":2,"errors":0}
+{"page":"settings","theme":"light","width":1440,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":2,"errors":0}
+{"page":"settings","theme":"dark","width":360,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":2,"errors":0}
+{"page":"settings","theme":"dark","width":1440,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":2,"errors":0}

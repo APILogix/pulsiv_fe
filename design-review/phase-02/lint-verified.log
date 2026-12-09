@@ -1,0 +1,4 @@
+
+> lynktrace_fe@0.0.0 lint
+> eslint . --format json --output-file design-review/phase-02/lint-verified.json
+

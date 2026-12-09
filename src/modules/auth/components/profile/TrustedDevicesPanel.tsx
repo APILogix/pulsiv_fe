@@ -44,10 +44,10 @@ export function TrustedDevicesPanel() {
   });
 
   return (
-    <div className="flex w-full max-w-[1000px] flex-col gap-6 animate-in fade-in duration-300">
-      <div className="flex items-start justify-between gap-4">
+    <div className="min-w-0 flex w-full max-w-[1000px] flex-col gap-6 animate-in fade-in duration-300">
+      <div className="min-w-0 flex items-start justify-between gap-4">
         <div>
-          <h1 className="mb-2 text-[24px] font-semibold text-foreground tracking-normal">Trusted devices</h1>
+          <h1 className="mb-2 text-[length:var(--type-title)] font-semibold text-foreground tracking-normal">Trusted devices</h1>
           <p className="text-[14px] leading-relaxed text-muted-foreground">
             Devices you trust may skip extra MFA prompts until their trust expires.
           </p>
@@ -55,7 +55,7 @@ export function TrustedDevicesPanel() {
         <Button
           onClick={() => trustCurrent.mutate()}
           disabled={trustCurrent.isPending}
-          className="shrink-0 bg-white text-black hover:bg-[#e8e8e8]"
+          className="shrink-0 bg-[var(--brand)] text-[var(--brand-fg)] hover:bg-[var(--brand-d)]"
         >
           {trustCurrent.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <ShieldCheck className="mr-2 h-4 w-4" />}
           Trust this device
@@ -63,7 +63,7 @@ export function TrustedDevicesPanel() {
       </div>
 
       <div className="overflow-hidden rounded-lg border border-border bg-card">
-        <div className="grid grid-cols-[2fr_1.4fr_1.4fr_120px] border-b border-border px-6 py-4 text-[13px] font-medium text-muted-foreground">
+        <div className="min-w-0 grid grid-cols-[2fr_1.4fr_1.4fr_120px] border-b border-border px-6 py-4 text-[13px] font-medium text-muted-foreground">
           <div>Device</div>
           <div>Trusted</div>
           <div>Expires</div>
@@ -71,11 +71,11 @@ export function TrustedDevicesPanel() {
         </div>
 
         {isLoading ? (
-          <div className="flex justify-center py-12">
+          <div className="min-w-0 flex justify-center py-12">
             <Loader2 className="animate-spin text-primary" size={22} />
           </div>
         ) : devices.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 px-6 py-12 text-center text-muted-foreground">
+          <div className="min-w-0 flex flex-col items-center gap-3 px-6 py-12 text-center text-muted-foreground">
             <KeyRound size={24} className="text-muted-foreground" />
             <p className="text-[14px]">No trusted devices yet.</p>
           </div>
@@ -86,13 +86,13 @@ export function TrustedDevicesPanel() {
               className={`grid grid-cols-[2fr_1.4fr_1.4fr_120px] items-center px-6 py-5 hover:bg-white/[0.02] ${index !== devices.length - 1 ? 'border-b border-border' : ''}`}
             >
               <div className="flex min-w-0 items-center gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-input bg-background text-muted-foreground">
+                <div className="min-w-0 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-input bg-background text-muted-foreground">
                   <Laptop size={18} />
                 </div>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="min-w-0 flex items-center gap-2">
                     <p className="truncate text-[14px] font-medium text-foreground">{device.device_name || 'Trusted device'}</p>
-                    <Badge className="bg-[#10b981]/10 text-primary">Trusted</Badge>
+                    <Badge className="bg-[var(--green-bg)] text-[var(--green)]">Trusted</Badge>
                   </div>
                   <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground">{device.id}</p>
                 </div>
@@ -105,7 +105,7 @@ export function TrustedDevicesPanel() {
                   size="sm"
                   onClick={() => revoke.mutate(device.id)}
                   disabled={revoke.isPending}
-                  className="border-border bg-[#1a1a1a] text-foreground hover:border-[#ef4444]/30 hover:text-[#ef4444]"
+                  className="border-border bg-[var(--bg2)] text-foreground hover:border-[var(--red)]/30 hover:text-[var(--red)]"
                 >
                   <Trash2 className="mr-1.5 h-3.5 w-3.5" />
                   Revoke

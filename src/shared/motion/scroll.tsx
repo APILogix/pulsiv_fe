@@ -1,5 +1,6 @@
+import { motion } from '@/shared/motion/elements';
 import { useEffect, useRef, type ReactNode } from "react";
-import { motion } from "framer-motion";
+
 import { useLocation, useNavigationType } from "react-router";
 import { ArrowUp } from "lucide-react";
 

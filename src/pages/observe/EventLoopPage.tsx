@@ -56,10 +56,9 @@ export default function EventLoopPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="min-w-0 flex flex-col gap-4">
       <PageHeader
         title="Event loop"
-        description="How long callbacks wait for the Node.js event loop, and how busy the loop is. Sustained lag over 100 ms means synchronous work is blocking requests."
         actions={<TimeRangePicker />}
       />
 
@@ -83,7 +82,7 @@ export default function EventLoopPage() {
             />
           </Panel>
 
-          <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="min-w-0 grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <Panel title="Utilization" description="Share of wall time the loop spent running JavaScript rather than idle.">
               <TimeSeriesChart
                 window={window}

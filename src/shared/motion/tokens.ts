@@ -11,25 +11,25 @@
 
 /** Durations in seconds (framer-motion) — keep these in the 0.12–0.25 band. */
 export const DURATION = {
-  /** 100ms — instant feedback: taps, checkbox ticks. */
-  instant: 0.1,
+  /** 120ms — instant feedback: taps, checkbox ticks. */
+  instant: 0.12,
   /** 150ms — hovers, colour/opacity fades, tooltips. */
   fast: 0.15,
   /** 200ms — the default. Page transitions, dropdowns, dialogs. */
   base: 0.2,
   /** 250ms — panel/accordion reveals, toasts. */
   slow: 0.25,
-  /** 400ms — workflow step commits, success marks. Informational, not decorative. */
-  workflow: 0.4,
+  /** 240ms — workflow step commits, success marks. Informational, not decorative. */
+  workflow: 0.24,
 } as const;
 
 /** Durations in milliseconds — for setTimeout / CSS interop. */
 export const DURATION_MS = {
-  instant: 100,
+  instant: 120,
   fast: 150,
   base: 200,
   slow: 250,
-  workflow: 400,
+  workflow: 240,
 } as const;
 
 /**
@@ -51,21 +51,21 @@ export const EASE: { standard: Bezier; exit: Bezier; inOut: Bezier } = {
   inOut: [0.4, 0, 0.2, 1],
 };
 
-/** Spring presets. Used only where a spring communicates physicality. */
+/** Compatibility preset names. All use bounded tweens without overshoot. */
 export const SPRING = {
   /** Menus, popovers — snappy, minimal overshoot. */
-  snappy: { type: "spring", stiffness: 520, damping: 34, mass: 0.7 } as const,
-  /** Switches, knobs — a touch of overshoot. */
-  bouncy: { type: "spring", stiffness: 620, damping: 26, mass: 0.6 } as const,
+  snappy: { type: "tween", duration: 0.2, ease: EASE.standard } as const,
+  /** Switches and knobs — bounded easing. */
+  bouncy: { type: "tween", duration: 0.2, ease: EASE.standard } as const,
   /** Layout/indicator slides (active tab, sidebar indicator). */
-  layout: { type: "spring", stiffness: 420, damping: 38, mass: 0.8 } as const,
+  layout: { type: "tween", duration: 0.2, ease: EASE.standard } as const,
 } as const;
 
 /** Stagger steps for lists/grids. Kept tiny so a 12-card grid still lands <200ms. */
 export const STAGGER = {
-  tight: 0.018,
-  base: 0.03,
-  loose: 0.05,
+  tight: 0,
+  base: 0,
+  loose: 0,
 } as const;
 
 export const TRANSITION = {
@@ -120,6 +120,6 @@ export const slideUpVariants = {
 /** Reduced-motion replacement: no movement, instant-ish opacity only. */
 export const reducedVariants = {
   initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: DURATION.instant } },
+  animate: { opacity: 1, transition: { duration: 0 } },
   exit: { opacity: 0, transition: { duration: DURATION.instant } },
 } as const;

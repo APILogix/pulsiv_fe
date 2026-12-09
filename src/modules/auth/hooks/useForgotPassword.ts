@@ -11,7 +11,7 @@ export function useForgotPassword() {
       queryClient.invalidateQueries({ queryKey: ['auth'] });
       toast.success('Password reset link sent! Check your email.');
     },
-    onError: (error: any) => {
+    onError: (error) => {
       const message = apiErrorMessage(error) || 'Failed to send reset link';
       toast.error(message);
     }

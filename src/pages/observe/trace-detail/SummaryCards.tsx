@@ -60,11 +60,11 @@ export function SummaryCards({
     <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]">
       <ReadoutBand cells={cells} className="rounded-none border-0 border-b" />
       {parts.length > 0 && (
-        <div className="flex flex-col gap-2 px-4 py-3">
-          <div className="flex h-1.5 gap-px overflow-hidden rounded-full bg-[var(--bg3)]" role="img" aria-label={parts.map((p) => `${p.label} ${formatDurationMs(p.ms)}`).join(", ")}>
+        <div className="min-w-0 flex flex-col gap-2 px-4 py-3">
+          <div className="min-w-0 flex h-1.5 gap-px overflow-hidden rounded-full bg-[var(--bg3)]" role="img" aria-label={parts.map((p) => `${p.label} ${formatDurationMs(p.ms)}`).join(", ")}>
             {parts.map((p) => <div key={p.label} style={{ width: `${(p.ms / total) * 100}%`, background: p.color }} />)}
           </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-[var(--text2)]">
+          <div className="min-w-0 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-[var(--text2)]">
             {parts.map((p) => (
               <span key={p.label} className="flex items-center gap-1.5">
                 <span className="size-2 rounded-[2px]" style={{ background: p.color }} aria-hidden="true" />

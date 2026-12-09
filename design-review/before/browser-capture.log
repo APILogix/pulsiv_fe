@@ -1,0 +1,64 @@
+{"page":"login","theme":"light","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":2,"errors":0}
+{"page":"login","theme":"light","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":2,"errors":0}
+{"page":"login","theme":"light","width":768,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":2,"errors":0}
+{"page":"login","theme":"light","width":1024,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":2,"errors":0}
+{"page":"login","theme":"dark","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":2,"errors":0}
+{"page":"login","theme":"dark","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":2,"errors":0}
+{"page":"login","theme":"dark","width":768,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":2,"errors":0}
+{"page":"login","theme":"dark","width":1024,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":2,"errors":0}
+{"page":"register","theme":"light","width":1440,"resolved":"/auth/register","heading":"Create your LynkTrace account","overflow":false,"smallTargets":6,"errors":0}
+{"page":"register","theme":"light","width":360,"resolved":"/auth/register","heading":"Create your LynkTrace account","overflow":false,"smallTargets":6,"errors":0}
+{"page":"register","theme":"light","width":768,"resolved":"/auth/register","heading":"Create your LynkTrace account","overflow":false,"smallTargets":6,"errors":0}
+{"page":"register","theme":"light","width":1024,"resolved":"/auth/register","heading":"Create your LynkTrace account","overflow":false,"smallTargets":6,"errors":0}
+{"page":"register","theme":"dark","width":1440,"resolved":"/auth/register","heading":"Create your LynkTrace account","overflow":false,"smallTargets":6,"errors":0}
+{"page":"register","theme":"dark","width":360,"resolved":"/auth/register","heading":"Create your LynkTrace account","overflow":false,"smallTargets":6,"errors":0}
+{"page":"register","theme":"dark","width":768,"resolved":"/auth/register","heading":"Create your LynkTrace account","overflow":false,"smallTargets":6,"errors":0}
+{"page":"register","theme":"dark","width":1024,"resolved":"/auth/register","heading":"Create your LynkTrace account","overflow":false,"smallTargets":6,"errors":0}
+{"page":"recovery","theme":"light","width":1440,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":3,"errors":0}
+{"page":"recovery","theme":"light","width":360,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":3,"errors":0}
+{"page":"recovery","theme":"light","width":768,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":3,"errors":0}
+{"page":"recovery","theme":"light","width":1024,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":3,"errors":0}
+{"page":"recovery","theme":"dark","width":1440,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":3,"errors":0}
+{"page":"recovery","theme":"dark","width":360,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":3,"errors":0}
+{"page":"recovery","theme":"dark","width":768,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":3,"errors":0}
+{"page":"recovery","theme":"dark","width":1024,"resolved":"/auth/forgot-password","heading":"Reset your password","overflow":false,"smallTargets":3,"errors":0}
+{"page":"dashboard","theme":"light","width":1440,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":35,"errors":0}
+{"page":"dashboard","theme":"light","width":360,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":35,"errors":0}
+{"page":"dashboard","theme":"light","width":768,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":35,"errors":0}
+{"page":"dashboard","theme":"light","width":1024,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":35,"errors":0}
+{"page":"dashboard","theme":"dark","width":1440,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":35,"errors":0}
+{"page":"dashboard","theme":"dark","width":360,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":35,"errors":0}
+{"page":"dashboard","theme":"dark","width":768,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":35,"errors":0}
+{"page":"dashboard","theme":"dark","width":1024,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":35,"errors":0}
+{"page":"observe","theme":"light","width":1440,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":46,"errors":0}
+{"page":"observe","theme":"light","width":360,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":44,"errors":0}
+{"page":"observe","theme":"light","width":768,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":45,"errors":0}
+{"page":"observe","theme":"light","width":1024,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":45,"errors":0}
+{"page":"observe","theme":"dark","width":1440,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":45,"errors":0}
+{"page":"observe","theme":"dark","width":360,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":44,"errors":0}
+{"page":"observe","theme":"dark","width":768,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":45,"errors":0}
+{"page":"observe","theme":"dark","width":1024,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":45,"errors":0}
+{"page":"projects","theme":"light","width":1440,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":27,"errors":0}
+{"page":"projects","theme":"light","width":360,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":27,"errors":0}
+{"page":"projects","theme":"light","width":768,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":27,"errors":0}
+{"page":"projects","theme":"light","width":1024,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":27,"errors":0}
+{"page":"projects","theme":"dark","width":1440,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":27,"errors":0}
+{"page":"projects","theme":"dark","width":360,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":27,"errors":0}
+{"page":"projects","theme":"dark","width":768,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":27,"errors":0}
+{"page":"projects","theme":"dark","width":1024,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":27,"errors":0}
+{"page":"incidents","theme":"light","width":1440,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":42,"errors":0}
+{"page":"incidents","theme":"light","width":360,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":41,"errors":0}
+{"page":"incidents","theme":"light","width":768,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":41,"errors":0}
+{"page":"incidents","theme":"light","width":1024,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":41,"errors":0}
+{"page":"incidents","theme":"dark","width":1440,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":41,"errors":0}
+{"page":"incidents","theme":"dark","width":360,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":41,"errors":0}
+{"page":"incidents","theme":"dark","width":768,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":41,"errors":0}
+{"page":"incidents","theme":"dark","width":1024,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":41,"errors":0}
+{"page":"settings","theme":"light","width":1440,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":32,"errors":0}
+{"page":"settings","theme":"light","width":360,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":32,"errors":0}
+{"page":"settings","theme":"light","width":768,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":32,"errors":0}
+{"page":"settings","theme":"light","width":1024,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":32,"errors":0}
+{"page":"settings","theme":"dark","width":1440,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":32,"errors":0}
+{"page":"settings","theme":"dark","width":360,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":32,"errors":0}
+{"page":"settings","theme":"dark","width":768,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":32,"errors":0}
+{"page":"settings","theme":"dark","width":1024,"resolved":"/acme/admin/settings","heading":"Settings","overflow":false,"smallTargets":32,"errors":0}

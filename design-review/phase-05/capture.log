@@ -1,0 +1,8 @@
+{"page":"projects","theme":"light","width":360,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"projects","theme":"light","width":1440,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"projects","theme":"dark","width":360,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"projects","theme":"dark","width":1440,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":7,"errors":0}
+{"page":"incidents","theme":"light","width":360,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":1,"errors":0}
+{"page":"incidents","theme":"light","width":1440,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":1,"errors":0}
+{"page":"incidents","theme":"dark","width":360,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":1,"errors":0}
+{"page":"incidents","theme":"dark","width":1440,"resolved":"/acme/alerts/incidents","heading":"Incidents","overflow":false,"smallTargets":1,"errors":0}

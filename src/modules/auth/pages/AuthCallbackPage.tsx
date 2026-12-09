@@ -73,7 +73,7 @@ export default function AuthCallbackPage() {
           title="Sign-in didn't complete"
           description="Nothing was saved to this device. Try again, or sign in another way."
         />
-        <div className="flex flex-col gap-4">
+        <div className="min-w-0 flex flex-col gap-4">
           <AuthCallout
             icon={ShieldAlert}
             tone="danger"
@@ -101,7 +101,7 @@ export default function AuthCallbackPage() {
     <div className="w-full">
       <AuthHeading
         title="Completing sign-in"
-        description="Your identity provider confirmed you. We're opening your Sentinel session."
+        description="Your identity provider confirmed you. We're opening your LynkTrace session."
       />
       <AuthPending>Confirming your session…</AuthPending>
 

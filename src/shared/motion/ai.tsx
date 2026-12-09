@@ -1,5 +1,6 @@
+import { motion } from '@/shared/motion/elements';
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
+
 import { Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";

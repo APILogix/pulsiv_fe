@@ -3,6 +3,7 @@
 // explorer table (design/observe/DESIGN.md): readout cells over a
 // volume histogram whose error share stacks in red.
 // ============================================================
+import { useDelayedPending } from '@/shared/ui/loading/DelayedLoading';
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { cn } from "@/lib/utils";
@@ -175,15 +176,16 @@ const TONE_TEXT: Record<ReadoutTone, string> = {
 };
 
 function Cells({ cells, loading }: { cells: ReadoutCell[]; loading?: boolean }) {
+  const showPending = useDelayedPending(!!loading);
   return (
     <div
-      className="grid grid-cols-2 gap-px bg-[var(--border)] sm:grid-cols-3 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none"
+      className="readout-band grid grid-cols-2 gap-px bg-[var(--border)] sm:grid-cols-3 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none"
     >
       {cells.map((cell) => (
         <div key={cell.label} className="flex min-w-0 flex-col gap-2 bg-[var(--bg1)] px-4 py-3.5" title={cell.title}>
           <span className="truncate text-[12px] text-[var(--text2)]">{cell.label}</span>
           {loading ? (
-            <span className="h-[22px] w-16 animate-pulse rounded-[4px] bg-[var(--bg3)]" />
+            <span aria-hidden="true" style={{ visibility: showPending ? "visible" : "hidden" }} className="h-[22px] w-16 animate-pulse rounded-[4px] bg-[var(--bg3)]" />
           ) : (
             <span
               className={cn(
@@ -206,7 +208,7 @@ function Cells({ cells, loading }: { cells: ReadoutCell[]; loading?: boolean }) 
 /** Stand-alone hairline-divided readout band (detail pages, perf pages). */
 export function ReadoutBand({ cells, loading, className }: { cells: ReadoutCell[]; loading?: boolean; className?: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}>
+    <div className={cn("min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]", className)}>
       <Cells cells={cells} loading={loading} />
     </div>
   );

@@ -1,5 +1,7 @@
+import type { ConnectorRoute, SlackChannelView } from "@/modules/organizations/types/connector-views";
 import { useActionState } from "react";
 import { Plus, Route, Trash2, TriangleAlert } from "lucide-react";
+import { toast } from "sonner";
 import { useConnectorRoutes, useSlackChannels, useConnectorMutations } from "@/modules/organizations/hooks/useConnectors";
 import {
   EmptyPanel,
@@ -12,7 +14,7 @@ import {
   Toggle,
   fieldInputClass,
 } from "@/shared/ui/pulse";
-import { Button, Field, SubmitButton, Timestamp, demoSuccess } from "@/shared/observe";
+import { Button, Field, SubmitButton, Timestamp } from "@/shared/observe";
 import { TableLoadingRows } from "@/shared/ui/loading";
 import { apiErrorMessage } from "@/infrastructure/api-client/api-error";
 
@@ -41,7 +43,7 @@ const INITIAL_ROUTE_STATE: RouteFormState = { error: null };
 
 // ── local components ─────────────────────────────────────────
 
-function ConditionSummary({ route }: { route: any }) {
+function ConditionSummary({ route }: { route: ConnectorRoute }) {
   return (
     <span className="flex flex-wrap items-center gap-1.5 font-[family-name:var(--mono)] text-[12px] text-[var(--text2)]">
       <span className="text-[var(--text3)]">event</span>
@@ -68,7 +70,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
 
   const [formState, createAction] = useActionState(async (_prev: RouteFormState, form: FormData) => {
     try {
-      const payload: any = {
+      const payload: { eventType: string; enabled: boolean; severity?: string; environment?: string } = {
         eventType: String(form.get("eventType") || "").trim() || "*",
         enabled: true,
       };
@@ -78,19 +80,19 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
       if (environment) payload.environment = environment;
 
       await createRoute.mutateAsync({ id: integrationId, payload });
-      demoSuccess("Route created successfully");
+      toast.success("Route created successfully");
       return INITIAL_ROUTE_STATE;
-    } catch (err: any) {
-      return { error: apiErrorMessage(err) || err?.message || "Failed to create route." };
+    } catch (err) {
+      return { error: apiErrorMessage(err) || (err as Error | undefined)?.message || "Failed to create route." };
     }
   }, INITIAL_ROUTE_STATE);
 
   const handleToggleRoute = async (routeId: string, enabled: boolean) => {
     try {
       await updateRoute.mutateAsync({ id: integrationId, routeId, payload: { enabled } });
-      demoSuccess(enabled ? "Route enabled" : "Route disabled");
-    } catch (err: any) {
-      demoSuccess(`Failed to update route: ${err.message}`);
+      toast.success(enabled ? "Route enabled" : "Route disabled");
+    } catch (err) {
+      toast.error(apiErrorMessage(err));
     }
   };
 
@@ -98,14 +100,14 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
     if (!confirm("Are you sure you want to delete this route?")) return;
     try {
       await deleteRoute.mutateAsync({ id: integrationId, routeId });
-      demoSuccess("Route deleted");
-    } catch (err: any) {
-      demoSuccess(`Failed to delete route: ${err.message}`);
+      toast.success("Route deleted");
+    } catch (err) {
+      toast.error(apiErrorMessage(err));
     }
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-w-0 flex flex-col gap-6">
       <Panel
         title="Add a routing rule"
         description="Rules narrow which events reach this connector. Leave a filter on any to match everything."
@@ -118,7 +120,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
             </Notice>
           )}
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="min-w-0 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <Field label="Event type" hint="Use * to match every event.">
               <input
                 name="eventType"
@@ -150,7 +152,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
               <Field label="Slack channel" hint={loadingChannels ? "Loading channels…" : undefined}>
                 <select name="slackChannelId" className={fieldInputClass} defaultValue="">
                   <option value="">Default connector channel</option>
-                  {slackChannels?.channels?.map((channel: any) => (
+                  {slackChannels?.channels?.map((channel: SlackChannelView) => (
                     <option key={channel.id} value={channel.id}>
                       #{channel.name}
                     </option>
@@ -160,7 +162,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
             )}
           </div>
 
-          <div className="flex items-center border-t border-[var(--border)] pt-4">
+          <div className="min-w-0 flex items-center border-t border-[var(--border)] pt-4">
             <SubmitButton>
               <Plus className="size-4" aria-hidden="true" />
               Add rule
@@ -186,7 +188,7 @@ export function IntegrationRoutes({ integrationId, type }: IntegrationRoutesProp
           actions={<Pill tone="brand">{routes.length} rules</Pill>}
         >
           <RowStack>
-            {routes.map((route: any) => (
+            {routes.map((route) => (
               <Row key={route.id}>
                 <SettingRow
                   label={route.eventType === "*" ? "All events" : route.eventType}

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { AnimatedEmptyState, type EmptyIllustration } from "@/shared/motion";
+import { AnimatedEmptyState, type EmptyIllustration } from "@/shared/motion/AnimatedEmptyState";
 
 /**
  * Shared empty state.

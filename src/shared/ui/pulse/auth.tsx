@@ -18,7 +18,7 @@ export function AuthHeading({
   description?: React.ReactNode;
 }) {
   return (
-    <header className="mb-8">
+    <header className="journal-auth-heading mb-8">
       <h1 className="text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.03em] text-[var(--text)]">
         {title}
       </h1>

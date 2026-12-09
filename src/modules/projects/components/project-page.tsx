@@ -81,7 +81,7 @@ export function ProjectPageHeader({
   const facts = (meta ?? []).filter((item): item is HeaderMetaItem => Boolean(item));
 
   return (
-    <header className={cn("flex flex-col gap-4 md:flex-row md:items-end md:justify-between", className)}>
+    <header className={cn("journal-page-heading flex flex-col gap-4 md:flex-row md:items-end md:justify-between", className)}>
       <div className="min-w-0">
         {crumbs && crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-2 flex min-w-0 flex-wrap items-center gap-1 text-[12px] text-[var(--text3)]">
@@ -188,7 +188,7 @@ export function Readouts({
       aria-label={label}
       aria-busy={loading || undefined}
       className={cn(
-        "min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg1)]",
+        "journal-project-readouts min-w-0 overflow-hidden border-y border-[var(--border)] bg-[var(--bg1)]",
         className,
       )}
     >
@@ -211,7 +211,7 @@ export function Readouts({
               {loading ? <span aria-hidden="true" style={{ visibility: showPending ? "visible" : "hidden" }} className="loading-skeleton block h-[22px] w-16 rounded-[4px]" /> : cell.value}
             </dd>
             {cell.sub !== undefined && cell.sub !== null && cell.sub !== false && (
-              <dd className="truncate text-[12px] leading-[1.4] text-[var(--text3)]">{loading ? "\u00a0" : cell.sub}</dd>
+              <dd className="break-words text-[12px] leading-[1.4] text-[var(--text3)]">{loading ? "\u00a0" : cell.sub}</dd>
             )}
           </div>
         ))}

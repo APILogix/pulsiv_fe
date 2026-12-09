@@ -237,7 +237,7 @@ export function PageHeader({ title, description, breadcrumbs, actions }: {
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="journal-page-heading flex shrink-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <div className="mb-2 flex items-center gap-1 text-[12px] text-[var(--text3)]">

@@ -1,0 +1,16 @@
+{"page":"DashboardPage","theme":"light","width":1440,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"DashboardPage","theme":"light","width":360,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"DashboardPage","theme":"dark","width":1440,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"DashboardPage","theme":"dark","width":360,"resolved":"/acme/dashboard","heading":"Home","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ExecutiveDashboard","theme":"light","width":1440,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":3,"errors":0}
+{"page":"ExecutiveDashboard","theme":"light","width":360,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":3,"errors":0}
+{"page":"ExecutiveDashboard","theme":"dark","width":1440,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":3,"errors":0}
+{"page":"ExecutiveDashboard","theme":"dark","width":360,"resolved":"/acme/observability","heading":"Overview","overflow":false,"smallTargets":3,"errors":0}
+{"page":"ProjectsPage","theme":"light","width":1440,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ProjectsPage","theme":"light","width":360,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ProjectsPage","theme":"dark","width":1440,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"ProjectsPage","theme":"dark","width":360,"resolved":"/acme/projects","heading":"Projects","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoginPage","theme":"light","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoginPage","theme":"light","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoginPage","theme":"dark","width":1440,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}
+{"page":"LoginPage","theme":"dark","width":360,"resolved":"/auth/login","heading":"Sign in to LynkTrace","overflow":false,"smallTargets":1,"errors":0}

@@ -1,0 +1,6 @@
+
+> lynktrace_fe@0.0.0 build
+> tsc -b && vite build --outDir design-review/journal-build
+
+vite v6.4.3 building for production...
+transforming...

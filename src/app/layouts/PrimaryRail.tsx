@@ -41,7 +41,7 @@ const AI_ITEMS = mainNavigation.filter((item) => AI_ZONE.has(item.label));
 const ADMIN_ITEMS = mainNavigation.filter((item) => ADMIN_ZONE.has(item.label));
 
 const ROW_CLASSES =
-  'rail-item relative size-11 rounded-[var(--radius-lg)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)]';
+  'rail-item relative size-11 rounded-[var(--radius)] flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border2)]';
 
 function ActiveMarker() {
   return (
@@ -49,7 +49,7 @@ function ActiveMarker() {
       layoutId="rail-active-marker"
       transition={SPRING.layout}
       aria-hidden="true"
-      className="absolute top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[var(--brand)]"
+      className="absolute top-1/2 h-6 w-px -translate-y-1/2 bg-[var(--brand)]"
       style={{ left: 'calc(-1 * (var(--rail-width) - 44px) / 2)' }}
     />
   );

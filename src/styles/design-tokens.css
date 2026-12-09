@@ -23,8 +23,8 @@
   --row-height: 48px; --nav-item-height: 36px; --page-gutter: 24px;
 }
 :root, :root[data-theme="light"] {
-  --bg: #f5f7fa; --bg1: #ffffff; --bg2: #edf1f6; --bg3: #e0e6ee;
-  --border: #dce2eb; --border2: #788aa3;
+  --bg: #f4f2ee; --bg1: #fffefa; --bg2: #efede7; --bg3: #eae7df;
+  --border: #dedbd3; --border2: #788aa3;
   --text: #172333; --text2: #485b73; --text3: #50637b;
   --brand: #315fc5; --brand-d: #244da7; --brand-fg: #ffffff;
   --brand-bg: #e5edfc; --brand-glow: #b5c8f3;
@@ -35,7 +35,7 @@
   --blue: #315fc5; --blue-bg: #e5edfc; --violet: #6d49a5; --violet-bg: #eee8f8;
   --danger-fill: #b52d43; --danger-hover: #952338; --danger-fg: #ffffff;
   --success-fill: #08744f; --success-fg: #ffffff;
-  --sidebar: #edf1f6;
+  --sidebar: #ebe9e3;
   --provider-slack: #4a154b; --provider-teams: #6264a7; --provider-discord: #5865f2; --provider-whatsapp: #08744f;
   --shadow-card: 0 2px 4px rgba(23,35,51,.035);
   --shadow-modal: 0 24px 72px -12px rgba(23,35,51,.24), 0 4px 12px rgba(23,35,51,.07);
@@ -44,8 +44,8 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #12171f; --bg1: #1b2330; --bg2: #242e3e; --bg3: #303d50;
-  --border: #354358; --border2: #72849e;
+  --bg: #17191c; --bg1: #202327; --bg2: #292d32; --bg3: #343a41;
+  --border: #3b4148; --border2: #8492a4;
   --text: #eef3fb; --text2: #bfcbde; --text3: #a5b5cd;
   --brand: #a6bfff; --brand-d: #bed0ff; --brand-fg: #17294d;
   --brand-bg: #2c3d61; --brand-glow: #4c6596;
@@ -56,7 +56,7 @@
   --blue: #a6bfff; --blue-bg: #2c3d61; --violet: #d0b7ff; --violet-bg: #3b3055;
   --danger-fill: #b52d43; --danger-hover: #952338; --danger-fg: #ffffff;
   --success-fill: #08744f; --success-fg: #ffffff;
-  --sidebar: #171e28;
+  --sidebar: #1c1f22;
   --provider-slack: #ed7ca5; --provider-teams: #b7b9f0; --provider-discord: #a6b4ff; --provider-whatsapp: #7ce0b4;
   --shadow-card: 0 1px 3px rgba(0,0,0,.12);
   --shadow-modal: 0 24px 72px -12px rgba(0,0,0,.65);

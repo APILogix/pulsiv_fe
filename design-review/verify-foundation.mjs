@@ -38,7 +38,7 @@ try {
   await session.send('Page.navigate', { url: 'http://127.0.0.1:5178/auth/login' });
   await waitFor("document.readyState === 'complete' && !!window.__lynkTheme");
   const early = JSON.parse(await evaluate("JSON.stringify({theme:document.documentElement.dataset.theme,scheme:document.documentElement.style.colorScheme,background:getComputedStyle(document.body).backgroundColor,boot:!!document.querySelector('.boot-splash')})"));
-  check('Stored light preference before React, despite dark OS', early.theme === 'light' && early.scheme === 'light' && early.background === 'rgb(245, 247, 250)' && early.boot, early);
+  check('Stored light preference before React, despite dark OS', early.theme === 'light' && early.scheme === 'light' && early.background === 'rgb(244, 242, 238)' && early.boot, early);
   await screenshot('boot-light-before-react.png');
   await session.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: seed.identifier });
   await session.send('Fetch.disable');

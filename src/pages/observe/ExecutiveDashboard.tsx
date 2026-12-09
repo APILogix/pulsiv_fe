@@ -45,7 +45,7 @@ function SignalIndex({ rows }: { rows: SignalRow[] }) {
         <li key={r.label}>
           <Link
             to={r.to}
-            className="group grid grid-cols-[120px_88px_minmax(0,1fr)_16px] items-center gap-4 px-5 py-3 transition-colors hover:bg-[var(--bg2)] focus-visible:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand)]"
+            className="group grid grid-cols-[minmax(0,1fr)_auto_16px] items-center gap-x-3 gap-y-1 px-5 py-3 transition-colors hover:bg-[var(--bg2)] focus-visible:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand)]"
           >
             <span className="text-[13px] text-[var(--text)]">{r.label}</span>
             {r.loading ? (
@@ -53,8 +53,8 @@ function SignalIndex({ rows }: { rows: SignalRow[] }) {
             ) : (
               <span className="text-right font-[family-name:var(--mono)] text-[14px] tabular-nums text-[var(--text)]">{r.value}</span>
             )}
-            <span className={cn("truncate text-[12px]", r.tone ? TONE[r.tone] : "text-[var(--text3)]")}>{r.loading ? "" : r.detail}</span>
             <ArrowUpRight className="size-3.5 text-[var(--text3)] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true" />
+            <span className={cn("col-span-3 text-[12px] leading-relaxed", r.tone ? TONE[r.tone] : "text-[var(--text3)]")}>{r.loading ? "" : r.detail}</span>
           </Link>
         </li>
       ))}

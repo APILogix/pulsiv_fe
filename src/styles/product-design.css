@@ -159,3 +159,28 @@ input:is([type="checkbox"],[type="radio"]):disabled { opacity: .5; cursor: not-a
 @media (max-width: 639px) { .board-readouts > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .relative:has(> button.absolute[class*="right-"]) > input { padding-inline-end: 56px; }
 label:has(input[type="checkbox"]),label:has(input[type="radio"]) { min-width: var(--control-size); }
+
+/* Operational journal: quiet navigation and ruled, readable working surfaces. */
+.app-header { border-bottom: 1px solid var(--border); box-shadow: none; }
+.app-shell nav[aria-label="Primary"] { border-right: 1px solid var(--border); }
+.app-shell h1 { font-weight: 650; letter-spacing: -.025em; }
+.journal-heading h1 { font-size: clamp(26px, 2.25vw, 34px); }
+.journal-heading p { max-width: 62ch; }
+.journal-readouts > div { padding-top: 20px; padding-bottom: 20px; }
+.journal-readouts dt { font-weight: 600; }
+.journal-readouts dd { letter-spacing: -.015em; }
+.app-shell :where([data-slot="card"], .observe-panel, .surface-panel) { box-shadow: none; }
+.app-shell :is(.page-heading, .journal-page-heading) { border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+.journal-auth-heading { border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+.journal-project-readouts dt { font-weight: 600; }
+.board > section { border-left: 0; border-right: 0; border-radius: 0; }
+.board > section > header { padding-left: 0; padding-right: 0; }
+.board > section [data-table-scroll] { border-top: 1px solid var(--border); }
+.app-shell :where([data-slot="table-head"]) { background: var(--bg); font-weight: 600; }
+.app-shell :where([data-slot="input"], [data-slot="textarea"]) { background: var(--bg1); }
+[data-auth-shell] main h1 { letter-spacing: -.025em; }
+[data-auth-shell] main p { text-wrap: pretty; }
+@media (max-width: 639px) {
+  .journal-heading { gap: 16px; padding-bottom: 20px; }
+  .journal-readouts > div { padding: 16px; }
+}

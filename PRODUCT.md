@@ -36,7 +36,7 @@ Observability with a model watching alongside the human (inferred): anomaly dete
 
 ## Brand Commitments
 
-- Name: LynkTrace. The approved app-wide foundation uses slate surfaces, cobalt product actions, Public Sans UI and JetBrains Mono readings across both themes.
+- Name: LynkTrace. The approved operational journal direction uses warm neutral surfaces, cobalt product actions, Public Sans UI and JetBrains Mono readings across both themes.
 
 ## Evidence on Hand
 

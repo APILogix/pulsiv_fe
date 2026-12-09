@@ -1,9 +1,9 @@
 # LynkTrace design
 
-The approved 18 November 2026 redesign governs every console surface. Tokens
+The operational journal direction in [DESIGN.md](../DESIGN.md) governs the current redesign. Tokens
 live in `src/styles/design-tokens.css`; `src/app/index.css` exposes their
-Tailwind aliases. Theme boot and React use Light, Dark and System. The shipped
-contract and measured evidence are in [the final review](../design-review/FINAL_REVIEW.md).
+Tailwind aliases. Theme boot and React use Light, Dark and System. The earlier
+redesign's evidence is retained in [the previous review](../design-review/FINAL_REVIEW.md); it predates the operational journal changes. The statuses in the table describe those earlier surface records, not completion of a new review.
 
 | Surface | Record | Status |
 |---|---|---|
@@ -15,7 +15,7 @@ contract and measured evidence are in [the final review](../design-review/FINAL_
 | Alerting (overview, incidents, events, rules, escalations, templates, silences, routing, metrics, dead letters) | [alerting/DESIGN.md](alerting/DESIGN.md) | Shipped |
 ## Shared foundations
 
-- Theme: slate canvas/surfaces with distinct readable inks in both Light and Dark. System follows OS preference; a manual preference persists. The synchronous boot script resolves the theme before React. `prefers-contrast: more` strengthens either palette.
+- Theme: warm paper and graphite canvases with distinct readable inks in Light and Dark. System follows OS preference; a manual preference persists. The synchronous boot script resolves the theme before React. `prefers-contrast: more` strengthens either palette.
 - Colour: `--brand` is product action, status roles describe state, and `--ai` identifies model output. Pair brand/AI/destructive fills with their dedicated foreground roles. Never use a bright dark-theme status text role as a solid button fill with white text.
 - Type: self-hosted Public Sans for UI, JetBrains Mono for code and numeric readings. Type scale 11/12/13/14/16/26/30px; mobile titles 22px. Spacing 4/8/12/16/24/32/48/64px.
 - Radius: 8px controls, 12px surfaces, 16px modals. Layers: sticky 10, navigation 30, overlay 100, popover 110, toast 120.

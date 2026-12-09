@@ -133,7 +133,7 @@ export function BoardPage({
 }) {
   return (
     <div className={cn("board mx-auto flex w-full max-w-[1400px] flex-col gap-6", padded && "px-4 py-6 sm:px-6")}>
-      <header className="flex flex-col gap-4 border-b border-[var(--border)] pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <header className="journal-heading flex flex-col gap-5 border-b border-[var(--border2)] pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
           <h1 className="text-[length:var(--type-title)] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--text)] [text-wrap:balance]">
             {title}
@@ -197,7 +197,7 @@ export function Readouts({ items, className }: { items: Reading[]; className?: s
   return (
     <dl
       className={cn(
-        "board-readouts grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3",
+        "board-readouts journal-readouts grid grid-cols-2 gap-px overflow-hidden border-y border-[var(--border)] bg-[var(--border)] sm:grid-cols-3",
         cols,
         className,
       )}

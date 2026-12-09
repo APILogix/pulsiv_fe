@@ -52,7 +52,7 @@ export function AuthLayout() {
 
           {/* Symmetric clearance keeps the column on the true centre, not the
               centre of whatever the header leaves over. */}
-          <div className={cn("flex flex-1 items-center justify-center px-6 py-24 sm:px-10", split && "lg:py-12")}>
+          <div className={cn("flex flex-1 items-start justify-center px-6 pb-16 pt-32 sm:px-10 sm:pt-40", split && "lg:items-center lg:py-12")}>
             <div className="pulse-rise w-full max-w-[400px] auth-form-column">
               {/* Lazy pages resolve inside the shell so the panel never flashes away. */}
               <Suspense fallback={<AuthCardSkeleton />}>
